@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA Game & Player Prop Predictor</title>
+  <style>
+    :root {
+      --bg: #0b0f17; --surface: #131a26; --surface-alt: #1a2333; --border: #263248;
+      --text: #e6edf7; --muted: #8b9bb4; --accent: #3b82f6; --accent-hover: #2563eb;
+      --green: #10b981; --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px; }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .title-group h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .title-group p { color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+    .status-pill.live .status-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .status-pill.live { border-color: rgba(16, 185, 129, 0.4); color: var(--green); }
+    .status-pill.fallback { color: var(--amber); }
+    button { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    button:hover { background: #222e42; border-color: #384966; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: var(--accent-hover); }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+    .control-item label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .control-item label span { color: var(--text); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn { background: transparent; border: 1px solid transparent; color: var(--muted); }
+    .tab-btn.active { background: var(--surface-alt); border-color: var(--border); color: var(--text); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; overflow-x: auto; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .card-header h2 { font-size: 1.05rem; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; }
+    .badge.play { background: var(--green-bg); color: var(--green); }
+    .badge.lean { background: var(--amber-bg); color: var(--amber); }
+    .badge.pass { background: var(--red-bg); color: var(--red); }
+    .badge.blowout { background: var(--amber-bg); color: var(--amber); margin-left: 6px; }
+    .builder-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; }
+    .form-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 8px; font-size: 0.85rem; }
+    .grade-btn { padding: 4px 9px; font-size: 0.75rem; margin-right: 4px; }
+    .grade-btn.hit.active { background: var(--green); border-color: var(--green); color: #fff; }
+    .grade-btn.miss.active { background: var(--red); border-color: var(--red); color: #fff; }
+    .summary-bar { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.875rem; color: var(--muted); }
+    .summary-bar strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>NBA Game & Player Prop Predictor</h1>
+        <p id="slateSubtitle">Team Margin + Rolling 10-Game Prop Engine</p>
+      </div>
+      <div class="header-actions">
+        <div id="dataSourcePill" class="status-pill fallback">
+          <span class="status-dot"></span>
+          <span id="dataSourceText">OFFLINE FALLBACK</span>
+        </div>
+        <button id="reloadJsonBtn" type="button">Reload JSON</button>
+        <button id="exportCsvBtn" class="primary" type="button">Export Step 10 CSV</button>
+      </div>
+    </header>
+    <section class="controls-grid">
+      <div class="control-item">
+        <label>Home Court Edge <span id="homeEdgeVal">+2.5 pts</span></label>
+        <input type="range" id="homeEdge" min="0" max="5" step="0.1" value="2.5" />
+      </div>
+      <div class="control-item">
+        <label>Net Rating Weight <span id="netWeightVal">1.00x</span></label>
+        <input type="range" id="netWeight" min="0.5" max="1.5" step="0.05" value="1.0" />
+      </div>
+      <div class="control-item">
+        <label>B2B Rest Penalty <span id="restPenaltyVal">-2.0 pts</span></label>
+        <input type="range" id="restPenalty" min="-5" max="0" step="0.5" value="-2.0" />
+      </div>
+      <div class="control-item">
+        <label>Blowout Min Trigger <span id="blowoutTriggerVal">12.0 pts</span></label>
+        <input type="range" id="blowoutTrigger" min="8" max="20" step="0.5" value="12.0" />
+      </div>
+    </section>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="gamesTab">Team Spreads & Win Prob</button>
+      <button class="tab-btn" data-tab="propsTab">Player Props Engine</button>
+      <button class="tab-btn" data-tab="trackerTab">Unified Accuracy Tracker</button>
+    </nav>
+    <section id="gamesTab" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Tonight's Matchup Projections</h2>
+          <span style="font-size:0.8rem;color:var(--muted);">Formula: (Home Net - Away Net) x Weight + Home Edge + Rest Mod</span>
+        </div>
+        <table>
+          <thead><tr><th>Matchup</th><th>Away Net</th><th>Home Net</th><th>Rest Mod</th><th>Proj Margin (Home)</th><th>Projected Winner</th><th>Win Prob</th><th>Game Flow</th></tr></thead>
+          <tbody id="gamesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="propsTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Custom Player Prop Simulator</h2>
+          <span style="font-size:0.8rem;color:var(--muted);">Auto-pulls live roster rates when JSON is loaded</span>
+        </div>
+        <form id="customPropForm" class="builder-form">
+          <div class="form-group"><label>Player Name</label><input type="text" id="propPlayerInput" list="rosterDatalist" placeholder="e.g. Deni Avdija" required /><datalist id="rosterDatalist"></datalist></div>
+          <div class="form-group"><label>Matchup</label><select id="propGameSelect"></select></div>
+          <div class="form-group"><label>Stat Type</label><select id="propStatSelect"><option value="PTS">Points (PTS)</option><option value="REB">Rebounds (REB)</option><option value="AST">Assists (AST)</option></select></div>
+          <div class="form-group"><label>Book Line</label><input type="number" id="propLineInput" step="0.5" placeholder="24.5" required /></div>
+          <div class="form-group"><label>Odds</label><input type="text" id="propOddsInput" value="-115" /></div>
+          <div class="form-group"><label>Per-Min Rate</label><input type="number" id="propRateInput" step="0.01" value="0.72" required /></div>
+          <div class="form-group"><label>Base Mins</label><input type="number" id="propMinsInput" step="0.5" value="34.0" required /></div>
+          <div class="form-group"><button type="submit" class="primary" style="width:100%;">Add Prop</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Player Prop Projections Board</h2>
+          <span style="font-size:0.8rem;color:var(--muted);">Applies -2.5 min blowout discount if |Proj Margin| >= Blowout Trigger</span>
+        </div>
+        <table>
+          <thead><tr><th>Player</th><th>Matchup</th><th>Stat</th><th>Line (Odds)</th><th>Proj Mins</th><th>Rate / Min</th><th>Env Mult</th><th>Model Proj</th><th>Edge</th><th>Verdict</th></tr></thead>
+          <tbody id="propsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="trackerTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header"><h2>Unified Spread & Prop Accuracy Log</h2><div class="summary-bar" id="accuracySummary"></div></div>
+        <table>
+          <thead><tr><th>Category</th><th>Selection</th><th>Model Projection</th><th>Line / Spread</th><th>Grade Result</th></tr></thead>
+          <tbody id="trackerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script>
+    const FALLBACK_GAMES = [
+      { id: "g1", away: "DEN", home: "POR", awayNet: 2.1, homeNet: 6.3, awayB2B: false, homeB2B: false, proj_margin: 6.7 },
+      { id: "g2", away: "CLE", home: "SAS", awayNet: 3.4, homeNet: 11.9, awayB2B: false, homeB2B: false, proj_margin: 11.0 },
+      { id: "g3", away: "MEM", home: "LAL", awayNet: 1.5, homeNet: 4.2, awayB2B: true, homeB2B: false, proj_margin: 7.2 }
+    ];
+    const FALLBACK_PROPS = [
+      { id: "p1", gameIdx: 0, player: "Deni Avdija", team: "POR", stat: "PTS", line: 24.5, odds: "-130", baseMin: 35.5, rate: 0.72, defMult: 1.05 },
+      { id: "p2", gameIdx: 0, player: "Nikola Jokic", team: "DEN", stat: "PTS", line: 24.5, odds: "-130", baseMin: 36.0, rate: 0.68, defMult: 0.97 },
+      { id: "p3", gameIdx: 0, player: "Jamal Murray", team: "DEN", stat: "PTS", line: 24.5, odds: "-120", baseMin: 35.0, rate: 0.69, defMult: 0.97 },
+      { id: "p4", gameIdx: 0, player: "Toumani Camara", team: "POR", stat: "PTS", line: 14.5, odds: "-105", baseMin: 32.0, rate: 0.49, defMult: 1.04 },
+      { id: "p5", gameIdx: 0, player: "Scoot Henderson", team: "POR", stat: "PTS", line: 14.5, odds: "-160", baseMin: 28.5, rate: 0.51, defMult: 1.04 },
+      { id: "p6", gameIdx: 2, player: "Ja Morant", team: "MEM", stat: "PTS", line: 19.5, odds: "-130", baseMin: 31.0, rate: 0.61, defMult: 1.01 }
+    ];
+    let gamesData = [...FALLBACK_GAMES], propsData = [...FALLBACK_PROPS], liveRoster = [];
+    let grades = JSON.parse(localStorage.getItem("nba_predictor_grades_v2") || "{}");
+    const homeEdgeEl = document.getElementById("homeEdge"), netWeightEl = document.getElementById("netWeight"), restPenaltyEl = document.getElementById("restPenalty"), blowoutTriggerEl = document.getElementById("blowoutTrigger");
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    async function fetchLiveJson() {
+      const pill = document.getElementById("dataSourcePill"), text = document.getElementById("dataSourceText");
+      try {
+        const [gamesRes, propsRes] = await Promise.all([
+          fetch("./games_today.json", { cache: "no-store" }),
+          fetch("./player_projections.json", { cache: "no-store" })
+        ]);
+        if (!gamesRes.ok || !propsRes.ok) throw new Error("JSON not found");
+        const liveGames = await gamesRes.json(), livePropsPayload = await propsRes.json();
+        if (Array.isArray(liveGames) && liveGames.length > 0) {
+          gamesData = liveGames.map((g, i) => ({ id: `live_g_${i}`, away: g.away, home: g.home, awayNet: g.away_net ?? 0, homeNet: g.home_net ?? 0, awayB2B: Boolean(g.away_b2b), homeB2B: Boolean(g.home_b2b), proj_margin: Number(g.proj_margin ?? 0) }));
+        }
+        if (livePropsPayload && Array.isArray(livePropsPayload.projections)) {
+          liveRoster = livePropsPayload.projections;
+          document.getElementById("rosterDatalist").innerHTML = liveRoster.map(p => `<option value="${p.player}">${p.team} (${p.matchup})</option>`).join("");
+          if (liveRoster.length > 0) {
+            propsData = liveRoster.slice(0, 12).map((p, idx) => ({ id: `live_p_${idx}`, gameIdx: p.game_idx ?? 0, player: p.player, team: p.team, stat: "PTS", line: p.line ?? Math.max(9.5, Math.round(p.proj_pts) - 0.5), odds: p.odds ?? "-115", baseMin: p.base_min, rate: p.ppm, defMult: p.def_mult }));
+          }
+        }
+        pill.className = "status-pill live";
+        text.textContent = `LIVE JSON${livePropsPayload.updated_at ? ` (${livePropsPayload.updated_at.slice(11, 16)} UTC)` : ""}`;
+      } catch {
+        gamesData = [...FALLBACK_GAMES]; propsData = [...FALLBACK_PROPS];
+        pill.className = "status-pill fallback"; text.textContent = "OFFLINE FALLBACK";
+      }
+      document.getElementById("propGameSelect").innerHTML = gamesData.map((g, idx) => `<option value="${idx}">${g.away} @ ${g.home}</option>`).join("");
+      renderAll();
+    }
+
+    function autoFillRate() {
+      const match = liveRoster.find(p => p.player.toLowerCase() === document.getElementById("propPlayerInput").value.trim().toLowerCase());
+      if (match) {
+        document.getElementById("propGameSelect").value = match.game_idx;
+        document.getElementById("propMinsInput").value = match.base_min;
+        const stat = document.getElementById("propStatSelect").value;
+        document.getElementById("propRateInput").value = stat === "REB" ? match.rpm : stat === "AST" ? match.apm : match.ppm;
+      }
+    }
+    document.getElementById("propPlayerInput").addEventListener("input", autoFillRate);
+    document.getElementById("propStatSelect").addEventListener("change", autoFillRate);
+
+    function computeGameMargins() {
+      const homeEdge = parseFloat(homeEdgeEl.value), netWeight = parseFloat(netWeightEl.value), restPen = parseFloat(restPenaltyEl.value), blowoutThresh = parseFloat(blowoutTriggerEl.value);
+      document.getElementById("homeEdgeVal").textContent = `+${homeEdge.toFixed(1)} pts`;
+      document.getElementById("netWeightVal").textContent = `${netWeight.toFixed(2)}x`;
+      document.getElementById("restPenaltyVal").textContent = `${restPen.toFixed(1)} pts`;
+      document.getElementById("blowoutTriggerVal").textContent = `${blowoutThresh.toFixed(1)} pts`;
+      return gamesData.map(g => {
+        let restMod = (g.awayB2B ? Math.abs(restPen) : 0) + (g.homeB2B ? restPen : 0);
+        const margin = (g.homeNet !== 0 || g.awayNet !== 0) ? ((g.homeNet - g.awayNet) * netWeight) + homeEdge + restMod : g.proj_margin;
+        return { ...g, restMod, margin, winProb: Math.min(96, Math.max(4, Math.round(50 + margin * 3.1))), isBlowout: Math.abs(margin) >= blowoutThresh };
+      });
+    }
+
+    function computeProps(cg) {
+      return propsData.map(p => {
+        const game = cg[p.gameIdx] || cg[0], blowoutApplied = game ? game.isBlowout : false;
+        const projMin = Math.max(12, p.baseMin - (blowoutApplied ? 2.5 : 0)), projTotal = projMin * p.rate * p.defMult, edge = projTotal - p.line;
+        const threshold = p.stat === "PTS" ? 1.8 : 1.2;
+        return { ...p, matchup: game ? `${game.away} @ ${game.home}` : "TBD", blowoutApplied, projMin, projTotal, edge, verdict: edge >= threshold ? "PLAY" : edge >= 0.5 ? "LEAN" : "PASS" };
+      });
+    }
+
+    function renderAll() {
+      const cg = computeGameMargins(), cp = computeProps(cg);
+      document.getElementById("gamesTableBody").innerHTML = cg.map(g => {
+        const w = g.margin >= 0 ? `${g.home} -${Math.abs(g.margin).toFixed(1)}` : `${g.away} -${Math.abs(g.margin).toFixed(1)}`;
+        return `<tr><td><strong>${g.away} @ ${g.home}</strong></td><td>${g.awayNet > 0 ? "+" : ""}${g.awayNet.toFixed(1)}</td><td>${g.homeNet > 0 ? "+" : ""}${g.homeNet.toFixed(1)}</td><td>${g.restMod >= 0 ? "+" : ""}${g.restMod.toFixed(1)}</td><td><strong>${g.margin >= 0 ? "+" : ""}${g.margin.toFixed(1)}</strong></td><td>${w}</td><td>${g.margin >= 0 ? g.winProb : 100 - g.winProb}%</td><td>${g.isBlowout ? '<span class="badge lean">BLOWOUT (-2.5m)</span>' : '<span class="badge play">COMPETITIVE</span>'}</td></tr>`;
+      }).join("");
+      document.getElementById("propsTableBody").innerHTML = cp.map(p => `<tr><td><strong>${p.player}</strong></td><td>${p.matchup}</td><td>${p.stat}</td><td>O ${p.line.toFixed(1)} (${p.odds})</td><td>${p.projMin.toFixed(1)}m ${p.blowoutApplied ? '<span class="badge blowout">-2.5m</span>' : ''}</td><td>${p.rate.toFixed(2)}</td><td>${p.defMult.toFixed(2)}x</td><td><strong>${p.projTotal.toFixed(1)}</strong></td><td style="color:${p.edge >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:600;">${p.edge >= 0 ? "+" : ""}${p.edge.toFixed(1)}</td><td><span class="badge ${p.verdict.toLowerCase()}">${p.verdict}</span></td></tr>`).join("");
+      const items = [
+        ...cg.map(g => ({ key: g.id, category: "Team Spread", selection: `${g.margin >= 0 ? g.home : g.away} ML / Spread`, proj: `${g.margin >= 0 ? g.home : g.away} by ${Math.abs(g.margin).toFixed(1)}`, line: `${g.away} @ ${g.home}` })),
+        ...cp.map(p => ({ key: p.id, category: `Player ${p.stat}`, selection: `${p.player} Over ${p.line}`, proj: `${p.projTotal.toFixed(1)} (${p.verdict})`, line: `${p.line} (${p.odds})` }))
+      ];
+      let hits = 0, graded = 0;
+      document.getElementById("trackerTableBody").innerHTML = items.map(i => {
+        const s = grades[i.key] || ""; if (s === "HIT") { hits++; graded++; } if (s === "MISS") graded++;
+        return `<tr><td>${i.category}</td><td><strong>${i.selection}</strong></td><td>${i.proj}</td><td>${i.line}</td><td><button class="grade-btn hit ${s === 'HIT' ? 'active' : ''}" onclick="setGrade('${i.key}','HIT')">HIT</button><button class="grade-btn miss ${s === 'MISS' ? 'active' : ''}" onclick="setGrade('${i.key}','MISS')">MISS</button></td></tr>`;
+      }).join("");
+      document.getElementById("accuracySummary").innerHTML = `<span>Graded: <strong>${graded}/${items.length}</strong></span><span>Record: <strong>${hits}-${graded - hits}</strong></span><span>Accuracy: <strong>${graded > 0 ? ((hits / graded) * 100).toFixed(1) : "0.0"}%</strong></span>`;
+    }
+    window.setGrade = (k, v) => { grades[k] = grades[k] === v ? "" : v; localStorage.setItem("nba_predictor_grades_v2", JSON.stringify(grades)); renderAll(); };
+
+    document.getElementById("customPropForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const player = document.getElementById("propPlayerInput").value.trim(), match = liveRoster.find(p => p.player.toLowerCase() === player.toLowerCase());
+      propsData.unshift({ id: `custom_${Date.now()}`, gameIdx: parseInt(document.getElementById("propGameSelect").value, 10), player, team: match ? match.team : "CUSTOM", stat: document.getElementById("propStatSelect").value, line: parseFloat(document.getElementById("propLineInput").value), odds: document.getElementById("propOddsInput").value.trim() || "-115", baseMin: parseFloat(document.getElementById("propMinsInput").value), rate: parseFloat(document.getElementById("propRateInput").value), defMult: match ? match.def_mult : 1.0 });
+      e.target.reset(); document.getElementById("propOddsInput").value = "-115"; document.getElementById("propRateInput").value = "0.72"; document.getElementById("propMinsInput").value = "34.0"; renderAll();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const cg = computeGameMargins(), cp = computeProps(cg), rows = [["Type", "Matchup", "Selection", "Line", "Model_Projection", "Edge_or_WinProb", "Verdict", "Result"]];
+      cg.forEach(g => { const w = g.margin >= 0 ? g.home : g.away; rows.push(["TEAM_SPREAD", `${g.away} @ ${g.home}`, w, `${g.margin >= 0 ? "+" : ""}${g.margin.toFixed(1)}`, `${w} by ${Math.abs(g.margin).toFixed(1)}`, `${g.margin >= 0 ? g.winProb : 100 - g.winProb}%`, g.isBlowout ? "BLOWOUT_WATCH" : "STANDARD", grades[g.id] || "PENDING"]); });
+      cp.forEach(p => rows.push([`PLAYER_${p.stat}`, p.matchup, `${p.player} Over ${p.line}`, `${p.line} (${p.odds})`, p.projTotal.toFixed(1), `${p.edge >= 0 ? "+" : ""}${p.edge.toFixed(1)}`, p.verdict, grades[p.id] || "PENDING"]));
+      const a = document.createElement("a"); a.href = encodeURI("data:text/csv;charset=utf-8," + rows.map(r => r.join(",")).join("\n")); a.download = `nba_predictor_export_${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+
+    [homeEdgeEl, netWeightEl, restPenaltyEl, blowoutTriggerEl].forEach(el => el.addEventListener("input", renderAll));
+    document.getElementById("reloadJsonBtn").addEventListener("click", fetchLiveJson);
+    fetchLiveJson();
+  </script>
+</body>
+</html>

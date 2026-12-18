@@ -1,0 +1,110 @@
+[
+  {
+    "away": "OKC",
+    "home": "CHA",
+    "away_net": 2.8,
+    "home_net": -5.8,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": -6.1
+  },
+  {
+    "away": "NYK",
+    "home": "WAS",
+    "away_net": 2.9,
+    "home_net": -7.2,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": -7.6
+  },
+  {
+    "away": "GSW",
+    "home": "TOR",
+    "away_net": -0.5,
+    "home_net": 0.6,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": 3.6
+  },
+  {
+    "away": "UTA",
+    "home": "BOS",
+    "away_net": -6.5,
+    "home_net": 9.7,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": 18.7
+  },
+  {
+    "away": "ORL",
+    "home": "BKN",
+    "away_net": 0.4,
+    "home_net": -5.6,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": -3.5
+  },
+  {
+    "away": "CLE",
+    "home": "DET",
+    "away_net": -2.1,
+    "home_net": 3.6,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": 8.2
+  },
+  {
+    "away": "LAC",
+    "home": "MIA",
+    "away_net": -6.9,
+    "home_net": 1.9,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": 11.3
+  },
+  {
+    "away": "HOU",
+    "home": "MEM",
+    "away_net": 8.7,
+    "home_net": 7.2,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": 1.0
+  },
+  {
+    "away": "PHX",
+    "home": "MIL",
+    "away_net": -1.0,
+    "home_net": -10.8,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": -7.3
+  },
+  {
+    "away": "LAL",
+    "home": "MIN",
+    "away_net": 5.6,
+    "home_net": 8.1,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": 5.0
+  },
+  {
+    "away": "SAC",
+    "home": "NOP",
+    "away_net": -11.8,
+    "home_net": -5.3,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": 9.0
+  },
+  {
+    "away": "CHI",
+    "home": "SAS",
+    "away_net": -4.0,
+    "home_net": 10.5,
+    "away_b2b": false,
+    "home_b2b": false,
+    "proj_margin": 17.0
+  }
+]
