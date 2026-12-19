@@ -1,5 +1,5 @@
 -- Supabase schema for the NBA predictor feedback loop.
--- Run in the Supabase SQL editor. Safe to re-run.
+-- Run in the Supabase SQL editor. Safe to re-run (also upgrades older versions).
 
 create table if not exists public.nba_predictions (
   id                       uuid primary key default gen_random_uuid(),
@@ -17,6 +17,9 @@ create table if not exists public.nba_predictions (
   graded_at                timestamptz,
   created_at               timestamptz default now()
 );
+-- v2: market line (expected home margin) and which model version made the pick.
+alter table public.nba_predictions add column if not exists market_margin numeric;
+alter table public.nba_predictions add column if not exists model_version text;
 
 create table if not exists public.nba_model_weights (
   id                 bigserial primary key,
@@ -29,8 +32,29 @@ create table if not exists public.nba_model_weights (
   notes              text,
   created_at         timestamptz default now()
 );
+-- v2: tunable weight for the injury adjustment.
+alter table public.nba_model_weights add column if not exists injury_scale numeric default 0.15;
 
--- These tables are written only with the service-role key (which bypasses RLS).
--- Enabling RLS with no policies keeps them closed to the anon/public API keys.
-alter table public.nba_predictions  enable row level security;
-alter table public.nba_model_weights enable row level security;
+-- v2: per-player stat projections, graded against box scores.
+create table if not exists public.nba_prop_predictions (
+  id          bigserial primary key,
+  game_date   date not null,
+  player_id   bigint not null,
+  player      text,
+  team        text,
+  opp         text,
+  stat        text not null,          -- PTS | REB | AST
+  proj_min    numeric,
+  projection  numeric,
+  actual      numeric,                -- null until graded (or if the player did not play)
+  error       numeric,                -- actual - projection
+  graded_at   timestamptz,
+  created_at  timestamptz default now(),
+  unique (game_date, player_id, stat)
+);
+
+-- These tables are written only with the service-role/secret key (which bypasses RLS).
+-- Enabling RLS with no policies keeps them closed to the anon/publishable keys.
+alter table public.nba_predictions      enable row level security;
+alter table public.nba_model_weights    enable row level security;
+alter table public.nba_prop_predictions enable row level security;

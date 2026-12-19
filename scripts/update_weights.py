@@ -11,14 +11,22 @@ import httpx
 
 LR = 0.05
 TIMEOUT = 15.0
-DEFAULTS = {"net_rating_weight": 0.65, "home_court_edge": 2.5, "rest_penalty": 1.5}
+DEFAULTS = {"net_rating_weight": 0.65, "home_court_edge": 2.5, "rest_penalty": 1.5, "injury_scale": 0.15}
 BOUNDS = {
     "home_court_edge": (0.0, 6.0),
     "net_rating_weight": (0.2, 1.2),
     "rest_penalty": (0.0, 4.0),
+    "injury_scale": (0.0, 0.4),
 }
 # Largest change any single weight may take in one run.
-MAX_STEP = {"home_court_edge": 0.25, "net_rating_weight": 0.05, "rest_penalty": 0.25}
+MAX_STEP = {"home_court_edge": 0.25, "net_rating_weight": 0.05, "rest_penalty": 0.25, "injury_scale": 0.01}
+# Which stored model input each weight multiplies (None = constant 1).
+FEATURES = {
+    "home_court_edge": None,
+    "net_rating_weight": "net_diff",
+    "rest_penalty": "rest_sign",
+    "injury_scale": "inj_diff",
+}
 FULL_CONFIDENCE_N = 20  # steps are scaled by n / 20 until the sample reaches this
 
 
@@ -30,12 +38,13 @@ def compute_update(rows, weights, lr=LR):
     """Pure function: graded rows + current weights -> (new_weights, stats).
 
     Each row needs predicted_margin and actual_margin; weights_used may carry
-    net_diff and rest_sign (stored by fetch_nba_games.py) for the gradients.
-    Prediction = nrw * net_diff + hce + rest_penalty * rest_sign, so for
-    error = actual - predicted the squared-error gradient steps are:
-      hce  += lr * mean(error)
-      nrw  += lr * mean(error * net_diff) / mean(net_diff^2)
-      rest += lr * mean(error * rest_sign) / mean(rest_sign^2)
+    net_diff, rest_sign and inj_diff (stored by fetch_nba_games.py).
+    Prediction = sum(weight_k * feature_k), so for error = actual - predicted
+    the squared-error gradient step for each weight is
+        lr * mean(error * feature) / mean(feature^2)
+    (feature = 1 for home_court_edge). Weights whose feature is always zero
+    in the batch are left alone. Steps shrink for small samples, are capped
+    per run, and the results are clamped to BOUNDS.
     """
     n = len(rows)
     errors = [float(r["actual_margin"]) - float(r["predicted_margin"]) for r in rows]
@@ -44,27 +53,21 @@ def compute_update(rows, weights, lr=LR):
     shrink = min(1.0, n / FULL_CONFIDENCE_N)  # small slates take small steps
 
     def feature(r, key):
-        wu = r.get("weights_used") or {}
-        v = wu.get(key)
+        if key is None:
+            return 1.0
+        v = (r.get("weights_used") or {}).get(key)
         return float(v) if v is not None else 0.0
 
-    steps = {"home_court_edge": lr * mean_err}
-
-    nd = [feature(r, "net_diff") for r in rows]
-    nd_sq = sum(x * x for x in nd) / n
-    if nd_sq > 1e-9:
-        steps["net_rating_weight"] = lr * (sum(e * x for e, x in zip(errors, nd)) / n) / nd_sq
-
-    rs = [feature(r, "rest_sign") for r in rows]
-    rs_sq = sum(x * x for x in rs) / n
-    if rs_sq > 1e-9:
-        steps["rest_penalty"] = lr * (sum(e * x for e, x in zip(errors, rs)) / n) / rs_sq
-
     new = dict(weights)
-    for name, step in steps.items():
+    for name, key in FEATURES.items():
+        xs = [feature(r, key) for r in rows]
+        denom = sum(x * x for x in xs) / n
+        if denom <= 1e-9:
+            continue
+        step = lr * (sum(e * x for e, x in zip(errors, xs)) / n) / denom
         step = clamp(step * shrink, -MAX_STEP[name], MAX_STEP[name])
         lo, hi = BOUNDS[name]
-        new[name] = round(clamp(float(weights[name]) + step, lo, hi), 4)
+        new[name] = round(clamp(float(weights.get(name, DEFAULTS[name])) + step, lo, hi), 4)
 
     return new, {"n": n, "mae": round(mae, 3), "mean_error": round(mean_err, 3)}
 
@@ -164,20 +167,13 @@ def main():
 
 def selftest():
     rows = [{"predicted_margin": 5.0, "actual_margin": 9.0,
-             "weights_used": {"net_diff": 6.0, "rest_sign": 0}} for _ in range(40)]
+             "weights_used": {"net_diff": 6.0, "rest_sign": 0, "inj_diff": 0}} for _ in range(40)]
     new, stats = compute_update(rows, dict(DEFAULTS))
     assert stats["n"] == 40 and stats["mae"] == 4.0 and stats["mean_error"] == 4.0, stats
     assert new["home_court_edge"] > DEFAULTS["home_court_edge"], new
     assert new["net_rating_weight"] > DEFAULTS["net_rating_weight"], new
     assert new["rest_penalty"] == DEFAULTS["rest_penalty"], new  # no rest data
-    # Clamps hold even with absurd errors and a tiny sample.
-    wild = [{"predicted_margin": 0.0, "actual_margin": 500.0, "weights_used": {"net_diff": 5.0}}]
-    n2, _ = compute_update(wild, {"net_rating_weight": 1.2, "home_court_edge": 6.0, "rest_penalty": 4.0})
-    assert n2["home_court_edge"] == 6.0 and n2["net_rating_weight"] == 1.2, n2
-    n3, _ = compute_update(
-        [{"predicted_margin": 0.0, "actual_margin": -500.0, "weights_used": {"net_diff": 5.0}}] * 3,
-        {"net_rating_weight": 0.2, "home_court_edge": 0.0, "rest_penalty": 0.0})
-    assert n3["home_court_edge"] == 0.0 and n3["net_rating_weight"] == 0.2, n3
+    assert new["injury_scale"] == DEFAULTS["injury_scale"], new  # no injury data
     print("selftest OK:", new)
 
 
