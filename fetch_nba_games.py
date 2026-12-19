@@ -1,7 +1,8 @@
-﻿import json
+import json
 import math
 import os
 import sys
+import time
 from datetime import datetime
 
 try:
@@ -34,12 +35,20 @@ MAX_INJURY_ADJ = 8.0  # cap on the injury adjustment, in points of margin
 
 CUSTOM_HEADERS = {
     "Host": "stats.nba.com",
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
+    ),
     "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
     "Referer": "https://www.nba.com/",
+    "Origin": "https://www.nba.com",
     "Connection": "keep-alive",
 }
 
+NBA_TIMEOUT = 60
+NBA_MAX_RETRIES = 3
 SUPABASE_TIMEOUT = 5.0  # seconds
 MARGIN_STDEV = 12.0  # NBA single-game margin stdev, used for win probability
 
@@ -57,7 +66,7 @@ def fail(msg):
     sys.exit(1)
 
 
-# ---------------------------------------------------------------- Supabase ---
+# ----------------------------------------------------------------- Supabase ---
 
 def _supabase_config():
     if httpx is None:
@@ -79,7 +88,7 @@ def load_model_weights():
     url, key = cfg
     try:
         resp = httpx.get(
-            f"{url}/rest/v1/nba_model_weights",
+            f"{url.rstrip('/')}/rest/v1/nba_model_weights",
             params={"select": "*", "order": "effective_date.desc", "limit": "1"},
             headers=nc.sb_headers(key),
             timeout=SUPABASE_TIMEOUT,
@@ -108,7 +117,7 @@ def log_prediction(row):
     url, key = cfg
     try:
         resp = httpx.post(
-            f"{url}/rest/v1/nba_predictions",
+            f"{url.rstrip('/')}/rest/v1/nba_predictions",
             params={"on_conflict": "game_id"},
             headers=nc.sb_headers(key, {"Prefer": "resolution=merge-duplicates,return=minimal"}),
             json=row,
@@ -121,7 +130,7 @@ def log_prediction(row):
         return False
 
 
-# ------------------------------------------------------------------ Model ---
+# -------------------------------------------------------------------- Model ---
 
 def project_margin(home_net, away_net, home_b2b, away_b2b, inj_diff, weights):
     """Projected home margin using the (possibly learned) weights.
@@ -154,7 +163,7 @@ def blend_net(season_net, recent_net, blend=RECENT_BLEND):
     return round((1 - blend) * season_net + blend * recent_net, 2)
 
 
-# ------------------------------------------------------------------ Fetch ---
+# -------------------------------------------------------------------- Fetch ---
 
 def _missing(df, columns, label):
     """True (with a clear warning) if df lacks any of `columns`."""
@@ -169,6 +178,42 @@ def _net_map(df):
     return {int(r["TEAM_ID"]): round(float(r["NET_RATING"]), 2) for _, r in df.iterrows()}
 
 
+def _retry_nba_call(fn, label, max_attempts=NBA_MAX_RETRIES):
+    last_exc = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return fn()
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if attempt < max_attempts:
+                delay = 2 ** attempt
+                warn(f"{label} attempt {attempt}/{max_attempts} failed ({exc}); retrying in {delay}s...")
+                time.sleep(delay)
+    raise last_exc
+
+
+def _load_cached_net_ratings(abbr_map):
+    """Load cached team net ratings from existing OUTPUT_FILE if present, else empty dict."""
+    abbr_to_id = {abbr: tid for tid, abbr in abbr_map.items()}
+    cached = {}
+    if os.path.exists(OUTPUT_FILE):
+        try:
+            with open(OUTPUT_FILE, "r") as f:
+                prev = json.load(f)
+            if isinstance(prev, list):
+                for g in prev:
+                    if not isinstance(g, dict):
+                        continue
+                    for side in ("away", "home"):
+                        abbr = g.get(side)
+                        net = g.get(f"{side}_net")
+                        if abbr in abbr_to_id and net is not None:
+                            cached[abbr_to_id[abbr]] = float(net)
+        except Exception as exc:  # noqa: BLE001
+            warn(f"could not read cached net ratings from {OUTPUT_FILE} ({exc}).")
+    return cached
+
+
 def build_todays_games():
     today = datetime.now()
     today_str = today.strftime("%Y-%m-%d")
@@ -180,38 +225,47 @@ def build_todays_games():
     abbr_map = {t["id"]: t["abbreviation"] for t in teams.get_teams()}
 
     # Fetch team Net Ratings (season)
+    season_net = {}
     try:
-        team_stats = LeagueDashTeamStats(
-            season=SEASON,
-            measure_type_detailed_defense="Advanced",
-            headers=CUSTOM_HEADERS,
-            timeout=30,
-        ).get_data_frames()[0]
+        team_stats = _retry_nba_call(
+            lambda: LeagueDashTeamStats(
+                season=SEASON,
+                measure_type_detailed_defense="Advanced",
+                headers=CUSTOM_HEADERS,
+                timeout=NBA_TIMEOUT,
+            ).get_data_frames()[0],
+            "LeagueDashTeamStats",
+        )
+        if _missing(team_stats, ["TEAM_ID", "NET_RATING"], "LeagueDashTeamStats"):
+            raise ValueError("LeagueDashTeamStats schema changed")
+
+        # Prefer the API's own abbreviations when present, otherwise keep static map.
+        if "TEAM_ABBREVIATION" in team_stats.columns:
+            for _, row in team_stats.iterrows():
+                abbr_map[int(row["TEAM_ID"])] = str(row["TEAM_ABBREVIATION"])
+        else:
+            warn("'TEAM_ABBREVIATION' not in LeagueDashTeamStats; using static team list.")
+
+        season_net = _net_map(team_stats)
     except Exception as exc:  # noqa: BLE001
-        fail(f"could not fetch team net ratings ({exc})")
-
-    if _missing(team_stats, ["TEAM_ID", "NET_RATING"], "LeagueDashTeamStats"):
-        fail("LeagueDashTeamStats schema changed")
-
-    # Prefer the API's own abbreviations when present, otherwise keep static map.
-    if "TEAM_ABBREVIATION" in team_stats.columns:
-        for _, row in team_stats.iterrows():
-            abbr_map[int(row["TEAM_ID"])] = str(row["TEAM_ABBREVIATION"])
-    else:
-        warn("'TEAM_ABBREVIATION' not in LeagueDashTeamStats; using static team list.")
-
-    season_net = _net_map(team_stats)
+        warn(f"could not fetch team net ratings after {NBA_MAX_RETRIES} attempts ({exc}); falling back to cached ratings.")
+        season_net = _load_cached_net_ratings(abbr_map)
+        if not season_net:
+            warn(f"no cached net ratings available in {OUTPUT_FILE}; using 0.0 default.")
 
     # Recent form (last N games). Optional: fall back to season ratings.
     recent_net = {}
     try:
-        recent_df = LeagueDashTeamStats(
-            season=SEASON,
-            measure_type_detailed_defense="Advanced",
-            last_n_games=RECENT_GAMES,
-            headers=CUSTOM_HEADERS,
-            timeout=30,
-        ).get_data_frames()[0]
+        recent_df = _retry_nba_call(
+            lambda: LeagueDashTeamStats(
+                season=SEASON,
+                measure_type_detailed_defense="Advanced",
+                last_n_games=RECENT_GAMES,
+                headers=CUSTOM_HEADERS,
+                timeout=NBA_TIMEOUT,
+            ).get_data_frames()[0],
+            "LeagueDashTeamStats (recent)",
+        )
         if not _missing(recent_df, ["TEAM_ID", "NET_RATING"], "LeagueDashTeamStats (recent)"):
             recent_net = _net_map(recent_df)
     except Exception as exc:  # noqa: BLE001
@@ -220,7 +274,10 @@ def build_todays_games():
 
     # Fetch today's games
     try:
-        board = ScoreboardV2(game_date=today_str, headers=CUSTOM_HEADERS, timeout=30)
+        board = _retry_nba_call(
+            lambda: ScoreboardV2(game_date=today_str, headers=CUSTOM_HEADERS, timeout=NBA_TIMEOUT),
+            "ScoreboardV2",
+        )
         games_df = board.get_data_frames()[0]
     except Exception as exc:  # noqa: BLE001
         fail(f"could not fetch today's slate ({exc})")
@@ -238,10 +295,15 @@ def build_todays_games():
     values = {}
     if injuries:
         try:
-            logs = PlayerGameLogs(
-                season_nullable=SEASON, season_type_nullable="Regular Season",
-                headers=CUSTOM_HEADERS, timeout=30,
-            ).get_data_frames()[0]
+            logs = _retry_nba_call(
+                lambda: PlayerGameLogs(
+                    season_nullable=SEASON,
+                    season_type_nullable="Regular Season",
+                    headers=CUSTOM_HEADERS,
+                    timeout=NBA_TIMEOUT,
+                ).get_data_frames()[0],
+                "PlayerGameLogs",
+            )
             values = nc.player_values(logs)
         except Exception as exc:  # noqa: BLE001
             warn(f"could not fetch player logs for injury impact ({exc}); injuries ignored.")
@@ -299,6 +361,7 @@ def build_todays_games():
         json.dump(games_out, f, indent=2)
 
     print(f"Saved {len(games_out)} games to {OUTPUT_FILE}.")
+
 
 if __name__ == "__main__":
     build_todays_games()
