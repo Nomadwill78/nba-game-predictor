@@ -6,11 +6,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   tune-weights:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,16 +26,34 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install httpx pandas nba_api
+          pip install httpx pandas nba_api requests
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -t .
 
       - name: Record final scores for past predictions
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/grade_games.py
 
+      # Later steps still run if an earlier one failed, so one NBA API hiccup
+      # doesn't stop the rest. The run still ends red so you notice.
+      - name: Record box-score actuals for past player props
+        if: ${{ !cancelled() }}
+        run: python scripts/grade_props.py
+
       - name: Update model weights from graded predictions
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        if: ${{ !cancelled() }}
         run: python scripts/update_weights.py
+
+      - name: Export performance history
+        if: ${{ !cancelled() }}
+        run: python scripts/export_history.py
+
+      - name: Commit performance history
+        if: ${{ !cancelled() }}
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add model_history.json
+          git diff --staged --quiet || git commit -m "chore: update model performance history"
+          git pull --rebase origin main
+          git push
