@@ -1,16 +1,22 @@
 ﻿import json
 import os
+import sys
 import time
 from datetime import datetime
 import pandas as pd
 from nba_api.stats.endpoints import PlayerGameLogs, LeagueDashTeamStats
 from nba_api.stats.static import teams
 
+import nba_common as nc
+
 SEASON = "2026-27"
 ROLLING_GAMES = 10
 MIN_AVG_MINUTES = 18.0
 BLOWOUT_THRESHOLD = 12.0
 BLOWOUT_MIN_PENALTY = 2.5
+MINUTES_REDISTRIBUTED = 0.7  # share of an injured player's minutes handed to teammates
+MAX_MIN_BOOST = 4.0          # cap on extra minutes for any one teammate
+MAX_PROJ_MIN = 38.0          # boosted minutes never push a player past this (unless already above)
 GAMES_INPUT_FILE = "games_today.json"
 OUTPUT_FILE = "player_projections.json"
 
@@ -87,6 +93,49 @@ def fetch_rolling_player_logs(season=SEASON):
 
     return pd.DataFrame(player_stats)
 
+def injury_context(player_df, injuries):
+    """Per-team minutes redistribution and per-player injury status.
+
+    Returns (out_names, status_by_player, boost_ratio_by_team):
+      out_names           {(team, norm_name)} for players ruled out (not projected)
+      status_by_player    {(team, norm_name): status} for anyone with an injury tag
+      boost_ratio_by_team {team: extra minutes per base minute for remaining players}
+    """
+    out_names, status_by_player, boost = set(), {}, {}
+    for team, entries in injuries.items():
+        for name, status in entries:
+            status_by_player[(team, name)] = status
+            if nc.status_weight(status) >= 1.0:
+                out_names.add((team, name))
+    for team, grp in player_df.groupby("team_abbr"):
+        names = {nc.norm_name(n): m for n, m in zip(grp["player_name"], grp["base_min"])}
+        out_min = sum(m for n, m in names.items() if (team, n) in out_names)
+        rest_min = sum(m for n, m in names.items() if (team, n) not in out_names)
+        if out_min > 0 and rest_min > 0:
+            boost[team] = out_min * MINUTES_REDISTRIBUTED / rest_min
+    return out_names, status_by_player, boost
+
+
+def log_props(projections, game_date):
+    """Upsert each PTS/REB/AST projection into nba_prop_predictions. Never raises."""
+    cfg = nc.supabase_config()
+    if cfg is None or not projections:
+        return
+    rows = []
+    for p in projections:
+        for stat, key in (("PTS", "proj_pts"), ("REB", "proj_reb"), ("AST", "proj_ast")):
+            rows.append({
+                "game_date": game_date, "player_id": p["player_id"], "player": p["player"],
+                "team": p["team"], "opp": p["opp"], "stat": stat,
+                "proj_min": p["proj_min"], "projection": p[key],
+            })
+    try:
+        nc.sb_upsert(cfg, "nba_prop_predictions", rows, "game_date,player_id,stat")
+        print(f"Logged {len(rows)} prop projections to Supabase.")
+    except Exception as exc:  # noqa: BLE001 - must never break the run
+        print(f"WARNING: could not log prop projections ({exc}).", file=sys.stderr)
+
+
 def load_todays_games():
     if os.path.exists(GAMES_INPUT_FILE):
         with open(GAMES_INPUT_FILE, "r") as f:
@@ -109,6 +158,11 @@ def build_player_projections():
         print("No player logs returned.")
         return
 
+    injuries = nc.fetch_injuries()
+    out_names, status_by_player, boost_ratio = injury_context(player_df, injuries)
+    if out_names:
+        print(f"Excluding {len(out_names)} injured player(s) ruled out.")
+
     projections = []
     for idx, game in enumerate(games):
         away_abbr = game.get("away")
@@ -127,14 +181,20 @@ def build_player_projections():
 
         slate_players = player_df[player_df["team_abbr"].isin([away_abbr, home_abbr])]
         for _, p in slate_players.iterrows():
+            pkey = (p["team_abbr"], nc.norm_name(p["player_name"]))
+            if pkey in out_names:
+                continue  # ruled out: don't project
             is_home = p["team_abbr"] == home_abbr
             opp_abbr = away_abbr if is_home else home_abbr
             opp_def_mult = away_m["def_mult"] if is_home else home_m["def_mult"]
-            adj_min = max(12.0, p["base_min"] - (BLOWOUT_MIN_PENALTY if is_blowout else 0.0))
+            min_boost = min(MAX_MIN_BOOST, p["base_min"] * boost_ratio.get(p["team_abbr"], 0.0))
+            min_boost = max(0.0, min(min_boost, max(p["base_min"], MAX_PROJ_MIN) - p["base_min"]))
+            adj_min = max(12.0, p["base_min"] + min_boost - (BLOWOUT_MIN_PENALTY if is_blowout else 0.0))
             env_mult = round((opp_def_mult * 0.65) + (game_pace_factor * 0.35), 4)
 
             projections.append({
                 "game_idx": idx,
+                "player_id": int(p["player_id"]),
                 "matchup": f"{away_abbr} @ {home_abbr}",
                 "player": p["player_name"],
                 "team": p["team_abbr"],
@@ -142,6 +202,8 @@ def build_player_projections():
                 "base_min": p["base_min"],
                 "proj_min": round(adj_min, 1),
                 "blowout_applied": is_blowout,
+                "min_boost": round(min_boost, 1),
+                "inj_status": status_by_player.get(pkey, ""),
                 "ppm": p["ppm"],
                 "rpm": p["rpm"],
                 "apm": p["apm"],
@@ -165,6 +227,7 @@ def build_player_projections():
         json.dump(payload, f, indent=2)
 
     print(f"Saved {len(projections)} player projections to {OUTPUT_FILE}.")
+    log_props(projections, datetime.now().strftime("%Y-%m-%d"))
 
 if __name__ == "__main__":
     build_player_projections()

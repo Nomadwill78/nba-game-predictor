@@ -234,6 +234,17 @@ def sb_get(cfg, table, timeout=15.0, **params):
     return r.json()
 
 
+def sb_get_all(cfg, table, **params):
+    """Page through a PostgREST table (default cap is 1000 rows per request)."""
+    rows, offset = [], 0
+    while True:
+        page = sb_get(cfg, table, limit="1000", offset=str(offset), **params)
+        rows += page
+        if len(page) < 1000:
+            return rows
+        offset += 1000
+
+
 def sb_upsert(cfg, table, rows, on_conflict, chunk=500, timeout=30.0):
     """Bulk upsert (merge-duplicates). Raises on HTTP errors."""
     import httpx
