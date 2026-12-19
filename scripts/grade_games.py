@@ -65,7 +65,9 @@ def main():
         print("ERROR: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set.", file=sys.stderr)
         return 1
     base = f"{url}/rest/v1/nba_predictions"
-    headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    headers = {"apikey": key, "Content-Type": "application/json"}
+    if not key.startswith("sb_"):  # new sb_secret_ keys are not JWTs: apikey only
+        headers["Authorization"] = f"Bearer {key}"
 
     today = datetime.now(timezone.utc).date().isoformat()
     r = httpx.get(base, headers=headers, timeout=TIMEOUT, params={

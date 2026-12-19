@@ -74,11 +74,9 @@ def compute_update(rows, weights, lr=LR):
 class Supabase:
     def __init__(self, url, key):
         self.base = f"{url.rstrip('/')}/rest/v1"
-        self.headers = {
-            "apikey": key,
-            "Authorization": f"Bearer {key}",
-            "Content-Type": "application/json",
-        }
+        self.headers = {"apikey": key, "Content-Type": "application/json"}
+        if not key.startswith("sb_"):  # new sb_secret_ keys are not JWTs: apikey only
+            self.headers["Authorization"] = f"Bearer {key}"
 
     def get(self, table, **params):
         r = httpx.get(f"{self.base}/{table}", params=params, headers=self.headers, timeout=TIMEOUT)

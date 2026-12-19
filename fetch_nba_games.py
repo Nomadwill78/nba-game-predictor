@@ -50,11 +50,9 @@ def _supabase_config():
 
 
 def _supabase_headers(key, extra=None):
-    headers = {
-        "apikey": key,
-        "Authorization": f"Bearer {key}",
-        "Content-Type": "application/json",
-    }
+    headers = {"apikey": key, "Content-Type": "application/json"}
+    if not key.startswith("sb_"):  # new sb_secret_ keys are not JWTs: apikey only
+        headers["Authorization"] = f"Bearer {key}"
     if extra:
         headers.update(extra)
     return headers
