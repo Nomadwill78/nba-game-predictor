@@ -39,6 +39,15 @@ def warn(msg):
     print(f"WARNING: {msg}", file=sys.stderr)
 
 
+def fail(msg):
+    """Abort the run with a non-zero exit so the workflow shows red.
+
+    OUTPUT_FILE is left untouched, so nothing stale gets re-committed as new.
+    """
+    print(f"ERROR: {msg}; {OUTPUT_FILE} left unchanged.", file=sys.stderr)
+    sys.exit(1)
+
+
 # ---------------------------------------------------------------- Supabase ---
 
 def _supabase_config():
@@ -167,12 +176,10 @@ def build_todays_games():
             timeout=30,
         ).get_data_frames()[0]
     except Exception as exc:  # noqa: BLE001
-        warn(f"could not fetch team net ratings ({exc}); leaving {OUTPUT_FILE} unchanged.")
-        return
+        fail(f"could not fetch team net ratings ({exc})")
 
     if _missing(team_stats, ["TEAM_ID", "NET_RATING"], "LeagueDashTeamStats"):
-        warn(f"skipping run; leaving {OUTPUT_FILE} unchanged.")
-        return
+        fail("LeagueDashTeamStats schema changed")
 
     # Prefer the API's own abbreviations when present, otherwise keep static map.
     if "TEAM_ABBREVIATION" in team_stats.columns:
@@ -190,12 +197,10 @@ def build_todays_games():
         board = ScoreboardV2(game_date=today_str, headers=CUSTOM_HEADERS, timeout=30)
         games_df = board.get_data_frames()[0]
     except Exception as exc:  # noqa: BLE001
-        warn(f"could not fetch today's slate ({exc}); leaving {OUTPUT_FILE} unchanged.")
-        return
+        fail(f"could not fetch today's slate ({exc})")
 
     if _missing(games_df, ["HOME_TEAM_ID", "VISITOR_TEAM_ID"], "ScoreboardV2 GameHeader"):
-        warn(f"skipping run; leaving {OUTPUT_FILE} unchanged.")
-        return
+        fail("ScoreboardV2 schema changed")
     has_game_id = "GAME_ID" in games_df.columns
     if not has_game_id:
         warn("'GAME_ID' not in ScoreboardV2; using date_away_home as game_id.")

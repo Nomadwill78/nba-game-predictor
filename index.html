@@ -79,15 +79,15 @@
     <section class="controls-grid">
       <div class="control-item">
         <label>Home Court Edge <span id="homeEdgeVal">+2.5 pts</span></label>
-        <input type="range" id="homeEdge" min="0" max="5" step="0.1" value="2.5" />
+        <input type="range" id="homeEdge" min="0" max="6" step="0.01" value="2.5" />
       </div>
       <div class="control-item">
         <label>Net Rating Weight <span id="netWeightVal">1.00x</span></label>
-        <input type="range" id="netWeight" min="0.5" max="1.5" step="0.05" value="1.0" />
+        <input type="range" id="netWeight" min="0.2" max="1.5" step="0.01" value="1.0" />
       </div>
       <div class="control-item">
         <label>B2B Rest Penalty <span id="restPenaltyVal">-2.0 pts</span></label>
-        <input type="range" id="restPenalty" min="-5" max="0" step="0.5" value="-2.0" />
+        <input type="range" id="restPenalty" min="-5" max="0" step="0.05" value="-2.0" />
       </div>
       <div class="control-item">
         <label>Blowout Min Trigger <span id="blowoutTriggerVal">12.0 pts</span></label>
@@ -163,6 +163,7 @@
       { id: "p5", gameIdx: 0, player: "Scoot Henderson", team: "POR", stat: "PTS", line: 14.5, odds: "-160", baseMin: 28.5, rate: 0.51, defMult: 1.04 },
       { id: "p6", gameIdx: 2, player: "Ja Morant", team: "MEM", stat: "PTS", line: 19.5, odds: "-130", baseMin: 31.0, rate: 0.61, defMult: 1.01 }
     ];
+    let weightsSeeded = false;
     let gamesData = [...FALLBACK_GAMES], propsData = [...FALLBACK_PROPS], liveRoster = [];
     let grades = JSON.parse(localStorage.getItem("nba_predictor_grades_v2") || "{}");
     const homeEdgeEl = document.getElementById("homeEdge"), netWeightEl = document.getElementById("netWeight"), restPenaltyEl = document.getElementById("restPenalty"), blowoutTriggerEl = document.getElementById("blowoutTrigger");
@@ -176,6 +177,15 @@
       });
     });
 
+    // Start the sliders at the model's learned weights (first live load only,
+    // so "reload" doesn't wipe manual tweaks). Values are clamped to slider range.
+    function seedSliders(w) {
+      const set = (el, v) => { const n = Number(v); if (v != null && Number.isFinite(n)) el.value = Math.min(Number(el.max), Math.max(Number(el.min), n)); };
+      set(homeEdgeEl, w.home_court_edge);
+      set(netWeightEl, w.net_rating_weight);
+      if (w.rest_penalty != null) set(restPenaltyEl, -Math.abs(Number(w.rest_penalty)));
+    }
+
     async function fetchLiveJson() {
       const pill = document.getElementById("dataSourcePill"), text = document.getElementById("dataSourceText");
       try {
@@ -186,6 +196,7 @@
         if (!gamesRes.ok || !propsRes.ok) throw new Error("JSON not found");
         const liveGames = await gamesRes.json(), livePropsPayload = await propsRes.json();
         if (Array.isArray(liveGames) && liveGames.length > 0) {
+          if (!weightsSeeded && liveGames[0] && liveGames[0].weights_used) { seedSliders(liveGames[0].weights_used); weightsSeeded = true; }
           gamesData = liveGames.map((g, i) => ({ id: `live_g_${i}`, away: g.away, home: g.home, awayNet: g.away_net ?? 0, homeNet: g.home_net ?? 0, awayB2B: Boolean(g.away_b2b), homeB2B: Boolean(g.home_b2b), proj_margin: Number(g.proj_margin ?? 0) }));
         }
         if (livePropsPayload && Array.isArray(livePropsPayload.projections)) {
@@ -219,9 +230,9 @@
 
     function computeGameMargins() {
       const homeEdge = parseFloat(homeEdgeEl.value), netWeight = parseFloat(netWeightEl.value), restPen = parseFloat(restPenaltyEl.value), blowoutThresh = parseFloat(blowoutTriggerEl.value);
-      document.getElementById("homeEdgeVal").textContent = `+${homeEdge.toFixed(1)} pts`;
+      document.getElementById("homeEdgeVal").textContent = `+${homeEdge.toFixed(2)} pts`;
       document.getElementById("netWeightVal").textContent = `${netWeight.toFixed(2)}x`;
-      document.getElementById("restPenaltyVal").textContent = `${restPen.toFixed(1)} pts`;
+      document.getElementById("restPenaltyVal").textContent = `${restPen.toFixed(2)} pts`;
       document.getElementById("blowoutTriggerVal").textContent = `${blowoutThresh.toFixed(1)} pts`;
       return gamesData.map(g => {
         let restMod = (g.awayB2B ? Math.abs(restPen) : 0) + (g.homeB2B ? restPen : 0);
