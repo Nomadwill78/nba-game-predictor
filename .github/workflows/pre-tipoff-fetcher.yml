@@ -37,4 +37,5 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add games_today.json player_projections.json
           git diff --quiet && git diff --staged --quiet || git commit -m "chore: update pre-tipoff game & player prop projections"
+          git pull --rebase origin main
           git push
