@@ -150,9 +150,17 @@ def build_player_projections():
         return
 
     team_map = get_team_id_map()
-    team_metrics = fetch_team_advanced_metrics()
-    time.sleep(0.8)
-    player_df = fetch_rolling_player_logs()
+    # Both of these come from stats.nba.com, which does not answer GitHub's
+    # servers. Skip props for this run instead of failing the whole pipeline,
+    # so the game projections still get committed. The old file is kept.
+    try:
+        team_metrics = fetch_team_advanced_metrics()
+        time.sleep(0.8)
+        player_df = fetch_rolling_player_logs()
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: stats.nba.com unavailable ({exc}); player props skipped this run, "
+              f"{OUTPUT_FILE} left unchanged.", file=sys.stderr)
+        return
 
     if player_df.empty:
         print("No player logs returned.")

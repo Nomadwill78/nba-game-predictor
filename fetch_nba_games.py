@@ -13,6 +13,7 @@ except ImportError:  # pragma: no cover - httpx is optional for local runs
 from nba_api.stats.endpoints import ScoreboardV2, LeagueDashTeamStats, PlayerGameLogs
 from nba_api.stats.static import teams
 
+import espn_data
 import nba_common as nc
 
 SEASON = "2026-27"
@@ -47,8 +48,10 @@ CUSTOM_HEADERS = {
     "Connection": "keep-alive",
 }
 
-NBA_TIMEOUT = 60
-NBA_MAX_RETRIES = 3
+# stats.nba.com does not answer GitHub's servers at all, so keep the wait short
+# and stop asking after the first call that fails every attempt (see below).
+NBA_TIMEOUT = 20
+NBA_MAX_RETRIES = 2
 SUPABASE_TIMEOUT = 5.0  # seconds
 MARGIN_STDEV = 12.0  # NBA single-game margin stdev, used for win probability
 
@@ -178,7 +181,13 @@ def _net_map(df):
     return {int(r["TEAM_ID"]): round(float(r["NET_RATING"]), 2) for _, r in df.iterrows()}
 
 
+_stats_down = False  # set once stats.nba.com has failed every attempt this run
+
+
 def _retry_nba_call(fn, label, max_attempts=NBA_MAX_RETRIES):
+    global _stats_down
+    if _stats_down:
+        raise RuntimeError("skipped: stats.nba.com did not answer earlier in this run")
     last_exc = None
     for attempt in range(1, max_attempts + 1):
         try:
@@ -189,7 +198,33 @@ def _retry_nba_call(fn, label, max_attempts=NBA_MAX_RETRIES):
                 delay = 2 ** attempt
                 warn(f"{label} attempt {attempt}/{max_attempts} failed ({exc}); retrying in {delay}s...")
                 time.sleep(delay)
+    _stats_down = True
     raise last_exc
+
+
+def _by_team_id(abbr_values, abbr_map):
+    """{abbr: value} -> {team_id: value} using the static team list."""
+    abbr_to_id = {abbr: tid for tid, abbr in abbr_map.items()}
+    return {abbr_to_id[a]: v for a, v in abbr_values.items() if a in abbr_to_id}
+
+
+def _espn_slate(today, abbr_map):
+    """Today's games from ESPN in ScoreboardV2's shape, or None on failure."""
+    import pandas as pd
+
+    abbr_to_id = {abbr: tid for tid, abbr in abbr_map.items()}
+    try:
+        games = espn_data.fetch_games(today.date())
+    except Exception as exc:  # noqa: BLE001
+        warn(f"could not fetch today's slate from ESPN either ({exc}).")
+        return None
+    rows = []
+    for g in games:
+        if g["home"] in abbr_to_id and g["away"] in abbr_to_id:
+            rows.append({"HOME_TEAM_ID": abbr_to_id[g["home"]], "VISITOR_TEAM_ID": abbr_to_id[g["away"]]})
+        else:
+            warn(f"unknown ESPN team in {g['away']} @ {g['home']}; skipped.")
+    return pd.DataFrame(rows, columns=["HOME_TEAM_ID", "VISITOR_TEAM_ID"])
 
 
 def _load_cached_net_ratings(abbr_map):
@@ -248,8 +283,11 @@ def build_todays_games():
 
         season_net = _net_map(team_stats)
     except Exception as exc:  # noqa: BLE001
-        warn(f"could not fetch team net ratings after {NBA_MAX_RETRIES} attempts ({exc}); falling back to cached ratings.")
-        season_net = _load_cached_net_ratings(abbr_map)
+        warn(f"could not fetch team net ratings from stats.nba.com ({exc}); using ESPN point margins.")
+        season_net = _by_team_id(espn_data.fetch_season_margins(today.date()), abbr_map)
+        if not season_net:
+            warn("no ESPN results either; falling back to cached ratings.")
+            season_net = _load_cached_net_ratings(abbr_map)
         if not season_net:
             warn(f"no cached net ratings available in {OUTPUT_FILE}; using 0.0 default.")
 
@@ -269,7 +307,10 @@ def build_todays_games():
         if not _missing(recent_df, ["TEAM_ID", "NET_RATING"], "LeagueDashTeamStats (recent)"):
             recent_net = _net_map(recent_df)
     except Exception as exc:  # noqa: BLE001
-        warn(f"could not fetch last-{RECENT_GAMES}-game ratings ({exc}); using season ratings only.")
+        warn(f"could not fetch last-{RECENT_GAMES}-game ratings from stats.nba.com ({exc}); trying ESPN.")
+        recent_net = _by_team_id(espn_data.fetch_season_margins(today.date(), last_n=RECENT_GAMES), abbr_map)
+        if not recent_net:
+            warn("no recent ESPN results either; using season ratings only.")
     net_map = {tid: blend_net(n, recent_net.get(tid)) for tid, n in season_net.items()}
 
     # Fetch today's games
@@ -280,16 +321,20 @@ def build_todays_games():
         )
         games_df = board.get_data_frames()[0]
     except Exception as exc:  # noqa: BLE001
-        fail(f"could not fetch today's slate ({exc})")
+        warn(f"could not fetch today's slate from stats.nba.com ({exc}); trying ESPN.")
+        games_df = _espn_slate(today, abbr_map)
+        if games_df is None:
+            fail("could not fetch today's slate from stats.nba.com or ESPN")
 
     if _missing(games_df, ["HOME_TEAM_ID", "VISITOR_TEAM_ID"], "ScoreboardV2 GameHeader"):
         fail("ScoreboardV2 schema changed")
-    has_game_id = "GAME_ID" in games_df.columns
-    if not has_game_id:
-        warn("'GAME_ID' not in ScoreboardV2; using date_away_home as game_id.")
 
     # Optional context. Each degrades to "no adjustment" with a warning.
-    b2b_ids = nc.fetch_b2b_team_ids(SEASON, today.date(), CUSTOM_HEADERS) or set()
+    if _stats_down:
+        b2b_abbrs = espn_data.fetch_b2b_abbrs(today.date()) or set()
+        b2b_ids = set(_by_team_id({a: True for a in b2b_abbrs}, abbr_map))
+    else:
+        b2b_ids = nc.fetch_b2b_team_ids(SEASON, today.date(), CUSTOM_HEADERS) or set()
     market = nc.fetch_market_margins(today_str)
     injuries = nc.fetch_injuries()
     values = {}
@@ -338,7 +383,9 @@ def build_todays_games():
             "weights_used": dict(weights),
         })
 
-        game_id = str(g["GAME_ID"]) if has_game_id else f"{today_str}_{away_abbr}_{home_abbr}"
+        # Same key whichever source supplied the slate, so a rerun on the other
+        # source updates this row instead of adding a duplicate prediction.
+        game_id = f"{today_str}_{away_abbr}_{home_abbr}"
         log_prediction({
             "game_date": today_str,
             "game_id": game_id,
