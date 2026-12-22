@@ -1,7 +1,8 @@
 """Fill in final scores for past predictions so update_weights.py can grade them.
 
 Finds nba_predictions rows with no actual_margin and a game_date before today,
-looks up that date's final scores via nba_api, and patches the actual_* columns.
+looks up that date's final scores via nba_api (or ESPN when stats.nba.com does
+not answer, as from GitHub's servers), and patches the actual_* columns.
 Reads SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY from the environment.
 `--selftest` checks the score parsing offline.
 """
@@ -10,6 +11,9 @@ import sys
 from datetime import datetime, timezone
 
 import httpx
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import espn_data  # noqa: E402
 
 TIMEOUT = 15.0
 FINAL_STATUS = 3  # GAME_STATUS_ID for a finished game
@@ -50,6 +54,22 @@ def extract_finals(header_df, line_df):
     return out
 
 
+def fetch_espn_finals(date_str):
+    """{(home, away): (home_pts, away_pts)} for finished games, from ESPN."""
+    return espn_data.finals_by_matchup(espn_data.fetch_games(date_str))
+
+
+def score_for(row, nba_finals, espn_finals):
+    """Final score for one prediction row from whichever source has it."""
+    if nba_finals is not None:
+        score = nba_finals.get(str(row["game_id"]))
+        if score is not None:
+            return score
+    if espn_finals is not None:
+        return espn_finals.get((row.get("home_team"), row.get("away_team")))
+    return None
+
+
 def fetch_finals(date_str):
     from nba_api.stats.endpoints import ScoreboardV2
 
@@ -71,7 +91,7 @@ def main():
 
     today = datetime.now(timezone.utc).date().isoformat()
     r = httpx.get(base, headers=headers, timeout=TIMEOUT, params={
-        "select": "id,game_id,game_date",
+        "select": "id,game_id,game_date,home_team,away_team",
         "actual_margin": "is.null",
         "game_date": f"lt.{today}",
     })
@@ -86,15 +106,25 @@ def main():
         by_date.setdefault(row["game_date"], []).append(row)
 
     updated = failed = 0
+    stats_down = False  # stop asking stats.nba.com after its first failure
     for date_str, rows in sorted(by_date.items()):
-        try:
-            finals = fetch_finals(date_str)
-        except Exception as exc:  # noqa: BLE001
-            warn(f"could not fetch scores for {date_str} ({exc}); will retry next run.")
-            failed += 1
-            continue
+        nba_finals = espn_finals = None
+        if not stats_down:
+            try:
+                nba_finals = fetch_finals(date_str)
+            except Exception as exc:  # noqa: BLE001
+                warn(f"stats.nba.com did not return scores ({exc}); using ESPN from here on.")
+                stats_down = True
+        if nba_finals is None or any(str(r["game_id"]) not in nba_finals for r in rows):
+            try:
+                espn_finals = fetch_espn_finals(date_str)
+            except Exception as exc:  # noqa: BLE001
+                if nba_finals is None:
+                    warn(f"could not fetch scores for {date_str} ({exc}); will retry next run.")
+                    failed += 1
+                    continue
         for row in rows:
-            score = finals.get(str(row["game_id"]))
+            score = score_for(row, nba_finals, espn_finals)
             if score is None:
                 continue  # not final yet, postponed, or id not on that date
             home, away = score
@@ -125,6 +155,10 @@ def selftest():
     ])
     assert extract_finals(header, line) == {"001": (110, 101)}
     assert extract_finals(header.drop(columns=["GAME_STATUS_ID"]), line) == {}
+    row = {"game_id": "2026-12-01_LAL_BOS", "home_team": "BOS", "away_team": "LAL"}
+    assert score_for(row, {"001": (110, 101)}, {("BOS", "LAL"): (99, 98)}) == (99, 98)
+    assert score_for({**row, "game_id": "001"}, {"001": (110, 101)}, None) == (110, 101)
+    assert score_for(row, None, None) is None
     print("selftest OK")
 
 

@@ -1,0 +1,68 @@
+import unittest
+
+from tests import _path  # noqa: F401
+import espn_data as ed
+
+
+def event(eid, day, home, away, hs=None, as_=None, completed=False):
+    return {
+        "id": eid,
+        "date": f"{day}T00:30Z",
+        "status": {"type": {"completed": completed}},
+        "competitions": [{"competitors": [
+            {"homeAway": "home", "team": {"abbreviation": home}, "score": None if hs is None else str(hs)},
+            {"homeAway": "away", "team": {"abbreviation": away}, "score": None if as_ is None else str(as_)},
+        ]}],
+    }
+
+
+SCOREBOARD = {"events": [
+    event("1", "2026-12-01", "NY", "BOS", 110, 100, completed=True),
+    event("2", "2026-12-02", "BOS", "GS", 120, 101, completed=True),
+    event("3", "2026-12-03", "GS", "NY", 99, 104, completed=True),
+    event("4", "2026-12-04", "BOS", "NY", 0, 0),                      # not played yet
+    {"competitions": [{"competitors": []}]},                          # malformed: skipped
+]}
+
+
+class ParseTests(unittest.TestCase):
+    def test_parse(self):
+        games = ed.parse_scoreboard_games(SCOREBOARD)
+        self.assertEqual(len(games), 4)
+        self.assertEqual(games[0], {"event_id": "1", "date": "2026-12-01", "home": "NYK", "away": "BOS",
+                                    "home_score": 110, "away_score": 100, "completed": True})
+        self.assertEqual(games[1]["away"], "GSW")  # ESPN abbreviation mapped to nba_api style
+
+    def test_finals_skip_unfinished(self):
+        finals = ed.finals_by_matchup(ed.parse_scoreboard_games(SCOREBOARD))
+        self.assertEqual(finals[("NYK", "BOS")], (110, 100))
+        self.assertNotIn(("BOS", "NYK"), finals)
+
+
+class StrengthTests(unittest.TestCase):
+    def test_margins(self):
+        games = ed.parse_scoreboard_games(SCOREBOARD)
+        m = ed.team_margins(games)
+        self.assertEqual(m["NYK"], round((10 + 5) / 2, 2))
+        self.assertEqual(m["BOS"], round((-10 + 19) / 2, 2))
+        self.assertEqual(m["GSW"], round((-19 - 5) / 2, 2))
+
+    def test_last_n_uses_newest(self):
+        games = ed.parse_scoreboard_games(SCOREBOARD)
+        self.assertEqual(ed.team_margins(games, last_n=1)["NYK"], 5.0)
+
+    def test_played_on(self):
+        games = ed.parse_scoreboard_games(SCOREBOARD)
+        self.assertEqual(ed.played_on(games, "2026-12-02"), {"BOS", "GSW"})
+        self.assertEqual(ed.played_on(games, "2026-12-09"), set())
+
+
+class DateTests(unittest.TestCase):
+    def test_season_start(self):
+        from datetime import date
+        self.assertEqual(ed.season_start(date(2026, 12, 22)), date(2026, 10, 1))
+        self.assertEqual(ed.season_start(date(2027, 3, 5)), date(2026, 10, 1))
+
+
+if __name__ == "__main__":
+    unittest.main()
