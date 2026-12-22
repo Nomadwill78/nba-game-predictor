@@ -328,9 +328,6 @@ def build_todays_games():
 
     if _missing(games_df, ["HOME_TEAM_ID", "VISITOR_TEAM_ID"], "ScoreboardV2 GameHeader"):
         fail("ScoreboardV2 schema changed")
-    has_game_id = "GAME_ID" in games_df.columns
-    if not has_game_id:
-        print("No NBA game ids on this slate; using date_away_home as game_id.")
 
     # Optional context. Each degrades to "no adjustment" with a warning.
     if _stats_down:
@@ -386,7 +383,9 @@ def build_todays_games():
             "weights_used": dict(weights),
         })
 
-        game_id = str(g["GAME_ID"]) if has_game_id else f"{today_str}_{away_abbr}_{home_abbr}"
+        # Same key whichever source supplied the slate, so a rerun on the other
+        # source updates this row instead of adding a duplicate prediction.
+        game_id = f"{today_str}_{away_abbr}_{home_abbr}"
         log_prediction({
             "game_date": today_str,
             "game_id": game_id,

@@ -33,6 +33,14 @@ class ParseTests(unittest.TestCase):
                                     "home_score": 110, "away_score": 100, "completed": True})
         self.assertEqual(games[1]["away"], "GSW")  # ESPN abbreviation mapped to nba_api style
 
+    def test_preseason_skipped(self):
+        pre = event("7", "2026-10-05", "NY", "BOS", 90, 80, completed=True)
+        pre["season"] = {"type": 1}
+        reg = event("8", "2026-10-25", "NY", "BOS", 90, 80, completed=True)
+        reg["season"] = {"type": 2}
+        games = ed.parse_scoreboard_games({"events": [pre, reg]})
+        self.assertEqual([g["event_id"] for g in games], ["8"])
+
     def test_finals_skip_unfinished(self):
         finals = ed.finals_by_matchup(ed.parse_scoreboard_games(SCOREBOARD))
         self.assertEqual(finals[("NYK", "BOS")], (110, 100))
@@ -55,6 +63,35 @@ class StrengthTests(unittest.TestCase):
         games = ed.parse_scoreboard_games(SCOREBOARD)
         self.assertEqual(ed.played_on(games, "2026-12-02"), {"BOS", "GSW"})
         self.assertEqual(ed.played_on(games, "2026-12-09"), set())
+
+
+class SeasonFetchTests(unittest.TestCase):
+    def setUp(self):
+        self._orig = ed.fetch_games
+        ed._cache.clear()
+
+    def tearDown(self):
+        ed.fetch_games = self._orig
+
+    def test_falls_back_to_one_day_at_a_time(self):
+        from datetime import date
+        calls = []
+
+        def fake(start, end=None):
+            calls.append((start, end))
+            if end is not None:
+                raise RuntimeError("400 Bad Request")
+            return [{"date": start.isoformat()}] if start.day == 2 else []
+
+        ed.fetch_games = fake
+        games = ed.fetch_season_games(date(2026, 10, 4))  # season from Oct 1, through Oct 3
+        self.assertEqual(games, [{"date": "2026-10-02"}])
+        self.assertEqual(len([c for c in calls if c[1] is None]), 3)
+
+    def test_range_used_when_it_works(self):
+        from datetime import date
+        ed.fetch_games = lambda start, end=None: [{"date": "x"}] if end else self.fail("per-day call")
+        self.assertEqual(ed.fetch_season_games(date(2026, 10, 4)), [{"date": "x"}])
 
 
 class DateTests(unittest.TestCase):

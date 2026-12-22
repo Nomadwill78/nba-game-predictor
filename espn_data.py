@@ -18,6 +18,7 @@ import nba_common as nc
 
 SCOREBOARD_URL = f"{nc.ESPN_BASE}/scoreboard"
 MAX_EVENTS = 1000
+PRESEASON = 1  # ESPN season.type: 1 preseason, 2 regular season, 3 postseason
 
 _cache = {}  # dates param -> parsed games, so one run asks ESPN once per range
 
@@ -46,6 +47,9 @@ def parse_scoreboard_games(scoreboard_json):
             home, away = sides["home"], sides["away"]
             status = (ev.get("status") or comp.get("status") or {}).get("type") or {}
             day = str(ev.get("date") or comp.get("date") or "")[:10]
+            season_type = (ev.get("season") or {}).get("type")
+            if season_type is not None and _to_int(season_type) == PRESEASON:
+                continue  # preseason results say little about team strength
             games.append({
                 "event_id": str(ev.get("id", "")),
                 "date": day,
@@ -125,10 +129,46 @@ def season_start(today):
     return date(year, 10, 1)
 
 
+def fetch_season_games(today):
+    """Completed-or-not games from season start to yesterday. Raises if ESPN is unreachable.
+
+    Tries one date-range request first. If ESPN refuses ranges or returns
+    nothing, asks one day at a time (cached, so recent form reuses it).
+    """
+    start, end = season_start(today), today - timedelta(days=1)
+    if end < start:
+        return []
+    key = ("season", start, end)
+    if key in _cache:
+        return [dict(g) for g in _cache[key]]
+    games = _fetch_season_games(start, end)
+    _cache[key] = games
+    return [dict(g) for g in games]
+
+
+def _fetch_season_games(start, end):
+    try:
+        games = fetch_games(start, end)
+        if games:
+            return games
+    except Exception as exc:  # noqa: BLE001
+        nc.warn(f"ESPN refused a date-range request ({exc}); asking one day at a time.")
+    games, errors, day = [], 0, start
+    while day <= end:
+        try:
+            games.extend(fetch_games(day))
+        except Exception:  # noqa: BLE001 - one bad day should not sink the season
+            errors += 1
+        day += timedelta(days=1)
+    if errors and not games:
+        raise RuntimeError(f"ESPN did not answer for any of {errors} days")
+    return games
+
+
 def fetch_season_margins(today, last_n=None):
     """{abbr: avg margin} for this season up to yesterday; {} on failure."""
     try:
-        games = fetch_games(season_start(today), today - timedelta(days=1))
+        games = fetch_season_games(today)
     except Exception as exc:  # noqa: BLE001
         nc.warn(f"could not fetch season results from ESPN ({exc}).")
         return {}
