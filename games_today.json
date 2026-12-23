@@ -1,110 +1,257 @@
 [
   {
-    "away": "OKC",
-    "home": "CHA",
-    "away_net": 2.8,
-    "home_net": -5.8,
-    "away_b2b": false,
+    "away": "DET",
+    "home": "ATL",
+    "away_net": 3.0,
+    "home_net": 2.15,
+    "away_b2b": true,
     "home_b2b": false,
-    "proj_margin": -6.1
+    "inj_adj": 0.0,
+    "market_margin": null,
+    "proj_margin": 3.4,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
   },
   {
-    "away": "NYK",
-    "home": "WAS",
-    "away_net": 2.9,
-    "home_net": -7.2,
+    "away": "CHA",
+    "home": "ORL",
+    "away_net": -2.38,
+    "home_net": 2.35,
     "away_b2b": false,
     "home_b2b": false,
-    "proj_margin": -7.6
-  },
-  {
-    "away": "GSW",
-    "home": "TOR",
-    "away_net": -0.5,
-    "home_net": 0.6,
-    "away_b2b": false,
-    "home_b2b": false,
-    "proj_margin": 3.6
-  },
-  {
-    "away": "UTA",
-    "home": "BOS",
-    "away_net": -6.5,
-    "home_net": 9.7,
-    "away_b2b": false,
-    "home_b2b": false,
-    "proj_margin": 18.7
-  },
-  {
-    "away": "ORL",
-    "home": "BKN",
-    "away_net": 0.4,
-    "home_net": -5.6,
-    "away_b2b": false,
-    "home_b2b": false,
-    "proj_margin": -3.5
+    "inj_adj": 0.0,
+    "market_margin": 3.5,
+    "proj_margin": 5.6,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
   },
   {
     "away": "CLE",
-    "home": "DET",
-    "away_net": -2.1,
-    "home_net": 3.6,
+    "home": "WAS",
+    "away_net": -3.71,
+    "home_net": -6.02,
     "away_b2b": false,
-    "home_b2b": false,
-    "proj_margin": 8.2
+    "home_b2b": true,
+    "inj_adj": 0.0,
+    "market_margin": null,
+    "proj_margin": -0.5,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
   },
   {
-    "away": "LAC",
-    "home": "MIA",
-    "away_net": -6.9,
-    "home_net": 1.9,
+    "away": "POR",
+    "home": "BOS",
+    "away_net": 1.45,
+    "home_net": 8.88,
     "away_b2b": false,
     "home_b2b": false,
-    "proj_margin": 11.3
+    "inj_adj": 0.0,
+    "market_margin": 9.5,
+    "proj_margin": 7.3,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
   },
   {
-    "away": "HOU",
-    "home": "MEM",
-    "away_net": 8.7,
-    "home_net": 7.2,
+    "away": "SAS",
+    "home": "BKN",
+    "away_net": 8.35,
+    "home_net": -2.84,
     "away_b2b": false,
     "home_b2b": false,
-    "proj_margin": 1.0
-  },
-  {
-    "away": "PHX",
-    "home": "MIL",
-    "away_net": -1.0,
-    "home_net": -10.8,
-    "away_b2b": false,
-    "home_b2b": false,
-    "proj_margin": -7.3
-  },
-  {
-    "away": "LAL",
-    "home": "MIN",
-    "away_net": 5.6,
-    "home_net": 8.1,
-    "away_b2b": false,
-    "home_b2b": false,
-    "proj_margin": 5.0
-  },
-  {
-    "away": "SAC",
-    "home": "NOP",
-    "away_net": -11.8,
-    "home_net": -5.3,
-    "away_b2b": false,
-    "home_b2b": false,
-    "proj_margin": 9.0
+    "inj_adj": 0.0,
+    "market_margin": -11.5,
+    "proj_margin": -4.8,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
   },
   {
     "away": "CHI",
-    "home": "SAS",
-    "away_net": -4.0,
-    "home_net": 10.5,
+    "home": "MIA",
+    "away_net": -2.7,
+    "home_net": 3.95,
     "away_b2b": false,
     "home_b2b": false,
-    "proj_margin": 17.0
+    "inj_adj": 0.0,
+    "market_margin": 8.5,
+    "proj_margin": 6.8,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "UTA",
+    "home": "NYK",
+    "away_net": -5.83,
+    "home_net": 1.07,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": 8.5,
+    "proj_margin": 7.0,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "HOU",
+    "home": "PHI",
+    "away_net": 8.01,
+    "home_net": -2.5,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": -5.5,
+    "proj_margin": -4.3,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "TOR",
+    "home": "MEM",
+    "away_net": 0.18,
+    "home_net": 3.89,
+    "away_b2b": true,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": null,
+    "proj_margin": 6.4,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "MIN",
+    "home": "MIL",
+    "away_net": 5.65,
+    "home_net": -9.85,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": -10.5,
+    "proj_margin": -7.6,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "OKC",
+    "home": "NOP",
+    "away_net": 2.15,
+    "home_net": -5.62,
+    "away_b2b": true,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": null,
+    "proj_margin": -1.1,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "IND",
+    "home": "PHX",
+    "away_net": 1.05,
+    "home_net": -0.24,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": 3.5,
+    "proj_margin": 1.7,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "DEN",
+    "home": "LAL",
+    "away_net": 0.42,
+    "home_net": 4.81,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": 4.5,
+    "proj_margin": 5.4,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "DAL",
+    "home": "SAC",
+    "away_net": 2.41,
+    "home_net": -11.68,
+    "away_b2b": true,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": null,
+    "proj_margin": -5.2,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "away": "GSW",
+    "home": "LAC",
+    "away_net": -1.49,
+    "home_net": -8.68,
+    "away_b2b": true,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": null,
+    "proj_margin": -0.7,
+    "weights_used": {
+      "net_rating_weight": 0.65,
+      "home_court_edge": 2.5,
+      "rest_penalty": 1.5,
+      "injury_scale": 0.15
+    }
   }
 ]
