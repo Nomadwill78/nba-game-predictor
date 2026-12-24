@@ -9,6 +9,9 @@ from datetime import datetime, timezone
 
 import httpx
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import nba_common as nc  # noqa: E402
+
 LR = 0.05
 TIMEOUT = 15.0
 DEFAULTS = {"net_rating_weight": 0.55, "home_court_edge": 1.8, "rest_penalty": 2.0, "injury_scale": 0.15}
@@ -117,7 +120,7 @@ def latest_weights(db):
 
 
 def main():
-    url = os.environ.get("SUPABASE_URL", "").strip()
+    url = nc.clean_supabase_url(os.environ.get("SUPABASE_URL"))
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     if not url or not key:
         print("ERROR: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set.", file=sys.stderr)

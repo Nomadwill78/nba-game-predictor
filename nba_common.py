@@ -217,8 +217,14 @@ def fetch_b2b_team_ids(season, today, headers):
 
 # ------------------------------------------------------------- supabase ---
 
+def clean_supabase_url(url):
+    """Project URL only: the dashboard also shows it with /rest/v1/ on the end."""
+    url = (url or "").strip().rstrip("/")
+    return url[: -len("/rest/v1")] if url.endswith("/rest/v1") else url
+
+
 def supabase_config():
-    url = (os.environ.get("SUPABASE_URL") or "").strip().rstrip("/")
+    url = clean_supabase_url(os.environ.get("SUPABASE_URL"))
     key = (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
     return (url, key) if url and key else None
 

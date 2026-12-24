@@ -64,5 +64,10 @@ class RestTests(unittest.TestCase):
         self.assertIsNone(nc.b2b_team_ids(df.drop(columns=["TEAM_ID"]), date(2026, 12, 19)))
 
 
+class SupabaseUrlTests(unittest.TestCase):
+    def test_clean_url(self):
+        for raw in ("https://x.supabase.co", "https://x.supabase.co/", " https://x.supabase.co/rest/v1/ "):
+            self.assertEqual(nc.clean_supabase_url(raw), "https://x.supabase.co")
+
 if __name__ == "__main__":
     unittest.main()

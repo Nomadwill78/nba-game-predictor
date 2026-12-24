@@ -29,6 +29,27 @@ class ProjectMarginTests(unittest.TestCase):
         self.assertEqual(capped, f.MAX_INJURY_ADJ)
 
 
+class KeepPublishedTests(unittest.TestCase):
+    def game(self, date, margin, home="NYK"):
+        return {"date": date, "home": home, "away": "CLE", "proj_margin": margin}
+
+    def test_started_game_keeps_the_published_pick(self):
+        old, new = self.game("2026-12-25", 4.0), self.game("2026-12-25", 9.0)
+        self.assertEqual(f.keep_published([new], [old], {("NYK", "CLE")}), [old])
+
+    def test_unstarted_game_updates(self):
+        old, new = self.game("2026-12-25", 4.0), self.game("2026-12-25", 9.0)
+        self.assertEqual(f.keep_published([new], [old], set()), [new])
+
+    def test_yesterdays_same_matchup_is_not_reused(self):
+        old, new = self.game("2026-12-24", 4.0), self.game("2026-12-25", 9.0)
+        self.assertEqual(f.keep_published([new], [old], {("NYK", "CLE")}), [new])
+
+    def test_unknown_start_status_keeps_the_published_pick(self):
+        old, new = self.game("2026-12-25", 4.0), self.game("2026-12-25", 9.0)
+        self.assertEqual(f.keep_published([new], [old], None), [old])
+
+
 class HelperTests(unittest.TestCase):
     def test_win_prob(self):
         self.assertEqual(f.home_win_prob(0), 0.5)

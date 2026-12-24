@@ -2,11 +2,15 @@
 
 on:
   schedule:
-    - cron: "17 12 * * *"
+    # Every 2 hours, about 6am to 6pm Eastern. GitHub often starts these hours late.
+    - cron: "17 11,13,15,17,19,21,23 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: pre-tipoff
 
 jobs:
   fetch-and-commit:

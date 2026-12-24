@@ -249,6 +249,29 @@ def _load_cached_net_ratings(abbr_map):
     return cached
 
 
+def keep_published(games, previous, started):
+    """Swap in the already-published row for games that have tipped off.
+
+    `started` is a set of (home, away), or None if unknown (keep every
+    published row). Rows only match on the same date.
+    """
+    published = {(g.get("date"), g.get("home"), g.get("away")): g for g in previous if isinstance(g, dict)}
+    return [
+        published.get((g["date"], g["home"], g["away"]), g)
+        if started is None or (g["home"], g["away"]) in started else g
+        for g in games
+    ]
+
+
+def _load_published():
+    try:
+        with open(OUTPUT_FILE, encoding="utf-8-sig") as f:
+            rows = json.load(f)
+        return rows if isinstance(rows, list) else []
+    except (OSError, ValueError):
+        return []
+
+
 def build_todays_games():
     today = nc.game_day()
     today_str = today.strftime("%Y-%m-%d")
@@ -353,6 +376,13 @@ def build_todays_games():
         except Exception as exc:  # noqa: BLE001
             warn(f"could not fetch player logs for injury impact ({exc}); injuries ignored.")
 
+    # Runs repeat through the day: never rewrite a saved pick once its game has started.
+    try:
+        started = espn_data.started_matchups(espn_data.fetch_games(today.date()))
+    except Exception as exc:  # noqa: BLE001
+        warn(f"could not check which games have started ({exc}); not saving predictions this run.")
+        started = None
+
     games_out = []
     for _, g in games_df.iterrows():
         home_id = int(g["HOME_TEAM_ID"])
@@ -371,6 +401,7 @@ def build_todays_games():
         market_margin = market.get((home_abbr, away_abbr))
 
         games_out.append({
+            "date": today_str,
             "away": away_abbr,
             "home": home_abbr,
             "away_net": away_net,
@@ -386,6 +417,8 @@ def build_todays_games():
         # Same key whichever source supplied the slate, so a rerun on the other
         # source updates this row instead of adding a duplicate prediction.
         game_id = f"{today_str}_{away_abbr}_{home_abbr}"
+        if started is None or (home_abbr, away_abbr) in started:
+            continue
         log_prediction({
             "game_date": today_str,
             "game_id": game_id,
@@ -403,6 +436,8 @@ def build_todays_games():
                 "inj_diff": round(inj_diff, 2),
             },
         })
+
+    games_out = keep_published(games_out, _load_published(), started)
 
     with open(OUTPUT_FILE, "w") as f:
         json.dump(games_out, f, indent=2)

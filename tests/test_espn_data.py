@@ -30,7 +30,7 @@ class ParseTests(unittest.TestCase):
         games = ed.parse_scoreboard_games(SCOREBOARD)
         self.assertEqual(len(games), 4)
         self.assertEqual(games[0], {"event_id": "1", "date": "2026-12-01", "home": "NYK", "away": "BOS",
-                                    "home_score": 110, "away_score": 100, "completed": True})
+                                    "home_score": 110, "away_score": 100, "completed": True, "started": True})
         self.assertEqual(games[1]["away"], "GSW")  # ESPN abbreviation mapped to nba_api style
 
     def test_preseason_skipped(self):
@@ -100,6 +100,15 @@ class DateTests(unittest.TestCase):
         self.assertEqual(ed.season_start(date(2026, 12, 22)), date(2026, 10, 1))
         self.assertEqual(ed.season_start(date(2027, 3, 5)), date(2026, 10, 1))
 
+
+class StartedTests(unittest.TestCase):
+    def test_started_matchups(self):
+        def ev(home, away, state):
+            return {"date": "2026-12-25T17:00Z", "status": {"type": {"state": state}}, "competitions": [{"competitors": [
+                {"homeAway": "home", "team": {"abbreviation": home}},
+                {"homeAway": "away", "team": {"abbreviation": away}}]}]}
+        games = ed.parse_scoreboard_games({"events": [ev("NY", "CLE", "in"), ev("LAL", "DEN", "pre"), ev("BOS", "PHI", "post")]})
+        self.assertEqual(ed.started_matchups(games), {("NYK", "CLE"), ("BOS", "PHI")})
 
 if __name__ == "__main__":
     unittest.main()
