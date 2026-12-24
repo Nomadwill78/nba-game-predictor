@@ -13,11 +13,12 @@
       --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px; }
+    html { font-size: 16px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(1200px 600px at 10% -10%, #14213a 0%, var(--bg) 55%); background-color: var(--bg); color: var(--text); line-height: 1.55; padding: 20px; min-height: 100vh; }
     .container { max-width: 1280px; margin: 0 auto; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
-    .title-group h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    .title-group p { color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
+    .title-group h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+    .title-group p { color: var(--muted); font-size: 1rem; margin-top: 2px; }
     .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
@@ -32,15 +33,17 @@
     .control-item label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     .control-item label span { color: var(--text); font-variant-numeric: tabular-nums; }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tab-btn { white-space: nowrap; font-size: 0.95rem; }
     .tab-btn { background: transparent; border: 1px solid transparent; color: var(--muted); }
     .tab-btn.active { background: var(--surface-alt); border-color: var(--border); color: var(--text); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; overflow-x: auto; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
-    .card-header h2 { font-size: 1.05rem; font-weight: 600; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .card-header h2 { font-size: 1.2rem; font-weight: 700; }
+    .card-header .sub { font-size: 0.9rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 1rem; }
     th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
     tr:last-child td { border-bottom: none; }
@@ -66,7 +69,40 @@
     .chart-box h3 { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     .chart-box svg { width: 100%; height: 190px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; }
     .legend span { margin-right: 14px; font-size: 0.78rem; color: var(--muted); }
-    .empty-note { color: var(--muted); font-size: 0.9rem; padding: 8px 0; }
+    .empty-note { color: var(--muted); font-size: 1rem; padding: 8px 0; }
+    details.settings { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 24px; }
+    details.settings > summary { cursor: pointer; padding: 14px 16px; font-weight: 600; color: var(--muted); list-style: none; }
+    details.settings > summary::-webkit-details-marker { display: none; }
+    details.settings > summary::before { content: "\25B8"; display: inline-block; margin-right: 8px; transition: transform 0.15s; }
+    details.settings[open] > summary::before { transform: rotate(90deg); }
+    details.settings .controls-grid { border: none; margin: 0; padding-top: 0; background: transparent; }
+    .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .pick-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .pick-card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pick-card .matchup { color: var(--muted); font-size: 0.9rem; }
+    .pick-card .label { font-size: 1.15rem; font-weight: 700; }
+    .pick-card .detail { color: var(--muted); font-size: 0.95rem; }
+    .pick-card .prob { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .meter { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .meter > span { display: block; height: 100%; background: var(--accent); }
+    .badge.strong { background: var(--green-bg); color: var(--green); }
+    .badge.solid { background: rgba(59,130,246,0.16); color: #7fb0ff; }
+    .badge.toss-up { background: var(--red-bg); color: var(--red); }
+    .parlay-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .parlay-card .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .parlay-card .head .prob { font-size: 1.4rem; font-weight: 800; }
+    .parlay-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .parlay-card li { display: flex; justify-content: space-between; gap: 10px; font-size: 1rem; border-top: 1px dashed var(--border); padding-top: 6px; }
+    .parlay-card li .leg-meta { color: var(--muted); white-space: nowrap; }
+    .kind { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; margin-right: 6px; }
+    .note { background: var(--amber-bg); color: var(--amber); border-radius: 10px; padding: 10px 14px; font-size: 0.95rem; margin-bottom: 14px; }
+    .fine-print { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .title-group h1 { font-size: 1.4rem; }
+      header { align-items: flex-start; }
+      .card { padding: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -85,7 +121,9 @@
         <button id="exportCsvBtn" class="primary" type="button">Export Step 10 CSV</button>
       </div>
     </header>
-    <section class="controls-grid">
+    <details class="settings">
+      <summary>Model settings (tweak the formula)</summary>
+      <section class="controls-grid">
       <div class="control-item">
         <label>Home Court Edge <span id="homeEdgeVal">+2.5 pts</span></label>
         <input type="range" id="homeEdge" min="0" max="6" step="0.01" value="1.8" />
@@ -103,17 +141,38 @@
         <input type="range" id="blowoutTrigger" min="8" max="20" step="0.5" value="12.0" />
       </div>
     </section>
+    </details>
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="gamesTab">Team Spreads & Win Prob</button>
+      <button class="tab-btn active" data-tab="picksTab">Picks &amp; Parlays</button>
+      <button class="tab-btn" data-tab="gamesTab">Team Spreads & Win Prob</button>
       <button class="tab-btn" data-tab="propsTab">Player Props Engine</button>
       <button class="tab-btn" data-tab="trackerTab">Unified Accuracy Tracker</button>
       <button class="tab-btn" data-tab="perfTab">Model Performance</button>
     </nav>
-    <section id="gamesTab" class="tab-panel active">
+    <section id="picksTab" class="tab-panel active">
+      <div id="picksNote"></div>
+      <div class="card">
+        <div class="card-header"><h2>Team Picks</h2><span class="sub">Model's winner for each game, strongest first</span></div>
+        <div id="teamPicks" class="pick-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Player Prop Picks</h2><span class="sub">Highest milestone each player clears at least 60% of the time</span></div>
+        <div id="propPicks" class="pick-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Suggested Parlays</h2><span class="sub">Mix of team and prop picks, one pick per game</span></div>
+        <h3 style="font-size:1rem;margin:4px 0 10px;color:var(--muted);">2 picks</h3>
+        <div id="parlays2" class="pick-grid"></div>
+        <h3 style="font-size:1rem;margin:18px 0 10px;color:var(--muted);">3 picks</h3>
+        <div id="parlays3" class="pick-grid"></div>
+        <p class="fine-print">Chances are the model's estimates. Parlay chance multiplies the picks' chances, which assumes the games don't affect each other. "Fair odds" are what those chances are worth with no bookmaker cut: a book price longer than fair odds is better value. This page suggests picks only; it places no bets.</p>
+      </div>
+    </section>
+    <section id="gamesTab" class="tab-panel">
       <div class="card">
         <div class="card-header">
           <h2>Tonight's Matchup Projections</h2>
-          <span style="font-size:0.8rem;color:var(--muted);">Formula: (Home Net - Away Net) x Weight + Home Edge + Rest Mod + Inj Mod</span>
+          <span class="sub">Formula: (Home Net - Away Net) x Weight + Home Edge + Rest Mod + Inj Mod</span>
         </div>
         <table>
           <thead><tr><th>Matchup</th><th>Away Net</th><th>Home Net</th><th>Rest Mod</th><th>Inj Mod</th><th>Proj Margin (Home)</th><th>Market</th><th>Projected Winner</th><th>Win Prob</th><th>Game Flow</th></tr></thead>
@@ -125,7 +184,7 @@
       <div class="card">
         <div class="card-header">
           <h2>Custom Player Prop Simulator</h2>
-          <span style="font-size:0.8rem;color:var(--muted);">Auto-pulls live roster rates when JSON is loaded</span>
+          <span class="sub">Auto-pulls live roster rates when JSON is loaded</span>
         </div>
         <form id="customPropForm" class="builder-form">
           <div class="form-group"><label>Player Name</label><input type="text" id="propPlayerInput" list="rosterDatalist" placeholder="e.g. Deni Avdija" required /><datalist id="rosterDatalist"></datalist></div>
@@ -141,7 +200,7 @@
       <div class="card">
         <div class="card-header">
           <h2>Player Prop Projections Board</h2>
-          <span style="font-size:0.8rem;color:var(--muted);">Applies -2.5 min blowout discount if |Proj Margin| >= Blowout Trigger</span>
+          <span class="sub">Applies -2.5 min blowout discount if |Proj Margin| >= Blowout Trigger</span>
         </div>
         <table>
           <thead><tr><th>Player</th><th>Matchup</th><th>Stat</th><th>Line (Odds)</th><th>Proj Mins</th><th>Rate / Min</th><th>Env Mult</th><th>Model Proj</th><th>Edge</th><th>Verdict</th></tr></thead>
@@ -165,6 +224,7 @@
       </div>
     </section>
   </div>
+  <script src="./picks.js"></script>
   <script>
     const FALLBACK_GAMES = [
       { id: "g1", away: "DEN", home: "POR", awayNet: 2.1, homeNet: 6.3, awayB2B: false, homeB2B: false, proj_margin: 6.7 },
@@ -180,7 +240,7 @@
       { id: "p6", gameIdx: 2, player: "Ja Morant", team: "MEM", stat: "PTS", line: 19.5, odds: "-130", baseMin: 31.0, rate: 0.61, defMult: 1.01 }
     ];
     let weightsSeeded = false;
-    let gamesData = [...FALLBACK_GAMES], propsData = [...FALLBACK_PROPS], liveRoster = [];
+    let gamesData = [...FALLBACK_GAMES], propsData = [...FALLBACK_PROPS], liveRoster = [], isLive = false, propsUpdatedAt = null, slateDate = null;
     let grades = JSON.parse(localStorage.getItem("nba_predictor_grades_v2") || "{}");
     const homeEdgeEl = document.getElementById("homeEdge"), netWeightEl = document.getElementById("netWeight"), restPenaltyEl = document.getElementById("restPenalty"), blowoutTriggerEl = document.getElementById("blowoutTrigger");
 
@@ -211,6 +271,9 @@
         ]);
         if (!gamesRes.ok || !propsRes.ok) throw new Error("JSON not found");
         const liveGames = await gamesRes.json(), livePropsPayload = await propsRes.json();
+        isLive = true; gamesData = [];
+        slateDate = Array.isArray(liveGames) && liveGames[0] ? (liveGames[0].date || null) : null;
+        propsUpdatedAt = livePropsPayload && livePropsPayload.updated_at ? livePropsPayload.updated_at : null;
         if (Array.isArray(liveGames) && liveGames.length > 0) {
           if (!weightsSeeded && liveGames[0] && liveGames[0].weights_used) { seedSliders(liveGames[0].weights_used); weightsSeeded = true; }
           gamesData = liveGames.map((g, i) => ({ id: `live_g_${i}`, away: g.away, home: g.home, awayNet: g.away_net ?? 0, homeNet: g.home_net ?? 0, awayB2B: Boolean(g.away_b2b), homeB2B: Boolean(g.home_b2b), proj_margin: Number(g.proj_margin ?? 0), injAdj: Number(g.inj_adj ?? 0), market: g.market_margin ?? null }));
@@ -225,7 +288,7 @@
         pill.className = "status-pill live";
         text.textContent = `LIVE JSON${livePropsPayload.updated_at ? ` (${livePropsPayload.updated_at.slice(11, 16)} UTC)` : ""}`;
       } catch {
-        gamesData = [...FALLBACK_GAMES]; propsData = [...FALLBACK_PROPS];
+        gamesData = [...FALLBACK_GAMES]; propsData = [...FALLBACK_PROPS]; isLive = false; liveRoster = [];
         pill.className = "status-pill fallback"; text.textContent = "OFFLINE FALLBACK";
       }
       document.getElementById("propGameSelect").innerHTML = gamesData.map((g, idx) => `<option value="${idx}">${g.away} @ ${g.home}</option>`).join("");
@@ -274,8 +337,54 @@
       });
     }
 
+    function esc(v) { return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function pct(p) { return `${Math.round(p * 100)}%`; }
+
+    function renderPicks(cg) {
+      const P = window.Picks, note = document.getElementById("picksNote");
+      if (!P) { note.innerHTML = '<div class="note">The picks module didn\'t load. Try reloading the page.</div>'; return; }
+      const team = P.teamPicks(cg.map(g => ({ away: g.away, home: g.home, margin: g.margin, market: g.market })));
+      const active = new Set(cg.map(g => `${g.away}@${g.home}`));
+      const props = P.propPicks(liveRoster, active);
+      const notes = [];
+      if (!isLive) notes.push("Showing sample games because today's data file couldn't load.");
+      else if (cg.length === 0) notes.push("No games on today's slate. Picks show up once the next slate is posted.");
+      if (isLive && cg.length > 0 && props.length === 0) {
+        const when = propsUpdatedAt ? ` (last updated ${propsUpdatedAt.slice(0, 10)})` : "";
+        notes.push(`Player projections don't cover today's games${when}, so prop picks and parlays are waiting on fresh player data.`);
+      }
+      note.innerHTML = notes.map(n => `<div class="note">${esc(n)}</div>`).join("");
+      document.getElementById("teamPicks").innerHTML = team.length ? team.map(t => `
+        <div class="pick-card">
+          <div class="top"><span class="matchup">${esc(t.matchup)}</span><span class="badge ${t.tier.toLowerCase()}">${t.tier.toUpperCase()}</span></div>
+          <div class="label">${esc(t.label)}</div>
+          <div class="detail">${esc(t.detail)}${t.marketEdge == null ? "" : ` &middot; ${t.marketEdge >= 0 ? "+" : ""}${t.marketEdge.toFixed(1)} vs market`}</div>
+          <div class="top"><span class="prob">${pct(t.prob)}</span><span class="detail">fair ${P.fmtOdds(P.fairAmericanOdds(t.prob))}</span></div>
+          <div class="meter"><span style="width:${Math.round(t.prob * 100)}%"></span></div>
+        </div>`).join("") : '<p class="empty-note">No team picks yet.</p>';
+      document.getElementById("propPicks").innerHTML = props.length ? props.slice(0, 12).map(x => `
+        <div class="pick-card">
+          <div class="top"><span class="matchup">${esc(x.team)} &middot; ${esc(x.matchup)}</span><span class="badge ${x.tier.toLowerCase()}">${x.tier.toUpperCase()}</span></div>
+          <div class="label">${esc(x.label)}</div>
+          <div class="detail">${esc(x.detail)}</div>
+          <div class="top"><span class="prob">${pct(x.prob)}</span><span class="detail">fair ${P.fmtOdds(P.fairAmericanOdds(x.prob))}</span></div>
+          <div class="meter"><span style="width:${Math.round(x.prob * 100)}%"></span></div>
+        </div>`).join("") : '<p class="empty-note">No prop picks for today\'s games yet.</p>';
+      const parlays = P.buildParlays(team, props);
+      [2, 3].forEach(k => {
+        const list = parlays[k] || [];
+        document.getElementById(`parlays${k}`).innerHTML = list.length ? list.map(pl => `
+          <div class="parlay-card">
+            <div class="head"><span class="prob">${pct(pl.prob)}</span><span class="detail">fair odds ${P.fmtOdds(pl.fairOdds)}</span></div>
+            <ul>${pl.legs.map(l => `<li><span><span class="kind">${l.kind === "team" ? "Team" : "Prop"}</span>${esc(l.label)}</span><span class="leg-meta">${pct(l.prob)}</span></li>`).join("")}</ul>
+          </div>`).join("") : `<p class="empty-note">Needs at least one team pick and one prop pick from ${k} different games.</p>`;
+      });
+    }
+
     function renderAll() {
       const cg = computeGameMargins(), cp = computeProps(cg);
+      renderPicks(cg);
+      if (isLive) document.getElementById("slateSubtitle").textContent = cg.length ? `${slateDate ? slateDate + " \u00b7 " : ""}${cg.length} game${cg.length === 1 ? "" : "s"} on the slate` : "No games on today's slate";
       document.getElementById("gamesTableBody").innerHTML = cg.map(g => {
         const w = g.margin >= 0 ? `${g.home} -${Math.abs(g.margin).toFixed(1)}` : `${g.away} -${Math.abs(g.margin).toFixed(1)}`;
         return `<tr><td><strong>${g.away} @ ${g.home}</strong></td><td>${g.awayNet > 0 ? "+" : ""}${g.awayNet.toFixed(1)}</td><td>${g.homeNet > 0 ? "+" : ""}${g.homeNet.toFixed(1)}</td><td>${g.restMod >= 0 ? "+" : ""}${g.restMod.toFixed(1)}</td><td>${g.injAdj >= 0 ? "+" : ""}${g.injAdj.toFixed(1)}</td><td><strong>${g.margin >= 0 ? "+" : ""}${g.margin.toFixed(1)}</strong></td><td>${g.market == null ? "&mdash;" : (g.market >= 0 ? "+" : "") + Number(g.market).toFixed(1)}</td><td>${w}</td><td>${g.margin >= 0 ? g.winProb : 100 - g.winProb}%</td><td>${g.isBlowout ? '<span class="badge lean">BLOWOUT (-2.5m)</span>' : '<span class="badge play">COMPETITIVE</span>'}</td></tr>`;
