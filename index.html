@@ -88,11 +88,11 @@
     <section class="controls-grid">
       <div class="control-item">
         <label>Home Court Edge <span id="homeEdgeVal">+2.5 pts</span></label>
-        <input type="range" id="homeEdge" min="0" max="6" step="0.01" value="2.5" />
+        <input type="range" id="homeEdge" min="0" max="6" step="0.01" value="1.8" />
       </div>
       <div class="control-item">
         <label>Net Rating Weight <span id="netWeightVal">1.00x</span></label>
-        <input type="range" id="netWeight" min="0.2" max="1.5" step="0.01" value="1.0" />
+        <input type="range" id="netWeight" min="0.2" max="1.5" step="0.01" value="0.55" />
       </div>
       <div class="control-item">
         <label>B2B Rest Penalty <span id="restPenaltyVal">-2.0 pts</span></label>
@@ -244,7 +244,7 @@
     document.getElementById("propPlayerInput").addEventListener("input", autoFillRate);
     document.getElementById("propStatSelect").addEventListener("change", autoFillRate);
 
-    // Same win-probability curve the backend logs: normal CDF, 12-pt margin stdev.
+    // Same win-probability curve the backend logs: normal CDF, 14-pt margin stdev.
     function normCdf(z) {
       const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
       const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
@@ -261,7 +261,7 @@
         let restMod = (g.awayB2B ? Math.abs(restPen) : 0) + (g.homeB2B ? restPen : 0);
         const injAdj = g.injAdj || 0;
         const margin = (g.homeNet !== 0 || g.awayNet !== 0) ? ((g.homeNet - g.awayNet) * netWeight) + homeEdge + restMod + injAdj : g.proj_margin;
-        return { ...g, restMod, injAdj, margin, winProb: Math.min(99, Math.max(1, Math.round(100 * normCdf(margin / 12)))), isBlowout: Math.abs(margin) >= blowoutThresh };
+        return { ...g, restMod, injAdj, margin, winProb: Math.min(99, Math.max(1, Math.round(100 * normCdf(margin / 14)))), isBlowout: Math.abs(margin) >= blowoutThresh };
       });
     }
 
