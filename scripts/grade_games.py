@@ -14,6 +14,7 @@ import httpx
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import espn_data  # noqa: E402
+import nba_common as nc  # noqa: E402
 
 TIMEOUT = 15.0
 FINAL_STATUS = 3  # GAME_STATUS_ID for a finished game
@@ -79,7 +80,7 @@ def fetch_finals(date_str):
 
 
 def main():
-    url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    url = nc.clean_supabase_url(os.environ.get("SUPABASE_URL"))
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     if not url or not key:
         print("ERROR: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set.", file=sys.stderr)

@@ -58,10 +58,16 @@ def parse_scoreboard_games(scoreboard_json):
                 "home_score": _to_int(home.get("score")),
                 "away_score": _to_int(away.get("score")),
                 "completed": bool(status.get("completed")),
+                "started": status.get("state") in ("in", "post") or bool(status.get("completed")),
             })
         except (KeyError, IndexError, TypeError, AttributeError):
             continue
     return games
+
+
+def started_matchups(games):
+    """{(home, away)} for games that have tipped off (or finished)."""
+    return {(g["home"], g["away"]) for g in games if g.get("started")}
 
 
 def finals_by_matchup(games):
