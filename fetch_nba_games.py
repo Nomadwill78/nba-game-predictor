@@ -249,6 +249,29 @@ def _load_cached_net_ratings(abbr_map):
     return cached
 
 
+def keep_published(games, previous, started):
+    """Swap in the already-published row for games that have tipped off.
+
+    `started` is a set of (home, away), or None if unknown (keep every
+    published row). Rows only match on the same date.
+    """
+    published = {(g.get("date"), g.get("home"), g.get("away")): g for g in previous if isinstance(g, dict)}
+    return [
+        published.get((g["date"], g["home"], g["away"]), g)
+        if started is None or (g["home"], g["away"]) in started else g
+        for g in games
+    ]
+
+
+def _load_published():
+    try:
+        with open(OUTPUT_FILE, encoding="utf-8-sig") as f:
+            rows = json.load(f)
+        return rows if isinstance(rows, list) else []
+    except (OSError, ValueError):
+        return []
+
+
 def build_todays_games():
     today = nc.game_day()
     today_str = today.strftime("%Y-%m-%d")
@@ -378,6 +401,7 @@ def build_todays_games():
         market_margin = market.get((home_abbr, away_abbr))
 
         games_out.append({
+            "date": today_str,
             "away": away_abbr,
             "home": home_abbr,
             "away_net": away_net,
@@ -412,6 +436,8 @@ def build_todays_games():
                 "inj_diff": round(inj_diff, 2),
             },
         })
+
+    games_out = keep_published(games_out, _load_published(), started)
 
     with open(OUTPUT_FILE, "w") as f:
         json.dump(games_out, f, indent=2)
