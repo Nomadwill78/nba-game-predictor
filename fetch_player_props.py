@@ -235,7 +235,7 @@ def build_player_projections():
         json.dump(payload, f, indent=2)
 
     print(f"Saved {len(projections)} player projections to {OUTPUT_FILE}.")
-    log_props(projections, datetime.now().strftime("%Y-%m-%d"))
+    log_props(projections, nc.game_day().strftime("%Y-%m-%d"))
 
 if __name__ == "__main__":
     build_player_projections()

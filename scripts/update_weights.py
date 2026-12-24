@@ -11,7 +11,7 @@ import httpx
 
 LR = 0.05
 TIMEOUT = 15.0
-DEFAULTS = {"net_rating_weight": 0.65, "home_court_edge": 2.5, "rest_penalty": 1.5, "injury_scale": 0.15}
+DEFAULTS = {"net_rating_weight": 0.55, "home_court_edge": 1.8, "rest_penalty": 2.0, "injury_scale": 0.15}
 BOUNDS = {
     "home_court_edge": (0.0, 6.0),
     "net_rating_weight": (0.2, 1.2),

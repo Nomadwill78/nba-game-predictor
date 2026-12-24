@@ -24,9 +24,9 @@ alter table public.nba_predictions add column if not exists model_version text;
 create table if not exists public.nba_model_weights (
   id                 bigserial primary key,
   effective_date     date unique,
-  net_rating_weight  numeric default 0.65,
-  home_court_edge    numeric default 2.5,
-  rest_penalty       numeric default 1.5,
+  net_rating_weight  numeric default 0.55,
+  home_court_edge    numeric default 1.8,
+  rest_penalty       numeric default 2.0,
   sample_size        int default 0,
   mae                numeric,
   notes              text,

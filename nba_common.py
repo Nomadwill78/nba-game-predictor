@@ -7,7 +7,8 @@ import os
 import re
 import sys
 import unicodedata
-from datetime import timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 ESPN_TIMEOUT = 20
@@ -29,6 +30,12 @@ MIN_VALUE_MINUTES = 15.0  # ignore deep-bench players when valuing injuries
 
 def warn(msg):
     print(f"WARNING: {msg}", file=sys.stderr)
+
+
+def game_day(now=None):
+    """Current time in US Eastern, whose calendar date is the NBA's game date."""
+    eastern = ZoneInfo("America/New_York")
+    return now.astimezone(eastern) if now else datetime.now(eastern)
 
 
 def norm_abbr(abbr):

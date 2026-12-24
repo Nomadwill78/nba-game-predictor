@@ -18,7 +18,7 @@ import nba_common as nc
 
 SEASON = "2026-27"
 OUTPUT_FILE = "games_today.json"
-MODEL_VERSION = "v2-rest-injury-form"
+MODEL_VERSION = "v3-tuned-2026-12"
 
 # Ratings = (1 - RECENT_BLEND) * season net rating + RECENT_BLEND * last-N-games net rating.
 RECENT_GAMES = 15
@@ -26,9 +26,9 @@ RECENT_BLEND = 0.4
 
 # Fallback model weights (used when Supabase is unconfigured/unreachable/empty).
 DEFAULT_WEIGHTS = {
-    "net_rating_weight": 0.65,
-    "home_court_edge": 2.5,
-    "rest_penalty": 1.5,
+    "net_rating_weight": 0.55,
+    "home_court_edge": 1.8,
+    "rest_penalty": 2.0,
     "injury_scale": 0.15,
 }
 HOME_EDGE = DEFAULT_WEIGHTS["home_court_edge"]  # kept for backwards compatibility
@@ -53,7 +53,7 @@ CUSTOM_HEADERS = {
 NBA_TIMEOUT = 20
 NBA_MAX_RETRIES = 2
 SUPABASE_TIMEOUT = 5.0  # seconds
-MARGIN_STDEV = 12.0  # NBA single-game margin stdev, used for win probability
+MARGIN_STDEV = 14.0  # NBA single-game margin stdev, used for win probability
 
 
 def warn(msg):
@@ -250,7 +250,7 @@ def _load_cached_net_ratings(abbr_map):
 
 
 def build_todays_games():
-    today = datetime.now()
+    today = nc.game_day()
     today_str = today.strftime("%Y-%m-%d")
     print(f"Fetching NBA slate and Net Ratings for {today_str}...")
 

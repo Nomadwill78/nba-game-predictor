@@ -2,7 +2,7 @@
 
 on:
   schedule:
-    - cron: "0 22 * * *"
+    - cron: "17 12 * * *"
   workflow_dispatch:
 
 permissions:
