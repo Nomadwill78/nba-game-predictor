@@ -58,3 +58,9 @@ create table if not exists public.nba_prop_predictions (
 alter table public.nba_predictions      enable row level security;
 alter table public.nba_model_weights    enable row level security;
 alter table public.nba_prop_predictions enable row level security;
+
+-- Let the secret key (service_role) read and write these tables. Some newer
+-- Supabase projects do not grant this automatically.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.nba_predictions, public.nba_model_weights, public.nba_prop_predictions to service_role;
+grant usage, select on all sequences in schema public to service_role;
