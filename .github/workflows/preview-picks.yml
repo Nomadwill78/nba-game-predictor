@@ -1,0 +1,33 @@
+name: Preview today's picks
+
+# Runs the pipeline without database access and prints the picks to the log,
+# so a change can be checked against live ESPN data before it is merged.
+# Nothing is saved or committed.
+on:
+  pull_request:
+    paths: ["**.py", "picks.js", "scripts/print_picks.js", ".github/workflows/preview-picks.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas nba_api httpx
+      - name: Build today's games and player projections (no database)
+        run: python run_1hr_before_tipoff.py
+      - name: Print picks and parlays
+        run: node scripts/print_picks.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: projections
+          path: |
+            games_today.json
+            player_projections.json
