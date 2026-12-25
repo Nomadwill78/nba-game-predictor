@@ -15,6 +15,18 @@ const active = new Set(games.map(g => `${g.away}@${g.home}`));
 const props = P.propPicks(proj.projections, active);
 const parlays = P.buildParlays(team, props);
 
+async function tipTimes() {
+  // Tip-off times from ESPN's scoreboard, shown in Central time. Best effort.
+  try {
+    const day = (games[0] && games[0].date || "").replace(/-/g, "");
+    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${day}`);
+    const j = await r.json();
+    const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" });
+    console.log("\nTIP-OFF (Central)");
+    (j.events || []).forEach(e => console.log(`  ${e.shortName}  ${fmt.format(new Date(e.date))}`));
+  } catch (err) { console.log(`(tip-off times unavailable: ${err.message})`); }
+}
+
 console.log(`Games: ${games.length} (date ${games[0] ? games[0].date : "-"}); projections updated ${proj.updated_at}, ${proj.count} players`);
 console.log("\nTEAM PICKS");
 team.forEach(t => console.log(`  ${t.label} ${t.detail}  ${pct(t.prob)}  ${t.tier}${t.marketEdge == null ? "" : `  edge vs market ${t.marketEdge.toFixed(1)}`}`));
@@ -30,3 +42,4 @@ props.forEach(x => {
 const flagged = proj.projections.filter(r => r.inj_status && active.has((r.matchup || "").replace(/\s/g, "")));
 console.log("\nINJURY TAGS (ESPN) on projected players:");
 flagged.forEach(r => console.log(`  ${r.player} (${r.team}) ${r.inj_status}`));
+tipTimes();
