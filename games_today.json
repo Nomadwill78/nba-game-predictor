@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "date": "2026-12-25",
+    "away": "SAS",
+    "home": "NYK",
+    "away_net": 7.93,
+    "home_net": 0.33,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": -4.5,
+    "proj_margin": -2.4,
+    "weights_used": {
+      "net_rating_weight": 0.55,
+      "home_court_edge": 1.8,
+      "rest_penalty": 2.0,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "away": "MIA",
+    "home": "BOS",
+    "away_net": 2.16,
+    "home_net": 8.87,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": 6.5,
+    "proj_margin": 5.5,
+    "weights_used": {
+      "net_rating_weight": 0.55,
+      "home_court_edge": 1.8,
+      "rest_penalty": 2.0,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "away": "PHI",
+    "home": "LAL",
+    "away_net": -4.06,
+    "home_net": 3.56,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": 1.5,
+    "proj_margin": 6.0,
+    "weights_used": {
+      "net_rating_weight": 0.55,
+      "home_court_edge": 1.8,
+      "rest_penalty": 2.0,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "away": "OKC",
+    "home": "MIN",
+    "away_net": 1.6,
+    "home_net": 5.97,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": 4.5,
+    "proj_margin": 4.2,
+    "weights_used": {
+      "net_rating_weight": 0.55,
+      "home_court_edge": 1.8,
+      "rest_penalty": 2.0,
+      "injury_scale": 0.15
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "away": "DEN",
+    "home": "GSW",
+    "away_net": 1.36,
+    "home_net": -1.05,
+    "away_b2b": false,
+    "home_b2b": false,
+    "inj_adj": 0.0,
+    "market_margin": -4.5,
+    "proj_margin": 0.5,
+    "weights_used": {
+      "net_rating_weight": 0.55,
+      "home_court_edge": 1.8,
+      "rest_penalty": 2.0,
+      "injury_scale": 0.15
+    }
+  }
+]
