@@ -9,10 +9,10 @@
     "home_b2b": false,
     "inj_adj": 0.0,
     "market_margin": -4.5,
-    "proj_margin": -2.4,
+    "proj_margin": -5.1,
     "weights_used": {
-      "net_rating_weight": 0.55,
-      "home_court_edge": 1.8,
+      "net_rating_weight": 1.0,
+      "home_court_edge": 2.5,
       "rest_penalty": 2.0,
       "injury_scale": 0.15
     }
@@ -27,10 +27,10 @@
     "home_b2b": false,
     "inj_adj": 0.0,
     "market_margin": 6.5,
-    "proj_margin": 5.5,
+    "proj_margin": 9.2,
     "weights_used": {
-      "net_rating_weight": 0.55,
-      "home_court_edge": 1.8,
+      "net_rating_weight": 1.0,
+      "home_court_edge": 2.5,
       "rest_penalty": 2.0,
       "injury_scale": 0.15
     }
@@ -45,10 +45,10 @@
     "home_b2b": false,
     "inj_adj": 0.0,
     "market_margin": 1.5,
-    "proj_margin": 6.0,
+    "proj_margin": 10.1,
     "weights_used": {
-      "net_rating_weight": 0.55,
-      "home_court_edge": 1.8,
+      "net_rating_weight": 1.0,
+      "home_court_edge": 2.5,
       "rest_penalty": 2.0,
       "injury_scale": 0.15
     }
@@ -63,10 +63,10 @@
     "home_b2b": false,
     "inj_adj": 0.0,
     "market_margin": 4.5,
-    "proj_margin": 4.2,
+    "proj_margin": 6.9,
     "weights_used": {
-      "net_rating_weight": 0.55,
-      "home_court_edge": 1.8,
+      "net_rating_weight": 1.0,
+      "home_court_edge": 2.5,
       "rest_penalty": 2.0,
       "injury_scale": 0.15
     }
@@ -81,10 +81,10 @@
     "home_b2b": false,
     "inj_adj": 0.0,
     "market_margin": -4.5,
-    "proj_margin": 0.5,
+    "proj_margin": 0.1,
     "weights_used": {
-      "net_rating_weight": 0.55,
-      "home_court_edge": 1.8,
+      "net_rating_weight": 1.0,
+      "home_court_edge": 2.5,
       "rest_penalty": 2.0,
       "injury_scale": 0.15
     }
