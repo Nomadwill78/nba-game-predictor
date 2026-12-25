@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import sys
 import time
@@ -8,6 +8,7 @@ from nba_api.stats.endpoints import PlayerGameLogs, LeagueDashTeamStats
 from nba_api.stats.static import teams
 
 import nba_common as nc
+import espn_players
 
 SEASON = "2026-27"
 ROLLING_GAMES = 10
@@ -67,6 +68,7 @@ def fetch_rolling_player_logs(season=SEASON):
         return pd.DataFrame()
 
     logs["GAME_DATE"] = pd.to_datetime(logs["GAME_DATE"])
+    newest = logs["GAME_DATE"].max().date()
     logs = logs.sort_values(["PLAYER_ID", "GAME_DATE"], ascending=[True, False])
     recent = logs.groupby("PLAYER_ID").head(ROLLING_GAMES).copy()
 
@@ -91,7 +93,9 @@ def fetch_rolling_player_logs(season=SEASON):
             "last5_ast": group.head(5)["AST"].astype(int).tolist(),
         })
 
-    return pd.DataFrame(player_stats)
+    df = pd.DataFrame(player_stats)
+    df.attrs["newest_game_date"] = newest
+    return df
 
 def injury_context(player_df, injuries):
     """Per-team minutes redistribution and per-player injury status.
@@ -143,6 +147,57 @@ def load_todays_games():
     print(f"Warning: {GAMES_INPUT_FILE} not found.")
     return []
 
+STALE_DAYS = 4  # stats.nba.com logs older than this count as stale
+
+
+def logs_are_stale(newest_game_date, today, max_days=STALE_DAYS):
+    """True when the newest game in the logs is more than max_days before today."""
+    if newest_game_date is None:
+        return True
+    return (today - newest_game_date).days > max_days
+
+
+def fetch_espn_inputs(games, team_map):
+    slate = {g.get("away") for g in games} | {g.get("home") for g in games}
+    slate.discard(None)
+    metrics, players = espn_players.fetch_player_data(
+        slate, nc.game_day().date(), team_map, ROLLING_GAMES, MIN_AVG_MINUTES)
+    return metrics, pd.DataFrame(players)
+
+
+def load_player_inputs(games, team_map, nba_fetch=None, espn_fetch=None):
+    """(team_metrics, player_df, source). stats.nba.com first, ESPN when it fails or is stale."""
+    nba_fetch = nba_fetch or fetch_nba_inputs
+    espn_fetch = espn_fetch or fetch_espn_inputs
+    reason = None
+    try:
+        team_metrics, player_df, newest = nba_fetch()
+        if player_df.empty:
+            reason = "stats.nba.com returned no player logs"
+        elif logs_are_stale(newest, nc.game_day().date()):
+            reason = f"stats.nba.com logs are stale (newest game {newest})"
+        else:
+            return team_metrics, player_df, "stats.nba.com"
+    except Exception as exc:  # noqa: BLE001
+        reason = f"stats.nba.com unavailable ({exc})"
+    print(f"WARNING: {reason}; using ESPN box scores instead.", file=sys.stderr)
+    try:
+        team_metrics, player_df = espn_fetch(games, team_map)
+        return team_metrics, player_df, "ESPN"
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: ESPN backup failed too ({exc}).", file=sys.stderr)
+        return {}, pd.DataFrame(), "none"
+
+
+def fetch_nba_inputs():
+    """(team_metrics, player_df, newest game date) from stats.nba.com. Raises on failure."""
+    team_metrics = fetch_team_advanced_metrics()
+    time.sleep(0.8)
+    player_df = fetch_rolling_player_logs()
+    newest = player_df.attrs.get("newest_game_date") if not player_df.empty else None
+    return team_metrics, player_df, newest
+
+
 def build_player_projections():
     games = load_todays_games()
     if not games:
@@ -150,21 +205,11 @@ def build_player_projections():
         return
 
     team_map = get_team_id_map()
-    # Both of these come from stats.nba.com, which does not answer GitHub's
-    # servers. Skip props for this run instead of failing the whole pipeline,
-    # so the game projections still get committed. The old file is kept.
-    try:
-        team_metrics = fetch_team_advanced_metrics()
-        time.sleep(0.8)
-        player_df = fetch_rolling_player_logs()
-    except Exception as exc:  # noqa: BLE001
-        print(f"WARNING: stats.nba.com unavailable ({exc}); player props skipped this run, "
-              f"{OUTPUT_FILE} left unchanged.", file=sys.stderr)
-        return
-
+    team_metrics, player_df, source = load_player_inputs(games, team_map)
     if player_df.empty:
-        print("No player logs returned.")
+        print(f"No player logs returned; {OUTPUT_FILE} left unchanged.")
         return
+    print(f"Player stats source: {source}.")
 
     injuries = nc.fetch_injuries()
     out_names, status_by_player, boost_ratio = injury_context(player_df, injuries)
