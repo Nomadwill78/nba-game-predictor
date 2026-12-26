@@ -97,6 +97,70 @@ def parse_market_margins(scoreboard_json):
     return out
 
 
+def parse_american(value):
+    """American odds from ESPN ('-150', '+130', 130, 'EVEN') -> int, or None."""
+    if value is None or isinstance(value, bool):
+        return None
+    text = str(value).strip().upper()
+    if text in ("EVEN", "EV", "PK"):
+        return 100
+    try:
+        num = int(round(float(text.replace("+", ""))))
+    except ValueError:
+        return None
+    return num if abs(num) >= 100 else None
+
+
+def _side_moneyline(odds_item, side):
+    """One side's moneyline from an ESPN odds item, in either of ESPN's layouts."""
+    team_odds = odds_item.get(f"{side}TeamOdds") or {}
+    ml = parse_american(team_odds.get("moneyLine"))
+    if ml is not None:
+        return ml
+    block = ((odds_item.get("moneyline") or {}).get(side)) or {}
+    for when in ("close", "current", "open"):
+        ml = parse_american((block.get(when) or {}).get("odds"))
+        if ml is not None:
+            return ml
+    return None
+
+
+def parse_moneylines(scoreboard_json):
+    """Pure parser: ESPN scoreboard payload -> {(home, away): (home_ml, away_ml)}.
+
+    Either price may be None when ESPN lists only one side. Games with no
+    moneyline at all are left out.
+    """
+    out = {}
+    for ev in scoreboard_json.get("events", []):
+        try:
+            comp = ev["competitions"][0]
+            teams = {c["homeAway"]: norm_abbr(c["team"]["abbreviation"]) for c in comp["competitors"]}
+            odds = comp.get("odds") or []
+            if not odds:
+                continue
+            home_ml, away_ml = _side_moneyline(odds[0], "home"), _side_moneyline(odds[0], "away")
+            if home_ml is not None or away_ml is not None:
+                out[(teams["home"], teams["away"])] = (home_ml, away_ml)
+        except (KeyError, IndexError, TypeError, AttributeError):
+            continue
+    return out
+
+
+def fetch_market_lines(date_str):
+    """(spreads, moneylines) from one ESPN scoreboard request; ({}, {}) on failure."""
+    import requests
+
+    try:
+        r = requests.get(f"{ESPN_BASE}/scoreboard", params={"dates": date_str.replace("-", "")}, timeout=ESPN_TIMEOUT)
+        r.raise_for_status()
+        payload = r.json()
+        return parse_market_margins(payload), parse_moneylines(payload)
+    except Exception as exc:  # noqa: BLE001
+        warn(f"could not fetch market odds from ESPN ({exc}); continuing without them.")
+        return {}, {}
+
+
 def fetch_market_margins(date_str):
     """{(home, away): expected home margin} from ESPN/DraftKings; {} on failure."""
     import requests
@@ -272,3 +336,18 @@ def sb_upsert(cfg, table, rows, on_conflict, chunk=500, timeout=30.0):
             timeout=timeout,
         )
         r.raise_for_status()
+
+
+def sb_patch(cfg, table, match, payload, timeout=15.0):
+    """Update rows matching {column: value} (equality). Raises on HTTP errors."""
+    import httpx
+
+    url, key = cfg
+    r = httpx.patch(
+        f"{url}/rest/v1/{table}",
+        params={k: f"eq.{v}" for k, v in match.items()},
+        headers=sb_headers(key, {"Prefer": "return=minimal"}),
+        json=payload,
+        timeout=timeout,
+    )
+    r.raise_for_status()

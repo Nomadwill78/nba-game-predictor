@@ -60,6 +60,42 @@ def fetch_day_logs(date_str):
     ).get_data_frames()[0]
 
 
+def espn_day_frame(player_rows, name_to_id):
+    """ESPN box-score player rows -> frame shaped like PlayerGameLogs (for extract_actuals).
+
+    Ids match espn_players.fetch_player_data: nba_api's id by name, else an
+    offset ESPN id, so they line up with the projections that were saved.
+    """
+    import pandas as pd
+    import espn_players
+
+    recs = []
+    for r in player_rows:
+        pid = name_to_id.get(nc.norm_name(r["player"]))
+        if not pid:
+            try:
+                pid = espn_players.ESPN_ID_OFFSET + int(r.get("espn_id") or 0)
+            except ValueError:
+                continue
+        recs.append({"PLAYER_ID": pid, "TEAM_ABBREVIATION": r["team"],
+                     "PTS": float(r["pts"]), "REB": float(r["reb"]), "AST": float(r["ast"])})
+    return pd.DataFrame(recs, columns=["PLAYER_ID", "TEAM_ABBREVIATION", *STATS])
+
+
+def fetch_espn_day(date_str):
+    """Box scores for one day's finished games from ESPN (stats.nba.com blocks GitHub)."""
+    from datetime import date as _date
+    import espn_data
+    import espn_players
+
+    games = [g for g in espn_data.fetch_games(_date.fromisoformat(date_str)) if g["completed"] and g["event_id"]]
+    rows = []
+    for g in games:
+        players, _teams = espn_players.parse_box_score(espn_players.fetch_summary(g["event_id"]))
+        rows += players
+    return espn_day_frame(rows, espn_players.nba_player_ids())
+
+
 def main():
     cfg = nc.supabase_config()
     if cfg is None:
@@ -77,13 +113,23 @@ def main():
 
     now_iso = datetime.now(timezone.utc).isoformat()
     graded = problems = 0
+    stats_down = False  # stop asking stats.nba.com after its first failure
     for date_str, rows in sorted(by_date.items()):
-        try:
-            actuals, teams_played = extract_actuals(fetch_day_logs(date_str))
-        except Exception as exc:  # noqa: BLE001
-            nc.warn(f"could not fetch box scores for {date_str} ({exc}); will retry next run.")
-            problems += 1
-            continue
+        frame = None
+        if not stats_down:
+            try:
+                frame = fetch_day_logs(date_str)
+            except Exception as exc:  # noqa: BLE001
+                nc.warn(f"stats.nba.com did not return box scores ({exc}); using ESPN from here on.")
+                stats_down = True
+        if frame is None:
+            try:
+                frame = fetch_espn_day(date_str)
+            except Exception as exc:  # noqa: BLE001
+                nc.warn(f"could not fetch box scores for {date_str} ({exc}); will retry next run.")
+                problems += 1
+                continue
+        actuals, teams_played = extract_actuals(frame)
         payload = grade_rows(rows, actuals, teams_played, now_iso)
         if not payload:
             continue

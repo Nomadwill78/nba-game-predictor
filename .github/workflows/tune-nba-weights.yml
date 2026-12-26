@@ -40,6 +40,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python scripts/grade_props.py
 
+      - name: Grade paper bets
+        if: ${{ !cancelled() }}
+        run: python scripts/grade_bets.py
+
       - name: Update model weights from graded predictions
         if: ${{ !cancelled() }}
         run: python scripts/update_weights.py
@@ -53,7 +57,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add model_history.json
+          git add model_history.json bet_history.json
           git diff --staged --quiet || git commit -m "chore: update model performance history"
           git pull --rebase origin main
           git push

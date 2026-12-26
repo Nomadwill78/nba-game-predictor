@@ -1,4 +1,4 @@
-﻿name: Pre-Tipoff NBA Fetcher
+name: Pre-Tipoff NBA Fetcher
 
 on:
   schedule:
@@ -18,6 +18,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Set up Node (paper bets use picks.js)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,7 +44,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add games_today.json player_projections.json
+          git add games_today.json player_projections.json bet_history.json
           git diff --quiet && git diff --staged --quiet || git commit -m "chore: update pre-tipoff game & player prop projections"
           git pull --rebase origin main
           git push

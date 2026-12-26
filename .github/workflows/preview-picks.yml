@@ -5,7 +5,7 @@ name: Preview today's picks
 # Nothing is saved or committed.
 on:
   pull_request:
-    paths: ["**.py", "picks.js", "scripts/print_picks.js", ".github/workflows/preview-picks.yml"]
+    paths: ["**.py", "picks.js", "scripts/*.js", ".github/workflows/preview-picks.yml"]
   workflow_dispatch:
 
 permissions:
@@ -31,3 +31,4 @@ jobs:
           path: |
             games_today.json
             player_projections.json
+            bet_history.json
