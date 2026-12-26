@@ -3,12 +3,14 @@
 Runs in the nightly job after grade_props.py. Game legs are graded from
 ESPN's final scores; player legs from the box-score actuals grade_props.py
 saved in nba_prop_predictions (a player who didn't play voids the leg).
+Game bets also get their closing price and closing line value (CLV) from the
+snapshots capture_odds.py saved in nba_price_log.
 The job log is public, so it prints counts only, never the bets.
 Reads SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. `--selftest` checks offline.
 """
 import os
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
@@ -24,6 +26,38 @@ def prop_actuals_for(cfg, day):
     rows = nc.sb_get_all(cfg, "nba_prop_predictions", select="player_id,stat,actual,graded_at",
                          game_date=f"eq.{day}", graded_at="not.is.null")
     return {(int(r["player_id"]), r["stat"]): (None if r.get("actual") is None else float(r["actual"])) for r in rows}
+
+
+def attach_clv(cfg, today):
+    """Fill close_odds / close_prob / clv on recent game bets that don't have them. Returns (done, problems)."""
+    since = (today - timedelta(days=bt.CLV_LOOKBACK_DAYS)).isoformat()
+    bets = nc.sb_get_all(cfg, "nba_bets", select="id,bet_date,kind,status,legs", kind="eq.game",
+                         clv="is.null", bet_date=f"gte.{since}")
+    by_date = {}
+    for b in bets:
+        if str(b["bet_date"])[:10] < today.isoformat():
+            by_date.setdefault(str(b["bet_date"])[:10], []).append(b)
+    done = problems = 0
+    for day, rows in sorted(by_date.items()):
+        try:
+            snaps = nc.sb_get_all(cfg, "nba_price_log", select="home,away,home_ml,away_ml,captured_at,tip_time",
+                                  game_date=f"eq.{day}")
+        except Exception as exc:  # noqa: BLE001
+            nc.warn(f"could not read price snapshots for {day} ({exc}).")
+            problems += 1
+            continue
+        for b in rows:
+            upd = bt.clv_update(b, snaps)
+            if upd is None:
+                continue
+            try:
+                nc.sb_patch(cfg, "nba_bets", {"id": b["id"]},
+                            {**upd, "updated_at": datetime.now(timezone.utc).isoformat()})
+                done += 1
+            except Exception as exc:  # noqa: BLE001
+                nc.warn(f"could not save the closing price for bet {b['id']} ({exc}).")
+                problems += 1
+    return done, problems
 
 
 def main():
@@ -64,6 +98,11 @@ def main():
                 nc.warn(f"could not save grade for bet {b['id']} ({exc}).")
                 problems += 1
     print(f"Graded {graded} bet(s); {problems} problem(s).")
+    try:
+        clv_done, clv_problems = attach_clv(cfg, today)
+        print(f"Closing line value added to {clv_done} bet(s); {clv_problems} problem(s).")
+    except Exception as exc:  # noqa: BLE001 - CLV is extra; grading already saved
+        nc.warn(f"could not add closing line value ({exc}).")
     export_history(cfg)
     return 1 if problems and not graded else 0
 

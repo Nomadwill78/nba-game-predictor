@@ -16,6 +16,8 @@ scripts/paper_bets.py and scripts/grade_bets.py do the fetching and saving.
 import math
 from datetime import date, datetime, timezone
 
+import price_log
+
 DEFAULT_STAKE = 10.0
 PARLAY_LEGS = 3
 # 0.9086 ** 3 is about 0.75: a book keeping ~25% of a 3-leg prop parlay.
@@ -28,6 +30,9 @@ BETS_FOR_CONFIDENCE = 100
 SKIP_INJURY = ("out", "doubtful", "questionable", "day-to-day")
 CAL_BUCKETS = [(0.5, 0.6), (0.6, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1.01)]
 MAX_BETS_IN_EXPORT = 300
+CLV_GOAL = 0.015                # plan's go/no-go: average CLV of +1.5% or better
+CLV_BETS_FOR_READ = 250         # ... over at least 250 paper bets
+CLV_LOOKBACK_DAYS = 14          # stop looking for a close this long after the bet
 VOID_AFTER_DAYS = 4             # a leg still ungraded this long after (postponed game) is voided
 
 
@@ -252,6 +257,23 @@ def grade_bet(bet, finals, prop_actuals, today=None, now_iso=None):
     return out
 
 
+def clv_update(bet, snapshots):
+    """Closing price and CLV for a game bet, as fields to save, or None.
+
+    snapshots: nba_price_log rows for the bet's game date. Parlays have no
+    real prices yet (Phase 2 adds them), so they are skipped.
+    """
+    if bet.get("kind") != "game" or bet.get("status") == "void" or not bet.get("legs"):
+        return None
+    leg = bet["legs"][0]
+    close = price_log.closing_snapshot(snapshots, leg.get("home"), leg.get("away"))
+    res = price_log.leg_clv(leg, close)
+    if res is None:
+        return None
+    return {"legs": [{**leg, **res}] + list(bet["legs"][1:]),
+            "close_odds": res["close_odds"], "close_prob": res["close_prob"], "clv": res["clv"]}
+
+
 # ------------------------------------------------------------- summary ---
 
 def _money(x):
@@ -350,13 +372,15 @@ def mode_summary(bets):
             "player": _calibration([l for l in legs if l.get("kind") == "prop"]),
         },
         "daily": daily,
+        "clv": price_log.summarize_clv(bets),
         "verdict": _verdict(game),
     }
 
 
 def _public_bet(b):
     keep = ("id", "bet_date", "kind", "mode", "source", "label", "stake", "legs", "model_prob", "book_odds",
-            "book_prob", "decimal_odds", "odds_estimated", "edge", "status", "payout", "profit")
+            "book_prob", "decimal_odds", "odds_estimated", "edge", "status", "payout", "profit",
+            "close_odds", "close_prob", "clv")
     return {k: b.get(k) for k in keep}
 
 
@@ -369,7 +393,8 @@ def build_history(bets, now=None):
     return {
         "generated_at": now.isoformat(timespec="seconds"),
         "settings": {"stake": DEFAULT_STAKE, "parlay_legs": PARLAY_LEGS, "edge_goal": EDGE_GOAL,
-                     "min_bets_for_read": MIN_BETS_FOR_READ, "parlay_book_cut": round(1 - PARLAY_LEG_FACTOR ** PARLAY_LEGS, 3)},
+                     "min_bets_for_read": MIN_BETS_FOR_READ,
+                     "clv_goal": CLV_GOAL, "clv_bets_for_read": CLV_BETS_FOR_READ, "parlay_book_cut": round(1 - PARLAY_LEG_FACTOR ** PARLAY_LEGS, 3)},
         "paper": mode_summary(paper),
         "real": mode_summary(real) if real else None,
         "bets": [_public_bet(b) for b in bets[:MAX_BETS_IN_EXPORT]],

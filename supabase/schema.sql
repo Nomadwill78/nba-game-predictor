@@ -96,3 +96,32 @@ create index if not exists nba_bets_bet_date_idx on public.nba_bets (bet_date);
 alter table public.nba_bets enable row level security;
 grant select, insert, update, delete on public.nba_bets to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- v4: price log (Phase 1, closing line tracking). One row per game per
+-- snapshot, saved before tip-off by scripts/capture_odds.py. The last row
+-- before tip_time is the closing line.
+create table if not exists public.nba_price_log (
+  id              bigserial primary key,
+  event_id        text not null,
+  game_date       date not null,            -- US Eastern date of tip-off
+  tip_time        timestamptz not null,
+  home            text not null,
+  away            text not null,
+  book            text,                     -- the book ESPN shows (DraftKings)
+  home_ml         int,
+  away_ml         int,
+  home_spread     numeric,                  -- expected home margin (4.5 = home favored by 4.5)
+  total           numeric,
+  captured_at     timestamptz not null,
+  minutes_to_tip  numeric,
+  unique (event_id, captured_at)
+);
+create index if not exists nba_price_log_game_date_idx on public.nba_price_log (game_date);
+alter table public.nba_price_log enable row level security;
+grant select, insert, update, delete on public.nba_price_log to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
+-- v4: closing price and closing line value on each bet (game bets for now).
+alter table public.nba_bets add column if not exists close_odds int;      -- closing American odds for our side
+alter table public.nba_bets add column if not exists close_prob numeric;  -- no-vig closing chance for our side
+alter table public.nba_bets add column if not exists clv numeric;         -- decimal odds we got x close_prob - 1

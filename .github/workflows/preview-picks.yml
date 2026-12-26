@@ -25,9 +25,12 @@ jobs:
         run: python run_1hr_before_tipoff.py
       - name: Print picks and parlays
         run: node scripts/print_picks.js
+      - name: Market vs model benchmark (this season, ESPN lines)
+        run: python scripts/benchmark_market.py --out market_benchmark.json
       - uses: actions/upload-artifact@v4
         with:
           name: projections
           path: |
             games_today.json
             player_projections.json
+            market_benchmark.json

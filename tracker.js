@@ -17,6 +17,31 @@
   const RESULT = { won: ["Won", "pos"], lost: ["Lost", "neg"], void: ["Void", ""], pending: ["Waiting", "wait"] };
   const LEG_MARK = { won: "&#10003;", lost: "&#10007;", void: "&ndash;", pending: "&middot;" };
 
+  function clvText(v) { return v == null ? "&mdash;" : `${v > 0 ? "+" : ""}${(Number(v) * 100).toFixed(1)}%`; }
+
+  function clvBlock(c, settings) {
+    const goal = settings.clv_goal == null ? 0.015 : settings.clv_goal;
+    const need = settings.clv_bets_for_read || 250;
+    if (!c || !c.n) {
+      return `<div class="card">
+        <div class="card-header"><h2>Did we beat the closing line?</h2></div>
+        <p class="bt-p">The closing line is the book's last price before tip-off. Getting a better price than the close, again and again, is the clearest early sign a model has an edge.</p>
+        <p class="empty-note">No closing prices yet. They are added the morning after each game bet.</p>
+      </div>`;
+    }
+    const cls = c.avg_clv >= goal ? "pos" : (c.avg_clv < 0 ? "neg" : "");
+    return `<div class="card">
+        <div class="card-header"><h2>Did we beat the closing line?</h2><span class="sub">Game bets</span></div>
+        <div class="bt-stats">
+          ${statCard("Average CLV", clvText(c.avg_clv), cls)}
+          ${statCard("Bets that beat the close", pct(c.beat_close_rate))}
+          ${statCard("Bets with a closing price", `${c.n} of ${need}`)}
+          ${statCard("Close caught within 15 min of tip", pct(c.close_within_15))}
+        </div>
+        <p class="bt-p">CLV = how much more our price was worth than the book's closing price, with the book's cut taken out. The goal before real money is an average of ${clvText(goal)} or better over ${need} bets, with the close caught within 15 minutes of tip for at least 95% of them.</p>
+      </div>`;
+  }
+
   function statCard(k, v, cls) { return `<div class="bt-stat"><div class="k">${k}</div><div class="v ${cls || ""}">${v}</div></div>`; }
   function record(r) { return `${r.won}-${r.lost}${r.void ? `-${r.void}` : ""}`; }
 
@@ -32,6 +57,8 @@
       <td class="wrap"><strong>${esc(b.label)}</strong>${b.mode === "real" ? ' <span class="badge solid">REAL</span>' : ""}${legsHtml(b)}</td>
       <td>${kind}</td>
       <td>${odds(b.book_odds)}${b.odds_estimated ? '<span class="muted"> est.</span>' : ""}</td>
+      <td>${b.close_odds == null ? "&mdash;" : odds(b.close_odds)}</td>
+      <td class="${tone(b.clv)}">${clvText(b.clv)}</td>
       <td>${pct(b.model_prob)}</td>
       <td>${pct(b.book_prob)}</td>
       <td class="${tone(b.edge)}">${b.edge == null ? "&mdash;" : `${b.edge > 0 ? "+" : ""}${(b.edge * 100).toFixed(1)}`}</td>
@@ -75,6 +102,7 @@
         : '<p class="empty-note">No game bets graded yet. The first results show up the morning after the first bet.</p>'}
         ${chartSvg ? `<div class="chart-box" style="margin-top:12px"><h3 class="bt-h3">Running profit or loss</h3>${chartSvg}</div>` : ""}
       </div>
+      ${clvBlock(s.clv, settings)}
       <div class="card">
         <div class="card-header"><h2>Does the model's confidence hold up?</h2></div>
         <p class="bt-p">If the model says 80%, those picks should hit about 80% of the time. Red means they hit at least 5 points less often than the model said.</p>
@@ -93,7 +121,7 @@
     const bets = h.bets || [];
     const pending = bets.filter(b => b.status === "pending");
     const done = bets.filter(b => b.status !== "pending");
-    const table = list => `<table><thead><tr><th>Date</th><th>Bet</th><th>Type</th><th>Odds</th><th>Model</th><th>Book</th><th>Edge (pts)</th><th>Stake</th><th>Result</th><th>Profit</th></tr></thead><tbody>${list.map(betRow).join("")}</tbody></table>`;
+    const table = list => `<table><thead><tr><th>Date</th><th>Bet</th><th>Type</th><th>Odds</th><th>Close</th><th>CLV</th><th>Model</th><th>Book</th><th>Edge (pts)</th><th>Stake</th><th>Result</th><th>Profit</th></tr></thead><tbody>${list.map(betRow).join("")}</tbody></table>`;
     el.innerHTML = `
       <div class="note">Practice bets only: no money is placed. Each game day the tracker puts $${Number(s.stake).toFixed(0)} on the game where the model beats the book's price by the most, and $${Number(s.stake).toFixed(0)} on a ${s.parlay_legs || 3}-player parlay from the model's top player picks.</div>
       ${modeBlock(h.paper, s, chart, "How the practice bets are doing")}
@@ -105,7 +133,7 @@
       <div class="card">
         <div class="card-header"><h2>Graded bets</h2></div>
         ${done.length ? table(done) : '<p class="empty-note">Nothing graded yet. Results are filled in each morning.</p>'}
-        <p class="fine-print">Model = the model's chance the bet wins. Book = the chance the book's price implies, its cut included. Edge = model minus book, in percentage points. Game odds are DraftKings moneylines from ESPN. We don't have player prop prices yet, so parlay odds are estimates that assume the book keeps about ${Math.round((s.parlay_book_cut || 0.25) * 100)}% (marked "est."). A player who doesn't play voids that leg and the parlay pays on the rest.${h.generated_at ? ` Updated ${esc(h.generated_at.slice(0, 16).replace("T", " "))} UTC.` : ""}</p>
+        <p class="fine-print">Model = the model's chance the bet wins. Book = the chance the book's price implies, its cut included. Edge = model minus book, in percentage points. Close = the book's last price for our side before tip-off; CLV compares our price with it. Game odds are DraftKings moneylines from ESPN. We don't have player prop prices yet, so parlay odds are estimates that assume the book keeps about ${Math.round((s.parlay_book_cut || 0.25) * 100)}% (marked "est."). A player who doesn't play voids that leg and the parlay pays on the rest.${h.generated_at ? ` Updated ${esc(h.generated_at.slice(0, 16).replace("T", " "))} UTC.` : ""}</p>
       </div>`;
   }
 
