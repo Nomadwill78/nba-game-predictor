@@ -1,0 +1,9 @@
+# Only needed if you deploy from a terminal with `npx wrangler deploy`.
+# The dashboard steps in README.md do the same without a terminal.
+name = "nba-capture-timer"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# Every 10 minutes, 16:00 to 04:59 UTC (about 11 AM to midnight Eastern).
+crons = ["*/10 0-4,16-23 * * *"]

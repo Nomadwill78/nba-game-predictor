@@ -1,9 +1,12 @@
 """Price log: game odds snapshots, the closing line, and closing line value (CLV).
 
 Phase 1 of the upgrade plan. Before a game starts, scripts/capture_odds.py
-saves the price ESPN shows (DraftKings) every 15 minutes or so into the
-nba_price_log table. The last snapshot taken before tip-off is treated as the
-closing line: the price with the most information in it.
+saves the price ESPN shows (DraftKings) every 10 to 15 minutes into the
+nba_price_log table. Each row is labelled: 'open' (the first price seen for
+that game), 'snapshot', or 'close'. The close is the last price saved while
+ESPN still showed the game as not started. Games often tip 5 to 10 minutes
+after the listed time, so the listed start alone would let an in-game price
+be graded as the close; ESPN's status does not.
 
 Closing line value says whether we got a better price than that close:
 
@@ -47,23 +50,26 @@ def _to_float(value):
 
 
 def parse_snapshot(scoreboard_json, captured_at):
-    """ESPN scoreboard payload -> one price row per game that has not started.
+    """ESPN scoreboard payload -> one price row per game ESPN still shows as not started.
 
-    Row: event_id, game_date (US Eastern date of tip-off, the NBA's game date),
-    tip_time, home, away, book, home_ml, away_ml, home_spread (expected home
-    margin, e.g. 4.5 = home favored by 4.5), total, captured_at, minutes_to_tip.
-    Games under way or over, and games with no odds, are left out.
+    Row: event_id, game_date (US Eastern date of the listed start, the NBA's
+    game date), tip_time (listed start, UTC), home, away, book, home_ml,
+    away_ml, home_spread (expected home margin, e.g. 4.5 = home favored by
+    4.5), total, captured_at, minutes_to_tip (negative when the game is
+    running late) and espn_state. Games under way or over, and games with no
+    odds, are left out. A game past its listed start but still 'pre' is kept:
+    that price is still a pre-game price.
     """
     captured = _parse_time(captured_at) or datetime.now(timezone.utc)
     rows = []
     for ev in scoreboard_json.get("events", []):
         try:
             comp = ev["competitions"][0]
-            state = ((ev.get("status") or comp.get("status") or {}).get("type") or {}).get("state")
-            if state in ("in", "post"):
+            state = _state(ev)
+            if state != "pre":
                 continue
             tip = _parse_time(ev.get("date") or comp.get("date"))
-            if tip is None or tip <= captured:
+            if tip is None:
                 continue
             odds = comp.get("odds") or []
             if not odds:
@@ -88,10 +94,53 @@ def parse_snapshot(scoreboard_json, captured_at):
                 "total": _to_float(item.get("overUnder")),
                 "captured_at": captured.isoformat(),
                 "minutes_to_tip": round((tip - captured).total_seconds() / 60.0, 1),
+                "espn_state": state,
             })
         except (KeyError, IndexError, TypeError, AttributeError):
             continue
     return rows
+
+
+def _state(ev):
+    comp = (ev.get("competitions") or [{}])[0]
+    status = ((ev.get("status") or comp.get("status") or {}).get("type") or {})
+    if status.get("completed"):
+        return "post"
+    return status.get("state") or "pre"
+
+
+def started_event_ids(scoreboard_json):
+    """Event ids ESPN shows as under way or over."""
+    return {str(ev.get("id", "")) for ev in scoreboard_json.get("events", []) if _state(ev) in ("in", "post")}
+
+
+def plan_capture(scoreboard_json, existing, captured_at):
+    """What one capture run should save.
+
+    existing: nba_price_log rows already saved for this game date (id,
+    event_id, captured_at, snapshot_type). Returns (new_rows, closes):
+      new_rows  pre-game price rows, labelled 'open' for a game's first price
+                and 'snapshot' after that;
+      closes    for each game ESPN now shows as started that has saved prices
+                but no close yet: {"id": row id, "start_seen_at": now} for its
+                latest saved row, which becomes the close.
+    """
+    captured = _parse_time(captured_at) or datetime.now(timezone.utc)
+    by_event = {}
+    for r in existing or []:
+        by_event.setdefault(str(r.get("event_id")), []).append(r)
+    new_rows = []
+    for row in parse_snapshot(scoreboard_json, captured.isoformat()):
+        row["snapshot_type"] = "snapshot" if by_event.get(row["event_id"]) else "open"
+        new_rows.append(row)
+    closes = []
+    for eid in sorted(started_event_ids(scoreboard_json)):
+        rows = by_event.get(eid) or []
+        if not rows or any(r.get("snapshot_type") == "close" for r in rows):
+            continue
+        latest = max(rows, key=lambda r: _parse_time(r.get("captured_at")) or datetime.min.replace(tzinfo=timezone.utc))
+        closes.append({"id": latest["id"], "start_seen_at": captured.isoformat()})
+    return new_rows, closes
 
 
 # ------------------------------------------------------------------ odds ---
@@ -116,20 +165,25 @@ def no_vig(home_ml, away_ml):
 # ----------------------------------------------------------- the close ---
 
 def closing_snapshot(snapshots, home, away, tip_time=None):
-    """The last snapshot of (home, away) taken before tip-off, or None.
+    """The closing price row for (home, away), or None.
 
-    snapshots: price rows for one game date (any games). tip_time defaults to
-    the tip time stored on the rows. Rows without a moneyline are skipped.
+    snapshots: price rows for one game date (any games). A row labelled
+    'close' wins: it is the last price saved before ESPN showed the game as
+    started. Without one (older rows, or a run that missed the start), the
+    last row saved before the listed start is used. Rows without both
+    moneylines are skipped. minutes_before_tip counts from the listed start
+    and is negative when the game ran late.
     """
+    game = [s for s in snapshots or [] if s.get("home") == home and s.get("away") == away
+            and s.get("home_ml") is not None and s.get("away_ml") is not None]
+    marked = [s for s in game if s.get("snapshot_type") == "close"]
     best = None
-    for s in snapshots or []:
-        if s.get("home") != home or s.get("away") != away:
-            continue
-        if s.get("home_ml") is None or s.get("away_ml") is None:
-            continue
+    for s in marked or game:
         cap = _parse_time(s.get("captured_at"))
         tip = _parse_time(tip_time or s.get("tip_time"))
-        if cap is None or tip is None or cap >= tip:
+        if cap is None or tip is None:
+            continue
+        if not marked and cap >= tip:
             continue
         if best is None or cap > best[0]:
             best = (cap, tip, s)

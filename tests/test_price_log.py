@@ -31,16 +31,19 @@ def snap(home, away, home_ml, away_ml, captured, tip="2026-12-28T00:30:00+00:00"
 
 
 class SnapshotTests(unittest.TestCase):
-    def test_parse_keeps_only_upcoming_games(self):
+    def test_parse_keeps_only_games_espn_shows_not_started(self):
         payload = {"events": [
             event("1", "BOS", "MIA", "2026-12-28T00:30Z"),
             event("2", "LAL", "PHI", "2026-12-28T03:30Z", layout="block", home_ml="-120", away_ml="+100"),
             event("3", "NYK", "SAS", "2026-12-27T20:00Z", state="in"),          # under way
-            event("4", "MIN", "OKC", "2026-12-27T22:00Z"),                       # tip already passed
+            event("4", "MIN", "OKC", "2026-12-27T23:25Z"),                       # running late: still pre
         ]}
         rows = pl.parse_snapshot(payload, "2026-12-27T23:30:00+00:00")
-        self.assertEqual([r["event_id"] for r in rows], ["1", "2"])
-        bos, lal = rows
+        self.assertEqual([r["event_id"] for r in rows], ["1", "2", "4"])
+        self.assertEqual(rows[2]["minutes_to_tip"], -5.0)
+        self.assertEqual(rows[0]["espn_state"], "pre")
+        self.assertEqual(pl.started_event_ids(payload), {"3"})
+        bos, lal = rows[0], rows[1]
         self.assertEqual((bos["home_ml"], bos["away_ml"], bos["home_spread"], bos["total"]), (-150, 130, 3.5, 224.5))
         self.assertEqual(bos["book"], "DraftKings")
         self.assertEqual(bos["minutes_to_tip"], 60.0)
@@ -55,6 +58,33 @@ class SnapshotTests(unittest.TestCase):
         self.assertAlmostEqual(ph + pa, 1.0)
         self.assertGreater(ph, 0.55)
         self.assertIsNone(pl.no_vig(None, 130))
+
+
+class CaptureTests(unittest.TestCase):
+    def test_open_then_snapshot_then_close_on_start(self):
+        pre = {"events": [event("1", "BOS", "MIA", "2026-12-28T00:30Z"), event("2", "LAL", "PHI", "2026-12-28T03:30Z")]}
+        rows, closes = pl.plan_capture(pre, [], "2026-12-27T18:00:00+00:00")
+        self.assertEqual([r["snapshot_type"] for r in rows], ["open", "open"])
+        self.assertEqual(closes, [])
+
+        saved = [{"id": 10, "event_id": "1", "captured_at": "2026-12-27T18:00:00+00:00", "snapshot_type": "open"},
+                 {"id": 11, "event_id": "1", "captured_at": "2026-12-28T00:28:00+00:00", "snapshot_type": "snapshot"},
+                 {"id": 12, "event_id": "2", "captured_at": "2026-12-27T18:00:00+00:00", "snapshot_type": "open"}]
+        # 00:38: BOS-MIA tipped 8 minutes late and is now under way; LAL-PHI is still to come.
+        live = {"events": [event("1", "BOS", "MIA", "2026-12-28T00:30Z", state="in"),
+                           event("2", "LAL", "PHI", "2026-12-28T03:30Z")]}
+        rows, closes = pl.plan_capture(live, saved, "2026-12-28T00:38:00+00:00")
+        self.assertEqual([(r["event_id"], r["snapshot_type"]) for r in rows], [("2", "snapshot")])
+        self.assertEqual(closes, [{"id": 11, "start_seen_at": "2026-12-28T00:38:00+00:00"}])
+
+        # Once a close is marked, later runs leave it alone.
+        saved[1]["snapshot_type"] = "close"
+        _, closes = pl.plan_capture(live, saved, "2026-12-28T00:48:00+00:00")
+        self.assertEqual(closes, [])
+        # A game first seen after it started has no price to close.
+        _, closes = pl.plan_capture({"events": [event("9", "DEN", "UTA", "2026-12-28T02:00Z", state="post")]},
+                                    saved, "2026-12-28T05:00:00+00:00")
+        self.assertEqual(closes, [])
 
 
 class CloseTests(unittest.TestCase):
@@ -81,6 +111,19 @@ class CloseTests(unittest.TestCase):
         self.assertEqual(away["close_odds"], 145)
         self.assertAlmostEqual(away["clv"], round(2.3 * fair_away - 1, 4))
         self.assertLess(away["clv"], 0)
+
+    def test_marked_close_wins_and_late_tip_counts(self):
+        snaps = [
+            snap("BOS", "MIA", -150, 130, "2026-12-28T00:20:00+00:00"),
+            # Captured 5 minutes after the listed start, while ESPN still showed the game as not started.
+            {**snap("BOS", "MIA", -165, 140, "2026-12-28T00:35:00+00:00"), "snapshot_type": "close"},
+        ]
+        c = pl.closing_snapshot(snaps, "BOS", "MIA")
+        self.assertEqual((c["home_ml"], c["minutes_before_tip"]), (-165, -5.0))
+        res = pl.leg_clv({"home": "BOS", "away": "MIA", "pick": "BOS", "book_odds": -150}, c)
+        self.assertEqual(res["close_odds"], -165)
+        self.assertEqual(pl.summarize_clv([{"clv": res["clv"], "kind": "game", "status": "won",
+                                            "legs": [res]}])["close_within_15"], 1.0)
 
     def test_stale_close_is_not_graded(self):
         old = [snap("BOS", "MIA", -150, 130, "2026-12-27T22:00:00+00:00")]  # 2.5 hours before tip
@@ -130,6 +173,31 @@ class TrackerPageTests(unittest.TestCase):
             self.assertIn(text, html)
         for bad in ("undefined", "NaN", "null%"):
             self.assertNotIn(bad, html)
+
+
+@unittest.skipUnless(NODE, "node not installed")
+class CaptureTimerTests(unittest.TestCase):
+    def test_worker_dispatches_the_capture_workflow(self):
+        worker = (ROOT / "cloudflare" / "capture-timer" / "worker.js").as_uri()
+        script = f"""
+import {{ startCapture }} from '{worker}';
+const calls = [];
+const ok = async (url, init) => {{ calls.push([url, init]); return {{ status: 204, text: async () => '' }}; }};
+await startCapture({{ GITHUB_TOKEN: 't0k' }}, ok);
+const bad = async () => ({{ status: 401, text: async () => 'Bad credentials' }});
+let err = '';
+try {{ await startCapture({{ GITHUB_TOKEN: 'x' }}, bad); }} catch (e) {{ err = e.message; }}
+let missing = '';
+try {{ await startCapture({{}}, ok); }} catch (e) {{ missing = e.message; }}
+console.log(JSON.stringify({{ url: calls[0][0], auth: calls[0][1].headers.Authorization, body: calls[0][1].body, err, missing }}));
+"""
+        out = subprocess.run([NODE, "--input-type=module", "-e", script], capture_output=True, text=True, check=True)
+        res = json.loads(out.stdout)
+        self.assertTrue(res["url"].endswith("/repos/Nomadwill78/nba-game-predictor/actions/workflows/capture-odds.yml/dispatches"))
+        self.assertEqual(res["auth"], "Bearer t0k")
+        self.assertEqual(json.loads(res["body"]), {"ref": "main"})
+        self.assertIn("401", res["err"])
+        self.assertIn("GITHUB_TOKEN", res["missing"])
 
 
 class BenchmarkTests(unittest.TestCase):

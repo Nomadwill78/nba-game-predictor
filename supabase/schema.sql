@@ -125,3 +125,11 @@ grant usage, select on all sequences in schema public to service_role;
 alter table public.nba_bets add column if not exists close_odds int;      -- closing American odds for our side
 alter table public.nba_bets add column if not exists close_prob numeric;  -- no-vig closing chance for our side
 alter table public.nba_bets add column if not exists clv numeric;         -- decimal odds we got x close_prob - 1
+
+-- v5: label each price and record when the start was seen, so a late tip-off
+-- never gets an in-game price graded as the close. tip_time is the listed
+-- start (UTC); the close is the last 'pre' price before ESPN showed the game started.
+alter table public.nba_price_log add column if not exists snapshot_type text not null default 'snapshot'
+  check (snapshot_type in ('open', 'snapshot', 'close'));
+alter table public.nba_price_log add column if not exists espn_state text;          -- ESPN status when saved ('pre')
+alter table public.nba_price_log add column if not exists start_seen_at timestamptz; -- on the close row: first run that saw the game started
