@@ -375,21 +375,3 @@ def build_history(bets, now=None):
         "bets": [_public_bet(b) for b in bets[:MAX_BETS_IN_EXPORT]],
     }
 
-
-def write_history(doc, path):
-    """Write bet_history.json, skipping the write when only the timestamp would change
-    (the fetcher runs every two hours and commits whatever changed). Returns True if written."""
-    import json
-
-    try:
-        with open(path, encoding="utf-8") as f:
-            old = json.load(f)
-    except (OSError, ValueError):
-        old = None
-    strip = lambda d: {k: v for k, v in (d or {}).items() if k != "generated_at"}  # noqa: E731
-    if old is not None and strip(old) == strip(doc):
-        return False
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(doc, f, indent=1, default=str)
-        f.write("\n")
-    return True

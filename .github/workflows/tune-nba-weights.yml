@@ -18,6 +18,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node (encrypts the private bet tracker data)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -42,6 +47,8 @@ jobs:
 
       - name: Grade paper bets
         if: ${{ !cancelled() }}
+        env:
+          TRACKER_PASSWORD: ${{ secrets.TRACKER_PASSWORD }}
         run: python scripts/grade_bets.py
 
       - name: Update model weights from graded predictions
@@ -57,7 +64,8 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add model_history.json bet_history.json
+          git add model_history.json
+          if [ -f bet_history.enc.json ]; then git add bet_history.enc.json; fi
           git diff --staged --quiet || git commit -m "chore: update model performance history"
           git pull --rebase origin main
           git push

@@ -9,8 +9,13 @@ The fetcher runs every two hours, so the slate is refreshed each run with the
 latest odds and projections until the first of its games tips off. After that
 the bet is locked and never changes.
 
+The repo, its job logs and the site are public, but the tracker is private:
+the data is written only as bet_history.enc.json, encrypted with the
+TRACKER_PASSWORD secret (scripts/encrypt_bets.js), and the bets themselves
+are printed only on a dry run.
+
 With no database (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY unset), or when it
-can't tell which games have started, it only prints the slate.
+can't tell which games have started, it only prints the slate (dry run).
 """
 import json
 import os
@@ -27,8 +32,9 @@ import nba_common as nc  # noqa: E402
 
 GAMES_FILE = os.path.join(ROOT, "games_today.json")
 PROPS_FILE = os.path.join(ROOT, "player_projections.json")
-HISTORY_FILE = os.path.join(ROOT, "bet_history.json")
+HISTORY_FILE = os.path.join(ROOT, "bet_history.enc.json")
 BRIDGE = os.path.join(ROOT, "scripts", "prop_picks.js")
+ENCRYPT = os.path.join(ROOT, "scripts", "encrypt_bets.js")
 
 
 def _load(path, default):
@@ -55,9 +61,20 @@ def prop_picks(players, active):
 
 
 def export_history(cfg):
+    """Rewrite the encrypted bet_history.enc.json for the private tracker page."""
+    password = os.environ.get("TRACKER_PASSWORD", "")
+    node = shutil.which("node")
+    if not password or not node:
+        nc.warn("TRACKER_PASSWORD secret or node missing; the private tracker page was not updated.")
+        return
     rows = nc.sb_get_all(cfg, "nba_bets", select="*", order="bet_date.desc,id.desc")
-    if bt.write_history(bt.build_history(rows), HISTORY_FILE):
-        print(f"Wrote bet_history.json ({len(rows)} bets).")
+    plain = json.dumps(bt.build_history(rows), default=str)
+    out = subprocess.run([node, ENCRYPT, HISTORY_FILE], input=plain, capture_output=True, text=True,
+                         timeout=120, env={**os.environ, "TRACKER_PASSWORD": password})
+    if out.returncode != 0:
+        nc.warn(f"could not encrypt the tracker data ({out.stderr.strip()}).")
+    else:
+        print(f"Private tracker data {out.stdout.strip()} ({len(rows)} bets).")
 
 
 def describe(bet):
@@ -88,12 +105,12 @@ def main():
     players = (proj or {}).get("projections") or []
     game_bet = bt.choose_game_bet(games, started or set())
     parlay = bt.choose_parlay(prop_picks(players, active), players, started or set())
-    print(f"Paper slate for {bet_date}:\n GAME BET\n{describe(game_bet)}\n PARLAY\n{describe(parlay)}")
-    if game_bet is None:
-        print(" (No game bet: no unstarted game has a moneyline from ESPN.)")
-
     cfg = nc.supabase_config()
     if cfg is None or started is None:
+        # Dry run (preview job): show the slate. Scheduled runs keep it out of the public log.
+        print(f"Paper slate for {bet_date}:\n GAME BET\n{describe(game_bet)}\n PARLAY\n{describe(parlay)}")
+        if game_bet is None:
+            print(" (No game bet: no unstarted game has a moneyline from ESPN.)")
         print("Not saved (no database configured or start times unknown).")
         return 0
 
@@ -106,7 +123,7 @@ def main():
         key = f"{bet_date}:paper:{bet['kind']}"
         old = existing.get(key)
         if old is not None and bt.legs_started(old.get("legs"), started):
-            print(f"{key} is locked (a game in it has started).")
+            print(f"The {bet['kind']} bet is locked (a game in it has started).")
             continue
         rows.append(bt.to_row(bet, bet_date, key))
     if rows:

@@ -1,8 +1,9 @@
-"""Grade past bets in nba_bets and rewrite bet_history.json.
+"""Grade past bets in nba_bets and rewrite the private tracker data.
 
 Runs in the nightly job after grade_props.py. Game legs are graded from
 ESPN's final scores; player legs from the box-score actuals grade_props.py
 saved in nba_prop_predictions (a player who didn't play voids the leg).
+The job log is public, so it prints counts only, never the bets.
 Reads SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. `--selftest` checks offline.
 """
 import os
@@ -59,7 +60,6 @@ def main():
                             {**upd, "updated_at": datetime.now(timezone.utc).isoformat()})
                 if upd["status"] != "pending":
                     graded += 1
-                    print(f"{day} {b['label']}: {upd['status']} ({upd['profit']:+.2f})")
             except Exception as exc:  # noqa: BLE001
                 nc.warn(f"could not save grade for bet {b['id']} ({exc}).")
                 problems += 1

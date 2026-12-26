@@ -191,18 +191,13 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(bt.mode_summary(self._bets(16, 14))["verdict"]["level"], "close")
         self.assertEqual(bt.mode_summary(self._bets(10, 20))["verdict"]["level"], "behind")
 
-    def test_history_document_and_no_churn(self):
+    def test_history_document(self):
         bets = self._bets(1, 1) + [{**self._bets(1, 0)[0], "id": 50, "mode": "real"}]
         doc = bt.build_history(bets, now=datetime(2026, 12, 2, tzinfo=timezone.utc))
         self.assertEqual(doc["paper"]["totals"]["bets"], 2)
         self.assertEqual(doc["real"]["totals"]["bets"], 1)
         self.assertIsNone(bt.build_history(self._bets(1, 0))["real"])
-        with tempfile.TemporaryDirectory() as d:
-            path = os.path.join(d, "bet_history.json")
-            self.assertTrue(bt.write_history(doc, path))
-            later = {**doc, "generated_at": "2026-12-03T00:00:00+00:00"}
-            self.assertFalse(bt.write_history(later, path))
-            self.assertTrue(bt.write_history(bt.build_history([]), path))
+        json.dumps(doc, default=str)
 
 
 class EspnBoxScoreFrameTests(unittest.TestCase):
@@ -243,6 +238,32 @@ class NodeTests(unittest.TestCase):
         for bad in ("undefined", "NaN", "null%"):
             self.assertNotIn(bad, html)
         self.assertIn("No bets yet", empty)
+
+    def test_encrypted_file_round_trip(self):
+        doc = bt.build_history([{**bt.choose_game_bet(GAMES), "id": 1, "bet_date": "2026-12-01", "mode": "paper",
+                                 "status": "won", "profit": 25.0, "payout": 35.0}])
+        plain = json.dumps(doc, default=str)
+        enc = str(ROOT / "scripts" / "encrypt_bets.js")
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "bet_history.enc.json")
+            run = lambda text, pw: subprocess.run([NODE, enc, out], input=text, capture_output=True, text=True,  # noqa: E731
+                                                  env={**os.environ, "TRACKER_PASSWORD": pw}, check=True).stdout.strip()
+            self.assertEqual(run(plain, "correct horse battery"), "written")
+            stored = Path(out).read_text()
+            self.assertNotIn("CCC", stored)  # nothing readable without the password
+            # Only the timestamp changed: the file is left alone (no commit every run).
+            self.assertEqual(run(json.dumps({**doc, "generated_at": "later"}, default=str), "correct horse battery"), "unchanged")
+            self.assertEqual(Path(out).read_text(), stored)
+            # The page's browser decryption (WebCrypto) opens it; a wrong password doesn't.
+            script = ("const T=require(process.argv[1]);const fs=require('fs');const doc=JSON.parse(fs.readFileSync(process.argv[2]));"
+                      "const s=globalThis.crypto.subtle;(async()=>{const h=await T.decrypt(doc,'correct horse battery',s);"
+                      "let bad='opened';try{await T.decrypt(doc,'wrong',s);}catch(e){bad='refused';}"
+                      "process.stdout.write(h.bets[0].label+'|'+bad);})();")
+            res = subprocess.run([NODE, "-e", script, str(ROOT / "tracker.js"), out], capture_output=True, text=True, check=True)
+            self.assertEqual(res.stdout, "CCC to win (+250)|refused")
+        # The public page has no tracker; the private page loads tracker.js.
+        self.assertNotIn("tracker.js", (ROOT / "index.html").read_text(encoding="utf-8-sig"))
+        self.assertIn("tracker.js", (ROOT / "tracker.html").read_text())
 
 
 if __name__ == "__main__":

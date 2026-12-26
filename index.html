@@ -97,28 +97,6 @@
     .kind { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; margin-right: 6px; }
     .note { background: var(--amber-bg); color: var(--amber); border-radius: 10px; padding: 10px 14px; font-size: 0.95rem; margin-bottom: 14px; }
     .fine-print { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
-    /* Bet Tracker tab: all text 16px or larger. */
-    #betsTab, #betsTab table, #betsTab .fine-print, #betsTab .note, #betsTab .empty-note { font-size: 1rem; }
-    #betsTab th { font-size: 1rem; text-transform: none; letter-spacing: 0; }
-    #betsTab td.wrap { white-space: normal; min-width: 260px; }
-    #betsTab .muted { color: var(--muted); }
-    #betsTab .pos { color: var(--green); font-weight: 700; }
-    #betsTab .neg { color: var(--red); font-weight: 700; }
-    #betsTab .wait { color: var(--amber); font-weight: 700; }
-    #betsTab .bt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    #betsTab .bt-stat { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-    #betsTab .bt-stat .k { color: var(--muted); font-size: 1rem; }
-    #betsTab .bt-stat .v { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-    #betsTab .bt-verdict { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 1.1rem; font-weight: 600; margin-bottom: 14px; }
-    #betsTab .bt-verdict.good { border-color: rgba(16,185,129,0.5); color: var(--green); }
-    #betsTab .bt-verdict.bad { border-color: rgba(245,158,11,0.5); color: var(--amber); }
-    #betsTab .bt-p { font-size: 1.05rem; margin-bottom: 8px; }
-    #betsTab .bt-h3 { font-size: 1.05rem; color: var(--muted); margin: 14px 0 8px; font-weight: 600; }
-    #betsTab .bt-legs { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
-    #betsTab .bt-legs .mark { display: inline-block; width: 1.3em; font-weight: 800; }
-    #betsTab .bt-legs li.pos, #betsTab .bt-legs li.neg { font-weight: 400; }
-    #betsTab .bt-legs li.pos .mark { color: var(--green); }
-    #betsTab .bt-legs li.neg .mark { color: var(--red); }
     @media (max-width: 640px) {
       body { padding: 12px; }
       .title-group h1 { font-size: 1.4rem; }
@@ -166,7 +144,6 @@
     </details>
     <nav class="tabs">
       <button class="tab-btn active" data-tab="picksTab">Picks &amp; Parlays</button>
-      <button class="tab-btn" data-tab="betsTab">Bet Tracker</button>
       <button class="tab-btn" data-tab="gamesTab">Team Spreads & Win Prob</button>
       <button class="tab-btn" data-tab="propsTab">Player Props Engine</button>
       <button class="tab-btn" data-tab="trackerTab">Unified Accuracy Tracker</button>
@@ -190,9 +167,6 @@
         <div id="parlays3" class="pick-grid"></div>
         <p class="fine-print">Chances are the model's estimates. Parlay chance multiplies the picks' chances, which assumes the games don't affect each other. "Fair odds" are what those chances are worth with no bookmaker cut: a book price longer than fair odds is better value. This page suggests picks only; it places no bets.</p>
       </div>
-    </section>
-    <section id="betsTab" class="tab-panel">
-      <div id="betsBody"><p class="empty-note">Loading...</p></div>
     </section>
     <section id="gamesTab" class="tab-panel">
       <div class="card">
@@ -251,7 +225,6 @@
     </section>
   </div>
   <script src="./picks.js"></script>
-  <script src="./tracker.js"></script>
   <script>
     const FALLBACK_GAMES = [
       { id: "g1", away: "DEN", home: "POR", awayNet: 2.1, homeNet: 6.3, awayB2B: false, homeB2B: false, proj_margin: 6.7 },
@@ -504,7 +477,6 @@
     document.getElementById("reloadJsonBtn").addEventListener("click", fetchLiveJson);
     fetchLiveJson();
     loadHistory();
-    if (window.BetTracker) window.BetTracker.load(document.getElementById("betsBody"), lineChart);
   </script>
 </body>
 </html>

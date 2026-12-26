@@ -1,6 +1,7 @@
-// Bet Tracker tab: shows bet_history.json (written by scripts/paper_bets.py and
-// scripts/grade_bets.py). The page only reads it; bets are placed and graded
-// by the scheduled jobs.
+// Private bet tracker page (tracker.html). The data file bet_history.enc.json
+// is encrypted (scripts/encrypt_bets.js), because the repo and the site are
+// public; this page asks for the password and decrypts it in the browser.
+// Bets are placed and graded by the scheduled jobs; the page only reads.
 (function (root) {
   "use strict";
 
@@ -83,8 +84,9 @@
   }
 
   function render(el, h, chart) {
+    chart = chart === undefined ? lineChart : chart;
     if (!h || !h.paper) {
-      el.innerHTML = '<div class="card"><p class="empty-note">No bets yet. The first practice bets are placed on the next game day.</p></div>';
+      el.innerHTML = '<div class="card"><p class="empty-note">No bets yet. The first practice bets are placed on the next game day after the tracker goes live.</p></div>';
       return;
     }
     const s = h.settings || { edge_goal: 0.05, min_bets_for_read: 30, stake: 10, parlay_book_cut: 0.25 };
@@ -107,15 +109,54 @@
       </div>`;
   }
 
-  async function load(el, chart) {
-    try {
-      const res = await fetch("./bet_history.json", { cache: "no-store" });
-      if (!res.ok) throw new Error("none");
-      render(el, await res.json(), chart);
-    } catch { render(el, null, chart); }
+  // Small line chart for the running profit (same look as the main page's charts).
+  function lineChart(series, fmt) {
+    const W = 420, H = 190, L = 44, R = 10, T = 12, B = 22;
+    const pts = series.flatMap(s => s.points);
+    if (pts.length === 0) return "";
+    const xs = [...new Set(pts.map(p => p.x))].sort();
+    let lo = Math.min(0, ...pts.map(p => p.y)), hi = Math.max(0, ...pts.map(p => p.y));
+    if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+    const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+    const X = x => L + (xs.length === 1 ? (W - L - R) / 2 : (xs.indexOf(x) / (xs.length - 1)) * (W - L - R));
+    const Y = y => T + (1 - (y - lo) / (hi - lo)) * (H - T - B);
+    let g = [lo, 0, hi].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#263248"/><text x="${L - 4}" y="${Y(v) + 4}" fill="#8b9bb4" font-size="12" text-anchor="end">${fmt(v)}</text>`).join("");
+    g += `<text x="${L}" y="${H - 4}" fill="#8b9bb4" font-size="12">${xs[0].slice(5)}</text><text x="${W - R}" y="${H - 4}" fill="#8b9bb4" font-size="12" text-anchor="end">${xs[xs.length - 1].slice(5)}</text>`;
+    series.forEach(s => {
+      const d = s.points.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join(" ");
+      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2"/>` + s.points.map(p => `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3" fill="${s.color}"/>`).join("");
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}</svg>`;
   }
 
-  const api = { render, load, money, pct, odds };
+  function b64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+
+  // PBKDF2-SHA256 -> AES-256-GCM, matching scripts/encrypt_bets.js.
+  async function decrypt(doc, password, subtle) {
+    subtle = subtle || (root.crypto && root.crypto.subtle);
+    const base = await subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    const key = await subtle.deriveKey({ name: "PBKDF2", salt: b64(doc.salt), iterations: doc.iterations, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await subtle.decrypt({ name: "AES-GCM", iv: b64(doc.iv) }, key, b64(doc.data));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  async function fetchEncrypted() {
+    const res = await fetch("./bet_history.enc.json", { cache: "no-store" });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  // Returns "ok", "wrong" (bad password), "none" (no data yet) or "error".
+  async function unlock(el, password) {
+    let doc;
+    try { doc = await fetchEncrypted(); } catch { return "error"; }
+    if (!doc) { render(el, null, lineChart); return "none"; }
+    try { render(el, await decrypt(doc, password), lineChart); return "ok"; } catch { return "wrong"; }
+  }
+
+  const api = { render, unlock, decrypt, lineChart, money, pct, odds };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BetTracker = api;
 })(typeof window !== "undefined" ? window : this);

@@ -31,4 +31,3 @@ jobs:
           path: |
             games_today.json
             player_projections.json
-            bet_history.json
