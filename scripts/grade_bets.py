@@ -40,7 +40,7 @@ def attach_clv(cfg, today):
     done = problems = 0
     for day, rows in sorted(by_date.items()):
         try:
-            snaps = nc.sb_get_all(cfg, "nba_price_log", select="home,away,home_ml,away_ml,captured_at,tip_time",
+            snaps = nc.sb_get_all(cfg, "nba_price_log", select="home,away,home_ml,away_ml,captured_at,tip_time,snapshot_type",
                                   game_date=f"eq.{day}")
         except Exception as exc:  # noqa: BLE001
             nc.warn(f"could not read price snapshots for {day} ({exc}).")

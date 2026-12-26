@@ -1,12 +1,12 @@
 name: Capture closing odds
 
-# Saves ESPN's pre-game prices every 15 minutes while games are about to tip,
-# so the bet tracker can compare each bet's price with the closing line.
+# Saves ESPN's pre-game prices and marks each game's closing price, so the
+# bet tracker can compare each bet's price with the closing line.
 # Writes only to the database; commits nothing.
 on:
   schedule:
-    # 16:00 to 03:59 UTC is about 11 AM to 11 PM Eastern, which covers every tip-off.
-    # GitHub sometimes starts these late; the tracker reports how close to tip each close was.
+    # Backup only: a Cloudflare Worker (cloudflare/capture-timer) starts this every 10 minutes,
+    # because GitHub often starts scheduled runs late. 16:00 to 03:59 UTC is about 11 AM to 11 PM Eastern.
     - cron: "*/15 16-23,0-3 * * *"
   workflow_dispatch:
 
