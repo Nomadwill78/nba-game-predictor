@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bet Tracker (private)</title>
+  <style>
+    :root {
+      --bg: #0b0f17; --surface: #131a26; --surface-alt: #1a2333; --border: #263248;
+      --text: #e6edf7; --muted: #8b9bb4; --accent: #3b82f6; --accent-hover: #2563eb;
+      --green: #10b981; --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(1200px 600px at 10% -10%, #14213a 0%, var(--bg) 55%); background-color: var(--bg); color: var(--text); line-height: 1.55; padding: 20px; min-height: 100vh; font-size: 1rem; }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    header h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+    header p, header a { color: var(--muted); font-size: 1rem; }
+    button { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: var(--accent-hover); }
+    input[type="password"] { width: 100%; max-width: 360px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; overflow-x: auto; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .card-header h2 { font-size: 1.25rem; font-weight: 700; }
+    .card-header .sub { font-size: 1rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 1rem; }
+    tr:last-child td { border-bottom: none; }
+    td.wrap { white-space: normal; min-width: 260px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; }
+    .badge.solid { background: rgba(59,130,246,0.16); color: #7fb0ff; }
+    .note { background: var(--amber-bg); color: var(--amber); border-radius: 10px; padding: 12px 14px; font-size: 1rem; margin-bottom: 16px; }
+    .empty-note, .fine-print { color: var(--muted); font-size: 1rem; }
+    .fine-print { margin-top: 12px; }
+    .muted { color: var(--muted); }
+    .pos { color: var(--green); font-weight: 700; }
+    .neg { color: var(--red); font-weight: 700; }
+    .wait { color: var(--amber); font-weight: 700; }
+    .bt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .bt-stat { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .bt-stat .k { color: var(--muted); font-size: 1rem; }
+    .bt-stat .v { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .bt-verdict { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 1.1rem; font-weight: 600; margin-bottom: 14px; }
+    .bt-verdict.good { border-color: rgba(16,185,129,0.5); color: var(--green); }
+    .bt-verdict.bad { border-color: rgba(245,158,11,0.5); color: var(--amber); }
+    .bt-p { font-size: 1.05rem; margin-bottom: 8px; }
+    .bt-h3 { font-size: 1.05rem; color: var(--muted); margin: 14px 0 8px; font-weight: 600; }
+    .bt-legs { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .bt-legs .mark { display: inline-block; width: 1.3em; font-weight: 800; }
+    .bt-legs li.pos, .bt-legs li.neg { font-weight: 400; color: var(--text); }
+    .bt-legs li.pos .mark { color: var(--green); }
+    .bt-legs li.neg .mark { color: var(--red); }
+    .chart-box svg { width: 100%; height: 200px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; }
+    #lockForm { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+    #lockMsg { min-height: 1.5em; }
+    @media (max-width: 640px) { body { padding: 12px; } header h1 { font-size: 1.4rem; } .card { padding: 14px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Bet Tracker</h1>
+        <p>Private: practice bets from the NBA predictor</p>
+      </div>
+      <div><button id="lockBtn" type="button" hidden>Lock</button></div>
+    </header>
+    <section id="lockCard" class="card">
+      <div class="card-header"><h2>Enter your tracker password</h2></div>
+      <form id="lockForm">
+        <input type="password" id="pw" autocomplete="current-password" aria-label="Tracker password" required />
+        <button class="primary" type="submit">Open tracker</button>
+        <p id="lockMsg" class="empty-note"></p>
+      </form>
+    </section>
+    <div id="betsBody"></div>
+  </div>
+  <script src="./tracker.js"></script>
+  <script>
+    const T = window.BetTracker, body = document.getElementById("betsBody");
+    const card = document.getElementById("lockCard"), msg = document.getElementById("lockMsg"), lockBtn = document.getElementById("lockBtn");
+    const MESSAGES = {
+      wrong: "That password didn't work. Check it and try again.",
+      error: "The tracker data couldn't load. Try again in a minute.",
+    };
+    async function open(pw) {
+      msg.textContent = "Opening...";
+      const result = await T.unlock(body, pw);
+      if (result === "ok" || result === "none") {
+        sessionStorage.setItem("bt_pw", pw);  // this browser tab only; cleared when it closes
+        card.hidden = true; lockBtn.hidden = false; msg.textContent = "";
+      } else {
+        sessionStorage.removeItem("bt_pw");
+        msg.textContent = MESSAGES[result];
+      }
+    }
+    document.getElementById("lockForm").addEventListener("submit", e => { e.preventDefault(); open(document.getElementById("pw").value); });
+    lockBtn.addEventListener("click", () => { sessionStorage.removeItem("bt_pw"); location.reload(); });
+    const saved = sessionStorage.getItem("bt_pw");
+    if (saved) open(saved);
+  </script>
+</body>
+</html>

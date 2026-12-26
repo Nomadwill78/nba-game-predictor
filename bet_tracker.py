@@ -1,0 +1,377 @@
+"""Bet tracker: the daily paper slate, grading, and the summary the site shows.
+
+Each day the tracker places two practice ("paper") bets from the model:
+  * $10 on one game's moneyline: the side where the model's win chance beats
+    the chance the book's price implies by the most (the biggest "edge").
+  * $10 on a 3-player parlay built from the model's player milestone picks.
+
+Game bets use the real moneyline ESPN shows (DraftKings). We have no source
+for player prop prices yet, so a parlay's payout is an estimate: each leg is
+priced as if the book charged about a 9% cut on it, which comes to roughly the
+25% books keep on a 3-leg prop parlay. Those bets are marked odds_estimated.
+
+Everything here is pure (no network) so it can be tested offline. The scripts
+scripts/paper_bets.py and scripts/grade_bets.py do the fetching and saving.
+"""
+import math
+from datetime import date, datetime, timezone
+
+DEFAULT_STAKE = 10.0
+PARLAY_LEGS = 3
+# 0.9086 ** 3 is about 0.75: a book keeping ~25% of a 3-leg prop parlay.
+PARLAY_LEG_FACTOR = 0.9086
+MIN_LEG_DECIMAL = 1.05          # books rarely pay less than about -2000 on a leg
+MARGIN_STDEV = 14.0             # same win-probability curve as fetch_nba_games.py
+EDGE_GOAL = 0.05                # "beat the book by 5 points" before real money
+MIN_BETS_FOR_READ = 30          # about 4 to 6 weeks of one game bet a day
+BETS_FOR_CONFIDENCE = 100
+SKIP_INJURY = ("out", "doubtful", "questionable", "day-to-day")
+CAL_BUCKETS = [(0.5, 0.6), (0.6, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1.01)]
+MAX_BETS_IN_EXPORT = 300
+VOID_AFTER_DAYS = 4             # a leg still ungraded this long after (postponed game) is voided
+
+
+# ------------------------------------------------------------------ odds ---
+
+def win_prob(home_margin):
+    """Home team's chance to win from the projected home margin."""
+    return 0.5 * (1.0 + math.erf(float(home_margin) / (MARGIN_STDEV * math.sqrt(2))))
+
+
+def american_to_decimal(odds):
+    odds = int(odds)
+    return 1.0 + (odds / 100.0 if odds > 0 else 100.0 / -odds)
+
+
+def decimal_to_american(dec):
+    if dec is None or dec <= 1.0:
+        return None
+    return int(round((dec - 1.0) * 100)) if dec >= 2.0 else int(round(-100.0 / (dec - 1.0)))
+
+
+def implied_prob(odds):
+    """Chance the book's price implies (its cut included)."""
+    return 1.0 / american_to_decimal(odds)
+
+
+def fmt_odds(odds):
+    return "-" if odds is None else (f"+{odds}" if odds > 0 else str(odds))
+
+
+def _r(x, n=4):
+    return None if x is None else round(float(x), n)
+
+
+# ----------------------------------------------------------- the slate ---
+
+def matchup_key(away, home):
+    return f"{away}@{home}"
+
+
+def choose_game_bet(games, started=frozenset(), stake=DEFAULT_STAKE):
+    """The game bet for the day, or None if no unstarted game has a moneyline.
+
+    games: rows of games_today.json (away, home, proj_margin, home_ml, away_ml).
+    started: {(home, away)} for games already under way; those are skipped.
+    """
+    best = None
+    for g in games:
+        home, away = g.get("home"), g.get("away")
+        if (home, away) in started or g.get("proj_margin") is None:
+            continue
+        p_home = win_prob(g["proj_margin"])
+        for team, opp, p, ml in ((home, away, p_home, g.get("home_ml")), (away, home, 1 - p_home, g.get("away_ml"))):
+            if ml is None:
+                continue
+            ml = int(ml)
+            book = implied_prob(ml)
+            cand = {"team": team, "opp": opp, "home": home, "away": away, "p": p, "ml": ml, "book": book, "edge": p - book}
+            if best is None or (cand["edge"], cand["p"]) > (best["edge"], best["p"]):
+                best = cand
+    if best is None:
+        return None
+    dec = american_to_decimal(best["ml"])
+    leg = {
+        "kind": "game", "matchup": f"{best['away']} @ {best['home']}", "away": best["away"], "home": best["home"],
+        "pick": best["team"], "label": f"{best['team']} to beat {best['opp']}",
+        "model_prob": _r(best["p"]), "book_odds": best["ml"], "book_prob": _r(best["book"]), "decimal": _r(dec),
+    }
+    return {
+        "kind": "game", "stake": stake, "label": f"{best['team']} to win ({fmt_odds(best['ml'])})", "legs": [leg],
+        "model_prob": _r(best["p"]), "book_odds": best["ml"], "book_prob": _r(best["book"]),
+        "decimal_odds": _r(dec), "odds_estimated": False, "edge": _r(best["edge"]),
+    }
+
+
+def _leg_decimal(p):
+    return max(MIN_LEG_DECIMAL, PARLAY_LEG_FACTOR / p)
+
+
+def choose_parlay(prop_picks, projections, started=frozenset(), stake=DEFAULT_STAKE, legs=PARLAY_LEGS):
+    """A parlay of `legs` different players, or None if there aren't enough.
+
+    prop_picks: output of picks.js propPicks (one best milestone per player,
+    strongest first). projections: rows of player_projections.json, used for
+    player ids and injury tags. Players tagged out/doubtful/questionable/
+    day-to-day and games already started are skipped. Legs come from different
+    games where possible, then from different teams.
+    """
+    rows = {(r.get("player"), r.get("team")): r for r in projections or []}
+    started_keys = {matchup_key(a, h) for h, a in started}
+    pool = []
+    for x in prop_picks or []:
+        row = rows.get((x.get("player"), x.get("team")))
+        if row is None or row.get("player_id") is None:
+            continue
+        if x.get("gameKey") in started_keys:
+            continue
+        status = str(row.get("inj_status") or "").strip().lower()
+        if any(status.startswith(s) for s in SKIP_INJURY):
+            continue
+        p = float(x["prob"])
+        if not 0 < p < 1:
+            continue
+        pool.append((x, row, p))
+    pool.sort(key=lambda t: -t[2])
+
+    chosen, games_used, teams_used = [], set(), set()
+    for x, row, p in pool:  # first pass: one leg per game
+        if len(chosen) < legs and x["gameKey"] not in games_used:
+            chosen.append((x, row, p))
+            games_used.add(x["gameKey"])
+            teams_used.add(x["team"])
+    for x, row, p in pool:  # second pass: one leg per team
+        if len(chosen) < legs and (x, row, p) not in chosen and x["team"] not in teams_used:
+            chosen.append((x, row, p))
+            teams_used.add(x["team"])
+    if len(chosen) < legs:
+        return None
+
+    out_legs, prob, dec = [], 1.0, 1.0
+    for x, row, p in chosen:
+        d = _leg_decimal(p)
+        prob *= p
+        dec *= d
+        out_legs.append({
+            "kind": "prop", "matchup": x.get("matchup"), "player": x["player"], "player_id": int(row["player_id"]),
+            "team": x["team"], "stat": x["stat"], "milestone": int(x["milestone"]),
+            "label": f"{x['player']} {int(x['milestone'])}+ {x['stat']}",
+            "model_prob": _r(p), "decimal": _r(d),
+        })
+    book_odds = decimal_to_american(dec)
+    return {
+        "kind": "parlay", "stake": stake, "label": f"{legs}-player parlay ({fmt_odds(book_odds)} est.)", "legs": out_legs,
+        "model_prob": _r(prob), "book_odds": book_odds, "book_prob": _r(1.0 / dec),
+        "decimal_odds": _r(dec), "odds_estimated": True, "edge": None,
+    }
+
+
+def legs_started(legs, started):
+    """True if any leg's game is under way (then the bet is locked)."""
+    started_keys = {matchup_key(a, h) for h, a in started}
+    for leg in legs or []:
+        key = (leg.get("matchup") or "").replace(" ", "")
+        if key in started_keys:
+            return True
+    return False
+
+
+def to_row(bet, bet_date, slate_key, mode="paper", source="auto", now_iso=None):
+    """Bet dict -> nba_bets row."""
+    return {
+        "bet_date": bet_date, "kind": bet["kind"], "mode": mode, "source": source, "slate_key": slate_key,
+        "label": bet["label"], "stake": bet["stake"], "legs": bet["legs"], "model_prob": bet["model_prob"],
+        "book_odds": bet["book_odds"], "book_prob": bet["book_prob"], "decimal_odds": bet["decimal_odds"],
+        "odds_estimated": bet["odds_estimated"], "edge": bet["edge"], "status": "pending",
+        "payout": None, "profit": None, "graded_at": None,
+        "updated_at": now_iso or datetime.now(timezone.utc).isoformat(),
+    }
+
+
+# ------------------------------------------------------------- grading ---
+
+def grade_leg(leg, finals, prop_actuals):
+    """'won' | 'lost' | 'void' | 'pending' for one leg.
+
+    finals: {(home, away): (home_pts, away_pts)} for finished games.
+    prop_actuals: {(player_id, stat): actual or None}; present only once the
+    projection is graded (None actual = did not play, so the leg is void).
+    """
+    if leg.get("kind") == "game":
+        score = finals.get((leg["home"], leg["away"]))
+        if score is None:
+            return "pending"
+        home_pts, away_pts = score
+        if home_pts == away_pts:
+            return "void"
+        winner = leg["home"] if home_pts > away_pts else leg["away"]
+        return "won" if winner == leg["pick"] else "lost"
+    key = (int(leg["player_id"]), leg["stat"])
+    if key not in prop_actuals:
+        return "pending"
+    actual = prop_actuals[key]
+    if actual is None:
+        return "void"
+    return "won" if float(actual) >= float(leg["milestone"]) else "lost"
+
+
+def grade_bet(bet, finals, prop_actuals, today=None, now_iso=None):
+    """Updated fields for a bet row (legs with results, status, payout, profit).
+
+    A lost leg loses the bet. A void leg drops out, as books do, and the bet
+    pays on the legs left; all legs void returns the stake.
+    """
+    today = today or datetime.now(timezone.utc).date()
+    bet_day = bet["bet_date"] if isinstance(bet["bet_date"], date) else date.fromisoformat(str(bet["bet_date"])[:10])
+    stale = (today - bet_day).days >= VOID_AFTER_DAYS
+    legs = []
+    for leg in bet.get("legs") or []:
+        result = grade_leg(leg, finals, prop_actuals)
+        if result == "pending" and stale:
+            result = "void"
+        legs.append({**leg, "result": result})
+    results = [l["result"] for l in legs]
+    stake = float(bet["stake"])
+    if "lost" in results:
+        status, payout = "lost", 0.0
+    elif "pending" in results or not results:
+        status, payout = "pending", None
+    else:
+        won = [l for l in legs if l["result"] == "won"]
+        if not won:
+            status, payout = "void", stake
+        else:
+            dec = 1.0
+            for l in won:
+                dec *= float(l["decimal"])
+            status, payout = "won", stake * dec
+    out = {"legs": legs, "status": status}
+    if status != "pending":
+        out.update({"payout": round(payout, 2), "profit": round(payout - stake, 2),
+                    "graded_at": now_iso or datetime.now(timezone.utc).isoformat()})
+    return out
+
+
+# ------------------------------------------------------------- summary ---
+
+def _money(x):
+    return round(float(x), 2)
+
+
+def _record(bets):
+    graded = [b for b in bets if b.get("status") in ("won", "lost")]
+    staked = sum(float(b["stake"]) for b in graded)
+    profit = sum(float(b.get("profit") or 0) for b in graded)
+    return {
+        "bets": len(bets),
+        "won": sum(b.get("status") == "won" for b in bets),
+        "lost": sum(b.get("status") == "lost" for b in bets),
+        "void": sum(b.get("status") == "void" for b in bets),
+        "pending": sum(b.get("status") == "pending" for b in bets),
+        "staked": _money(staked),
+        "profit": _money(profit),
+        "roi": round(profit / staked, 4) if staked else None,
+    }
+
+
+def _mean(xs):
+    xs = [float(x) for x in xs if x is not None]
+    return round(sum(xs) / len(xs), 4) if xs else None
+
+
+def _calibration(legs):
+    out = []
+    for lo, hi in CAL_BUCKETS:
+        b = [l for l in legs if l.get("model_prob") is not None and lo <= float(l["model_prob"]) < hi]
+        hits = sum(l["result"] == "won" for l in b)
+        out.append({
+            "range": f"{int(lo * 100)}-{min(100, int(hi * 100))}%", "n": len(b),
+            "model_avg": _mean(l["model_prob"] for l in b), "hit_rate": round(hits / len(b), 4) if b else None,
+        })
+    return out
+
+
+def _verdict(game_bets):
+    graded = [b for b in game_bets if b.get("status") in ("won", "lost")]
+    n = len(graded)
+    if n < MIN_BETS_FOR_READ:
+        return {"level": "early", "text": f"Too early to tell: {n} of {MIN_BETS_FOR_READ} game bets graded. Keep betting on paper."}
+    win_rate = sum(b["status"] == "won" for b in graded) / n
+    book = _mean(b.get("book_prob") for b in graded) or 0
+    gap = (win_rate - book) * 100
+    profit = sum(float(b.get("profit") or 0) for b in graded)
+    sure = "" if n >= BETS_FOR_CONFIDENCE else f" Keep going to {BETS_FOR_CONFIDENCE} bets to be sure."
+    if gap >= EDGE_GOAL * 100 and profit > 0:
+        return {"level": "beating", "text": f"Game picks won {win_rate:.0%} of the time; the book's prices expected {book:.0%}. "
+                f"That's the {int(EDGE_GOAL * 100)}-point gap we want.{sure}"}
+    if gap > 0:
+        return {"level": "close", "text": f"Ahead of the book by {gap:.1f} points, short of the {int(EDGE_GOAL * 100)}-point goal. Stay on paper."}
+    return {"level": "behind", "text": f"Behind the book by {abs(gap):.1f} points. Stay on paper."}
+
+
+def mode_summary(bets):
+    """Totals, per-kind records, model vs book, calibration and daily running profit."""
+    game = [b for b in bets if b.get("kind") == "game"]
+    parlay = [b for b in bets if b.get("kind") == "parlay"]
+    graded_game = [b for b in game if b.get("status") in ("won", "lost")]
+    goal = [b for b in game if b.get("edge") is not None and float(b["edge"]) >= EDGE_GOAL]
+    legs = [l for b in bets for l in (b.get("legs") or []) if l.get("result") in ("won", "lost")]
+
+    by_day = {}
+    for b in bets:
+        d = str(b["bet_date"])[:10]
+        day = by_day.setdefault(d, {"date": d, "staked": 0.0, "profit": 0.0, "pending": 0})
+        if b.get("status") in ("won", "lost"):
+            day["staked"] += float(b["stake"])
+            day["profit"] += float(b.get("profit") or 0)
+        elif b.get("status") == "pending":
+            day["pending"] += 1
+    running, daily = 0.0, []
+    for d in sorted(by_day):
+        running += by_day[d]["profit"]
+        daily.append({**by_day[d], "staked": _money(by_day[d]["staked"]), "profit": _money(by_day[d]["profit"]),
+                      "running": _money(running)})
+
+    return {
+        "totals": _record(bets),
+        "game": _record(game),
+        "parlay": _record(parlay),
+        "game_vs_book": {
+            "n": len(graded_game),
+            "win_rate": round(sum(b["status"] == "won" for b in graded_game) / len(graded_game), 4) if graded_game else None,
+            "book_expected": _mean(b.get("book_prob") for b in graded_game),
+            "model_expected": _mean(b.get("model_prob") for b in graded_game),
+            "avg_edge": _mean(b.get("edge") for b in game),
+            "edge_goal": EDGE_GOAL,
+            "goal_bets": _record(goal),
+        },
+        "calibration": {
+            "game": _calibration([l for l in legs if l.get("kind") == "game"]),
+            "player": _calibration([l for l in legs if l.get("kind") == "prop"]),
+        },
+        "daily": daily,
+        "verdict": _verdict(game),
+    }
+
+
+def _public_bet(b):
+    keep = ("id", "bet_date", "kind", "mode", "source", "label", "stake", "legs", "model_prob", "book_odds",
+            "book_prob", "decimal_odds", "odds_estimated", "edge", "status", "payout", "profit")
+    return {k: b.get(k) for k in keep}
+
+
+def build_history(bets, now=None):
+    """All nba_bets rows -> the bet_history.json document the site reads."""
+    now = now or datetime.now(timezone.utc)
+    bets = sorted(bets, key=lambda b: (str(b["bet_date"]), b.get("kind") != "game", b.get("id") or 0), reverse=True)
+    paper = [b for b in bets if b.get("mode", "paper") == "paper"]
+    real = [b for b in bets if b.get("mode") == "real"]
+    return {
+        "generated_at": now.isoformat(timespec="seconds"),
+        "settings": {"stake": DEFAULT_STAKE, "parlay_legs": PARLAY_LEGS, "edge_goal": EDGE_GOAL,
+                     "min_bets_for_read": MIN_BETS_FOR_READ, "parlay_book_cut": round(1 - PARLAY_LEG_FACTOR ** PARLAY_LEGS, 3)},
+        "paper": mode_summary(paper),
+        "real": mode_summary(real) if real else None,
+        "bets": [_public_bet(b) for b in bets[:MAX_BETS_IN_EXPORT]],
+    }
+

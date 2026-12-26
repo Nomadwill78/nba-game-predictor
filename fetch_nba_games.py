@@ -358,7 +358,7 @@ def build_todays_games():
         b2b_ids = set(_by_team_id({a: True for a in b2b_abbrs}, abbr_map))
     else:
         b2b_ids = nc.fetch_b2b_team_ids(SEASON, today.date(), CUSTOM_HEADERS) or set()
-    market = nc.fetch_market_margins(today_str)
+    market, moneylines = nc.fetch_market_lines(today_str)
     injuries = nc.fetch_injuries()
     values = {}
     if injuries:
@@ -399,6 +399,7 @@ def build_todays_games():
             home_net, away_net, home_b2b, away_b2b, inj_diff, weights
         )
         market_margin = market.get((home_abbr, away_abbr))
+        home_ml, away_ml = moneylines.get((home_abbr, away_abbr), (None, None))
 
         games_out.append({
             "date": today_str,
@@ -410,6 +411,8 @@ def build_todays_games():
             "home_b2b": home_b2b,
             "inj_adj": inj_adj,
             "market_margin": market_margin,
+            "home_ml": home_ml,
+            "away_ml": away_ml,
             "proj_margin": proj_margin,
             "weights_used": dict(weights),
         })

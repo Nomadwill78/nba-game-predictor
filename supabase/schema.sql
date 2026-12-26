@@ -64,3 +64,35 @@ alter table public.nba_prop_predictions enable row level security;
 grant usage on schema public to service_role;
 grant select, insert, update, delete on public.nba_predictions, public.nba_model_weights, public.nba_prop_predictions to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- v3: bet tracker. One row per bet: the daily paper slate (source 'auto', one
+-- game bet and one 3-player parlay) and any bets logged by hand (source 'manual').
+-- legs holds each pick with the model's chance, the price and, once graded, its result.
+create table if not exists public.nba_bets (
+  id              bigserial primary key,
+  bet_date        date not null,
+  kind            text not null check (kind in ('game', 'parlay')),
+  mode            text not null default 'paper' check (mode in ('paper', 'real')),
+  source          text not null default 'auto' check (source in ('auto', 'manual')),
+  slate_key       text unique,              -- 'YYYY-MM-DD:paper:game' for the auto slate; null for manual bets
+  label           text,
+  stake           numeric not null check (stake > 0),
+  legs            jsonb not null default '[]'::jsonb,
+  model_prob      numeric,                  -- model's chance the whole bet wins
+  book_odds       int,                      -- American odds (estimated when odds_estimated)
+  book_prob       numeric,                  -- chance implied by book_odds, book's cut included
+  decimal_odds    numeric,                  -- total return per $1 if it wins
+  odds_estimated  boolean not null default false,
+  edge            numeric,                  -- model_prob - book_prob (null when odds are estimated)
+  status          text not null default 'pending' check (status in ('pending', 'won', 'lost', 'void')),
+  payout          numeric,                  -- total returned, stake included (0 when lost)
+  profit          numeric,
+  graded_at       timestamptz,
+  notes           text,
+  created_at      timestamptz default now(),
+  updated_at      timestamptz default now()
+);
+create index if not exists nba_bets_bet_date_idx on public.nba_bets (bet_date);
+alter table public.nba_bets enable row level security;
+grant select, insert, update, delete on public.nba_bets to service_role;
+grant usage, select on all sequences in schema public to service_role;

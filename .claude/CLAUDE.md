@@ -5,3 +5,4 @@ Python model that projects NBA game margins and player props, with a static web 
 - stats.nba.com does not answer GitHub's servers; game data and player props (espn_players.py) fall back to ESPN.
 - Scheduled jobs: .github/workflows/ (fetch before tip-off, nightly tune). Database schema: supabase/schema.sql
 - The fetcher runs many times a day; predictions for started games must not be overwritten.
+- Bet tracker: bet_tracker.py (pure logic), scripts/paper_bets.py (daily $10 game + $10 3-player paper parlay, locked at first tip), scripts/grade_bets.py (nightly), table nba_bets, private page tracker.html (not linked from index.html) decrypts bet_history.enc.json with the TRACKER_PASSWORD secret (scripts/encrypt_bets.js); repo and logs are public, so never commit or print bets in plain text. Parlay odds are estimates (no prop price source yet).
