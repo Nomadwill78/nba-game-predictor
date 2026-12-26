@@ -74,8 +74,34 @@ def benchmark(games, weights=WEIGHTS):
     }
 
 
+def parse_pickcenter(summary_json, home, away):
+    """ESPN game summary -> the pre-game spread as an expected home margin, or None."""
+    for item in summary_json.get("pickcenter") or []:
+        margin = nc.parse_spread_details(item.get("details"), home, away)
+        if margin is not None:
+            return margin
+    return None
+
+
+def _summary_line(game):
+    import requests
+
+    try:
+        r = requests.get(f"{nc.ESPN_BASE}/summary", params={"event": game["event_id"]}, timeout=nc.ESPN_TIMEOUT)
+        r.raise_for_status()
+        return parse_pickcenter(r.json(), game["home"], game["away"])
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def fetch_season_with_lines(today):
-    """Finished games this season with ESPN's spread attached (market_margin, None if ESPN has none)."""
+    """Finished games this season with ESPN's spread attached (market_margin, None if ESPN has none).
+
+    The scoreboard drops odds once a game is over, so missing lines are read
+    from each game's summary page ("pickcenter"), a few requests at a time.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
     import requests
 
     games, day = [], espn_data.season_start(today)
@@ -93,6 +119,10 @@ def fetch_season_with_lines(today):
         except Exception as exc:  # noqa: BLE001 - one bad day should not sink the season
             nc.warn(f"skipped {day} ({exc})")
         day += timedelta(days=1)
+    missing = [g for g in games if g.get("completed") and g.get("market_margin") is None and g.get("event_id")]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for g, line in zip(missing, pool.map(_summary_line, missing)):
+            g["market_margin"] = line
     return games
 
 
@@ -125,6 +155,8 @@ def selftest():
     assert res["games"] == 12 and res["compared"] == 7, res  # first 5 dates have too few earlier games
     # Replay: 0.55 x (10 - -10) + 1.8 = 12.8, so it misses by 2.8; the market misses by 2.
     assert res["model_mae"] == 2.8 and res["market_mae"] == 2.0, res
+    pc = {"pickcenter": [{"details": None}, {"provider": {"name": "ESPN BET"}, "details": "BBB -6.5"}]}
+    assert parse_pickcenter(pc, "AAA", "BBB") == -6.5 and parse_pickcenter({}, "AAA", "BBB") is None
     print("selftest OK")
 
 
