@@ -109,8 +109,8 @@
     "home_b2b": false,
     "inj_adj": 0.0,
     "market_margin": -4.5,
-    "home_ml": 150,
-    "away_ml": -179,
+    "home_ml": 155,
+    "away_ml": -186,
     "proj_margin": 0.3,
     "weights_used": {
       "net_rating_weight": 0.5518,
@@ -129,8 +129,8 @@
     "home_b2b": false,
     "inj_adj": 0.0,
     "market_margin": 2.5,
-    "home_ml": -140,
-    "away_ml": 119,
+    "home_ml": -146,
+    "away_ml": 123,
     "proj_margin": 5.2,
     "weights_used": {
       "net_rating_weight": 0.5518,
@@ -149,8 +149,8 @@
     "home_b2b": false,
     "inj_adj": 0.0,
     "market_margin": -9.5,
-    "home_ml": 295,
-    "away_ml": -372,
+    "home_ml": 311,
+    "away_ml": -394,
     "proj_margin": -5.8,
     "weights_used": {
       "net_rating_weight": 0.5518,
