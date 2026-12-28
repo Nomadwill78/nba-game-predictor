@@ -14,6 +14,7 @@ Everything here is pure (no network) so it can be tested offline. The scripts
 scripts/paper_bets.py and scripts/grade_bets.py do the fetching and saving.
 """
 import math
+from statistics import NormalDist
 from datetime import date, datetime, timezone
 
 import price_log
@@ -34,6 +35,12 @@ CLV_GOAL = 0.015                # plan's go/no-go: average CLV of +1.5% or bette
 CLV_BETS_FOR_READ = 250         # ... over at least 250 paper bets
 CLV_LOOKBACK_DAYS = 14          # stop looking for a close this long after the bet
 VOID_AFTER_DAYS = 4             # a leg still ungraded this long after (postponed game) is voided
+# Skip rule: no game bet on a game where the model's projected margin and the
+# book's margin are more than this many points apart. The model doesn't factor
+# injuries yet, so a gap that big usually means stars are sitting (Dec 27: model
+# HOU by 6.2, book HOU by 17.5, which made OKC +800 the "best edge"). Keep it
+# until the injury / minutes upgrade is built. None turns the rule off.
+MAX_MODEL_BOOK_GAP = 6.0
 
 
 # ------------------------------------------------------------------ odds ---
@@ -73,16 +80,61 @@ def matchup_key(away, home):
     return f"{away}@{home}"
 
 
-def choose_game_bet(games, started=frozenset(), stake=DEFAULT_STAKE):
-    """The game bet for the day, or None if no unstarted game has a moneyline.
+def market_home_margin(g):
+    """The book's home margin: the spread (market_margin) if ESPN gave one,
+    else the margin its no-vig moneyline implies on the model's own curve.
+    None if neither is there."""
+    if g.get("market_margin") is not None:
+        return float(g["market_margin"])
+    if g.get("home_ml") is None or g.get("away_ml") is None:
+        return None
+    ph, pa = implied_prob(g["home_ml"]), implied_prob(g["away_ml"])
+    p = min(max(ph / (ph + pa), 1e-6), 1 - 1e-6)
+    return MARGIN_STDEV * NormalDist().inv_cdf(p)
 
-    games: rows of games_today.json (away, home, proj_margin, home_ml, away_ml).
+
+def model_book_gap(g):
+    """Points between the model's projected home margin and the book's, or None."""
+    market = market_home_margin(g)
+    if market is None or g.get("proj_margin") is None:
+        return None
+    return abs(float(g["proj_margin"]) - market)
+
+
+def _too_far_apart(gap, max_gap):
+    # A game we can't check (no spread, no moneyline) has nothing to bet anyway.
+    return max_gap is not None and (gap is None or round(gap, 2) > max_gap)
+
+
+def gap_skips(games, started=frozenset(), max_gap=MAX_MODEL_BOOK_GAP):
+    """Unstarted games the skip rule keeps out of today's game bet: [{matchup, gap}]."""
+    out = []
+    for g in games:
+        if (g.get("home"), g.get("away")) in started or g.get("proj_margin") is None:
+            continue
+        if g.get("home_ml") is None and g.get("away_ml") is None:
+            continue  # nothing to bet on this game anyway
+        gap = model_book_gap(g)
+        if _too_far_apart(gap, max_gap):
+            out.append({"matchup": f"{g.get('away')} @ {g.get('home')}", "gap": _r(gap, 1)})
+    return out
+
+
+def choose_game_bet(games, started=frozenset(), stake=DEFAULT_STAKE, max_gap=MAX_MODEL_BOOK_GAP):
+    """The game bet for the day, or None if no unstarted game qualifies.
+
+    games: rows of games_today.json (away, home, proj_margin, market_margin, home_ml, away_ml).
     started: {(home, away)} for games already under way; those are skipped.
+    max_gap: games where the model and the book are more than this many points
+    apart are skipped (see MAX_MODEL_BOOK_GAP); None turns the rule off.
     """
     best = None
     for g in games:
         home, away = g.get("home"), g.get("away")
         if (home, away) in started or g.get("proj_margin") is None:
+            continue
+        gap = model_book_gap(g)
+        if _too_far_apart(gap, max_gap):
             continue
         p_home = win_prob(g["proj_margin"])
         for team, opp, p, ml in ((home, away, p_home, g.get("home_ml")), (away, home, 1 - p_home, g.get("away_ml"))):
@@ -90,7 +142,8 @@ def choose_game_bet(games, started=frozenset(), stake=DEFAULT_STAKE):
                 continue
             ml = int(ml)
             book = implied_prob(ml)
-            cand = {"team": team, "opp": opp, "home": home, "away": away, "p": p, "ml": ml, "book": book, "edge": p - book}
+            cand = {"team": team, "opp": opp, "home": home, "away": away, "p": p, "ml": ml, "book": book,
+                    "edge": p - book, "gap": gap}
             if best is None or (cand["edge"], cand["p"]) > (best["edge"], best["p"]):
                 best = cand
     if best is None:
@@ -100,6 +153,7 @@ def choose_game_bet(games, started=frozenset(), stake=DEFAULT_STAKE):
         "kind": "game", "matchup": f"{best['away']} @ {best['home']}", "away": best["away"], "home": best["home"],
         "pick": best["team"], "label": f"{best['team']} to beat {best['opp']}",
         "model_prob": _r(best["p"]), "book_odds": best["ml"], "book_prob": _r(best["book"]), "decimal": _r(dec),
+        "model_book_gap": _r(best["gap"], 1),
     }
     return {
         "kind": "game", "stake": stake, "label": f"{best['team']} to win ({fmt_odds(best['ml'])})", "legs": [leg],
