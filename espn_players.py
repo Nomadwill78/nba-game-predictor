@@ -243,13 +243,8 @@ def nba_player_ids():
 ESPN_ID_OFFSET = 9_000_000_000  # ids for players nba_api's list doesn't know (rookies)
 
 
-def fetch_player_data(slate_teams, today, team_id_map, rolling_games, min_avg_minutes,
-                      fetch_day=ed.fetch_games, fetch_event=fetch_summary):
-    """(team_metrics by nba team id, list of player dicts) from ESPN. Raises if nothing usable."""
-    games = recent_team_games(slate_teams, today, rolling_games, fetch_day=fetch_day)
-    if not games:
-        raise RuntimeError("ESPN returned no recent games for today's teams")
-
+def _load_box_scores(games, fetch_event):
+    """{event_id: game} -> (results, dated player rows, dated team rows)."""
     def load(item):
         eid, g = item
         try:
@@ -267,6 +262,16 @@ def fetch_player_data(slate_teams, today, team_id_map, rolling_games, min_avg_mi
             p_games.append({**r, "date": g["date"]})
         for r in trows:
             t_games.append({**r, "date": g["date"]})
+    return results, p_games, t_games
+
+
+def fetch_player_data(slate_teams, today, team_id_map, rolling_games, min_avg_minutes,
+                      fetch_day=ed.fetch_games, fetch_event=fetch_summary):
+    """(team_metrics by nba team id, list of player dicts) from ESPN. Raises if nothing usable."""
+    games = recent_team_games(slate_teams, today, rolling_games, fetch_day=fetch_day)
+    if not games:
+        raise RuntimeError("ESPN returned no recent games for today's teams")
+    results, p_games, t_games = _load_box_scores(games, fetch_event)
     if not p_games:
         raise RuntimeError("ESPN box scores had no player rows")
 
@@ -279,3 +284,52 @@ def fetch_player_data(slate_teams, today, team_id_map, rolling_games, min_avg_mi
     metrics = {team_id_map[a]: m for a, m in team_metrics(t_games).items() if a in team_id_map}
     print(f"ESPN backup: {len(results)} box scores, {len(players)} players, defense/pace for {len(metrics)} teams.")
     return metrics, players
+
+
+# ------------------------------------------------------- injury values ---
+
+INJURY_TEAM_GAMES = 15  # team games read per team when valuing injured players
+
+
+def injury_player_values(player_games, n=10):
+    """Dated per-game player rows -> {team: {norm_name: (value, avg_min)}}.
+
+    Same formula, window and minutes floor as nba_common.player_values (the
+    stats.nba.com path that injury_scale was tuned on): per-game
+    PTS + 0.7*AST + 0.5*REB over each player's own last n games, players
+    averaging under MIN_VALUE_MINUTES skipped, team = most recent game's team.
+    """
+    by_player = {}
+    for r in player_games:
+        key = r.get("espn_id") or r["player"]
+        by_player.setdefault(key, []).append(r)
+    out = {}
+    for games in by_player.values():
+        games = sorted(games, key=lambda g: g["date"], reverse=True)[:n]
+        avg_min = sum(g["min"] for g in games) / len(games)
+        if avg_min < nc.MIN_VALUE_MINUTES:
+            continue
+        value = sum(g["pts"] + 0.7 * g["ast"] + 0.5 * g["reb"] for g in games) / len(games)
+        out.setdefault(games[0]["team"], {})[nc.norm_name(games[0]["player"])] = (value, avg_min)
+    return out
+
+
+def fetch_injury_values(teams, today, per_team=INJURY_TEAM_GAMES,
+                        fetch_day=ed.fetch_games, fetch_event=fetch_summary):
+    """Injury values for `teams` from ESPN box scores. Raises if nothing usable.
+
+    Only players who appeared in the team's last `per_team` games get a value,
+    so someone out longer than that counts for nothing (the team's recent
+    results already reflect that absence).
+    """
+    games = recent_team_games(set(teams), today, per_team, fetch_day=fetch_day)
+    if not games:
+        raise RuntimeError("ESPN returned no recent games for today's teams")
+    results, p_games, _ = _load_box_scores(games, fetch_event)
+    if not p_games:
+        raise RuntimeError("ESPN box scores had no player rows")
+    values = injury_player_values(p_games)
+    values = {t: v for t, v in values.items() if t in teams}
+    print(f"ESPN injury values: {len(results)} box scores, "
+          f"{sum(len(v) for v in values.values())} players across {len(values)} teams.")
+    return values
