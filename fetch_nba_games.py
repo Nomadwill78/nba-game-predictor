@@ -14,6 +14,7 @@ from nba_api.stats.endpoints import ScoreboardV2, LeagueDashTeamStats, PlayerGam
 from nba_api.stats.static import teams
 
 import espn_data
+import espn_players
 import nba_common as nc
 
 SEASON = "2026-27"
@@ -208,6 +209,71 @@ def _by_team_id(abbr_values, abbr_map):
     return {abbr_to_id[a]: v for a, v in abbr_values.items() if a in abbr_to_id}
 
 
+STALE_LOG_DAYS = 4  # stats.nba.com player logs older than this are not used for injuries
+
+
+def _newest_log_date(logs):
+    import pandas as pd
+
+    try:
+        return pd.to_datetime(logs["GAME_DATE"]).max().date()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def injury_values(injuries, slate_abbrs, today):
+    """({team: {name: (value, avg_min)}}, source) for valuing injured players.
+
+    Tries stats.nba.com player logs first (what injury_scale was tuned on),
+    then ESPN box scores. source is "nba", "espn" or "off". "off" means every
+    game's injury adjustment is 0 because injuries could not be counted, and
+    is announced loudly instead of passing silently.
+    """
+    if not injuries:
+        warn("INJURY ADJUSTMENT OFF: no injury report from ESPN, so every game's injury adjustment is 0.")
+        return {}, "off"
+    if not _stats_down:
+        try:
+            logs = _retry_nba_call(
+                lambda: PlayerGameLogs(
+                    season_nullable=SEASON,
+                    season_type_nullable="Regular Season",
+                    headers=CUSTOM_HEADERS,
+                    timeout=NBA_TIMEOUT,
+                ).get_data_frames()[0],
+                "PlayerGameLogs",
+            )
+            newest = _newest_log_date(logs)
+            if newest is None or (today.date() - newest).days > STALE_LOG_DAYS:
+                warn(f"stats.nba.com player logs are stale (newest game {newest}); valuing injuries from ESPN.")
+            else:
+                values = nc.player_values(logs)
+                if values:
+                    return values, "nba"
+        except Exception as exc:  # noqa: BLE001
+            warn(f"could not fetch player logs from stats.nba.com ({exc}); valuing injuries from ESPN.")
+    try:
+        values = espn_players.fetch_injury_values(slate_abbrs, today.date())
+        if values:
+            return values, "espn"
+        raise RuntimeError("no player values")
+    except Exception as exc:  # noqa: BLE001
+        warn(f"INJURY ADJUSTMENT OFF: could not value injured players from stats.nba.com or ESPN ({exc}); "
+             "every game's injury adjustment is 0.")
+        return {}, "off"
+
+
+def injury_summary(away, home, injuries, values, inj_adj, top=3):
+    """One log line per game: the adjustment and the injured players it counted."""
+    def side(team):
+        vals = values.get(team, {})
+        hits = sorted((nc.status_weight(st) * vals[n][0], n, st)
+                      for n, st in injuries.get(team, []) if n in vals)
+        hits = [h for h in hits if h[0] > 0][::-1][:top]
+        return ", ".join(f"{n} ({st}, {w:.1f})" for w, n, st in hits) or "none counted"
+    return f"injuries {away} @ {home}: adj {inj_adj:+.2f} | {away}: {side(away)} | {home}: {side(home)}"
+
+
 def _espn_slate(today, abbr_map):
     """Today's games from ESPN in ScoreboardV2's shape, or None on failure."""
     import pandas as pd
@@ -360,21 +426,9 @@ def build_todays_games():
         b2b_ids = nc.fetch_b2b_team_ids(SEASON, today.date(), CUSTOM_HEADERS) or set()
     market, moneylines = nc.fetch_market_lines(today_str)
     injuries = nc.fetch_injuries()
-    values = {}
-    if injuries:
-        try:
-            logs = _retry_nba_call(
-                lambda: PlayerGameLogs(
-                    season_nullable=SEASON,
-                    season_type_nullable="Regular Season",
-                    headers=CUSTOM_HEADERS,
-                    timeout=NBA_TIMEOUT,
-                ).get_data_frames()[0],
-                "PlayerGameLogs",
-            )
-            values = nc.player_values(logs)
-        except Exception as exc:  # noqa: BLE001
-            warn(f"could not fetch player logs for injury impact ({exc}); injuries ignored.")
+    slate_abbrs = {abbr_map.get(int(g[c])) for _, g in games_df.iterrows()
+                   for c in ("HOME_TEAM_ID", "VISITOR_TEAM_ID")} - {None}
+    values, inj_source = injury_values(injuries, slate_abbrs, today)
 
     # Runs repeat through the day: never rewrite a saved pick once its game has started.
     try:
@@ -398,6 +452,7 @@ def build_todays_games():
         proj_margin, net_diff, rest_sign, inj_adj = project_margin(
             home_net, away_net, home_b2b, away_b2b, inj_diff, weights
         )
+        print(injury_summary(away_abbr, home_abbr, injuries, values, inj_adj))
         market_margin = market.get((home_abbr, away_abbr))
         home_ml, away_ml = moneylines.get((home_abbr, away_abbr), (None, None))
 
@@ -410,6 +465,7 @@ def build_todays_games():
             "away_b2b": away_b2b,
             "home_b2b": home_b2b,
             "inj_adj": inj_adj,
+            "inj_source": inj_source,
             "market_margin": market_margin,
             "home_ml": home_ml,
             "away_ml": away_ml,
@@ -437,6 +493,9 @@ def build_todays_games():
                 "net_diff": round(net_diff, 2),
                 "rest_sign": rest_sign,
                 "inj_diff": round(inj_diff, 2),
+                # Where injured players were valued: "nba", "espn", or "off"
+                # (no values, so inj_diff is 0 because injuries were not counted).
+                "inj_source": inj_source,
             },
         })
 
