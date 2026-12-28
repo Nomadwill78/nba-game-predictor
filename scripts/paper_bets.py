@@ -104,12 +104,20 @@ def main():
     active = {bt.matchup_key(g["away"], g["home"]) for g in games}
     players = (proj or {}).get("projections") or []
     game_bet = bt.choose_game_bet(games, started or set())
+    gap_skips = bt.gap_skips(games, started or set())
+    if gap_skips:
+        print(f"Skip rule: {len(gap_skips)} game(s) left out of the game bet because the model and the book "
+              f"are more than {bt.MAX_MODEL_BOOK_GAP:g} points apart.")
+    if game_bet is None and gap_skips:
+        print("No game bet today: every unstarted game with a moneyline was too far from the book's line.")
     parlay = bt.choose_parlay(prop_picks(players, active), players, started or set())
     cfg = nc.supabase_config()
     if cfg is None or started is None:
         # Dry run (preview job): show the slate. Scheduled runs keep it out of the public log.
         print(f"Paper slate for {bet_date}:\n GAME BET\n{describe(game_bet)}\n PARLAY\n{describe(parlay)}")
-        if game_bet is None:
+        for skip in gap_skips:
+            print(f"  skipped {skip['matchup']}: model and book {skip['gap']:g} pts apart")
+        if game_bet is None and not gap_skips:
             print(" (No game bet: no unstarted game has a moneyline from ESPN.)")
         print("Not saved (no database configured or start times unknown).")
         return 0

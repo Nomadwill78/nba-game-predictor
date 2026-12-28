@@ -16,10 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent
 NODE = shutil.which("node")
 
 GAMES = [
-    # Model likes BBB by 6 (about 67%); book -150 implies 60%: edge about +7.
-    {"date": "2026-12-01", "away": "AAA", "home": "BBB", "proj_margin": 6.0, "home_ml": -150, "away_ml": 130},
+    # Model likes BBB by 6 (about 67%); book -150 implies 60%: edge about +7. Spread BBB -4 (2 pts apart).
+    {"date": "2026-12-01", "away": "AAA", "home": "BBB", "proj_margin": 6.0, "market_margin": 4.0,
+     "home_ml": -150, "away_ml": 130},
     # Model likes DDD by 1 (about 53%); book -300 implies 75%: CCC +250 (29%) vs model 47% is the bigger edge.
-    {"date": "2026-12-01", "away": "CCC", "home": "DDD", "proj_margin": 1.0, "home_ml": -300, "away_ml": 250},
+    # Spread DDD -6.5, so model and book are 5.5 pts apart: inside the skip rule.
+    {"date": "2026-12-01", "away": "CCC", "home": "DDD", "proj_margin": 1.0, "market_margin": 6.5,
+     "home_ml": -300, "away_ml": 250},
     {"date": "2026-12-01", "away": "EEE", "home": "FFF", "proj_margin": 3.0, "home_ml": None, "away_ml": None},
 ]
 PROJ = [
@@ -94,6 +97,42 @@ class SlateTests(unittest.TestCase):
         bet = bt.choose_game_bet(GAMES, started={("DDD", "CCC")})
         self.assertEqual(bet["legs"][0]["pick"], "BBB")
         self.assertIsNone(bt.choose_game_bet(GAMES, started={("DDD", "CCC"), ("BBB", "AAA")}))
+
+    def test_game_bet_skips_big_model_book_gap(self):
+        # The Dec 27 case: model HOU by 6.2, book HOU by 17.5 (11.3 apart), OKC +800 the "best edge".
+        okc = {"away": "OKC", "home": "HOU", "proj_margin": 6.2, "market_margin": 17.5, "home_ml": -1320, "away_ml": 800}
+        bet = bt.choose_game_bet([okc] + GAMES)
+        self.assertEqual(bet["legs"][0]["pick"], "CCC")
+        self.assertEqual(bet["legs"][0]["model_book_gap"], 5.5)
+        # With the rule turned off, OKC wins on edge.
+        self.assertEqual(bt.choose_game_bet([okc] + GAMES, max_gap=None)["legs"][0]["pick"], "OKC")
+
+    def test_gap_rule_boundary_is_more_than_six(self):
+        g = {"away": "AAA", "home": "BBB", "proj_margin": 6.0, "market_margin": 0.0, "home_ml": 120, "away_ml": -140}
+        self.assertEqual(bt.MAX_MODEL_BOOK_GAP, 6.0)
+        self.assertIsNotNone(bt.choose_game_bet([g]))            # exactly 6 apart: allowed
+        self.assertIsNone(bt.choose_game_bet([{**g, "proj_margin": 6.1}]))  # 6.1 apart: skipped
+
+    def test_no_game_bet_when_every_game_is_too_far_apart(self):
+        games = [{**g, "market_margin": (g["proj_margin"] or 0) + 10} for g in GAMES]
+        self.assertIsNone(bt.choose_game_bet(games))
+        skipped = bt.gap_skips(games)
+        self.assertEqual([s["matchup"] for s in skipped], ["AAA @ BBB", "CCC @ DDD"])
+        self.assertEqual(skipped[0]["gap"], 10.0)
+
+    def test_gap_falls_back_to_moneyline_when_no_spread(self):
+        # No spread: the book's margin comes from its no-vig moneyline on the same curve the model uses.
+        g = {"away": "AAA", "home": "BBB", "proj_margin": 0.0, "home_ml": -150, "away_ml": 130}
+        implied = bt.market_home_margin(g)
+        self.assertAlmostEqual(implied, 2.8, delta=0.2)
+        self.assertAlmostEqual(bt.model_book_gap(g), implied)
+        self.assertIsNone(bt.model_book_gap({**g, "home_ml": None, "away_ml": None}))
+        # Lopsided price with no spread still trips the rule.
+        self.assertGreater(bt.model_book_gap({**g, "home_ml": -1320, "away_ml": 800}), 6.0)
+
+    def test_gap_skips_ignores_started_games(self):
+        games = [{**g, "market_margin": (g["proj_margin"] or 0) + 10} for g in GAMES]
+        self.assertEqual([s["matchup"] for s in bt.gap_skips(games, started={("BBB", "AAA")})], ["CCC @ DDD"])
 
     def test_parlay_three_players_different_games(self):
         bet = bt.choose_parlay(PICKS, PROJ)
