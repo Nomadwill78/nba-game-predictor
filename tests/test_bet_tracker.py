@@ -158,6 +158,80 @@ class SlateTests(unittest.TestCase):
         self.assertEqual((row["status"], row["mode"], row["source"], row["kind"]), ("pending", "paper", "auto", "parlay"))
 
 
+def big_slate(n_games):
+    """n_games games, each with one healthy player pick (strongest first) plus a
+    second pick from game 0, so a same-game leg is available but must be skipped."""
+    picks, proj = [], []
+    for i in range(n_games):
+        game = f"A{i}@H{i}"
+        picks.append(pick(f"S{i}", f"H{i}", game, "PTS", 10, round(0.8 - i * 0.02, 2)))
+        proj.append({"player": f"S{i}", "team": f"H{i}", "player_id": 100 + i, "matchup": game.replace("@", " @ "), "inj_status": ""})
+    picks.insert(1, pick("Twin", "A0", "A0@H0", "REB", 6, 0.79))
+    proj.append({"player": "Twin", "team": "A0", "player_id": 99, "matchup": "A0 @ H0", "inj_status": ""})
+    return picks, proj
+
+
+class BigParlayTests(unittest.TestCase):
+    def test_four_five_six_one_player_per_game(self):
+        picks, proj = big_slate(7)
+        bets, skipped = bt.choose_big_parlays(picks, proj)
+        self.assertEqual(skipped, [])
+        self.assertEqual([len(b["legs"]) for b in bets], [4, 5, 6])
+        self.assertEqual([b["slate_name"] for b in bets], ["parlay4", "parlay5", "parlay6"])
+        for b in bets:
+            games = [l["matchup"] for l in b["legs"]]
+            self.assertEqual(len(set(games)), len(games))
+            self.assertNotIn("Twin", [l["player"] for l in b["legs"]])
+            self.assertEqual(b["kind"], "parlay")
+            self.assertTrue(b["odds_estimated"])
+            self.assertIn(f"{len(b['legs'])}-player parlay", b["label"])
+            self.assertEqual(b["stake"], 10.0)
+        # The book's estimated cut grows with each leg: about 44% on six.
+        six = bets[-1]
+        self.assertAlmostEqual(six["model_prob"] * six["decimal_odds"], bt.PARLAY_LEG_FACTOR ** 6, places=2)
+        self.assertLess(six["model_prob"], bets[0]["model_prob"])
+
+    def test_sizes_that_cannot_be_filled_are_skipped(self):
+        picks, proj = big_slate(5)
+        bets, skipped = bt.choose_big_parlays(picks, proj)
+        self.assertEqual([len(b["legs"]) for b in bets], [4, 5])
+        self.assertEqual(skipped, [{"legs": 6, "games": 5}])
+        bets, skipped = bt.choose_big_parlays(picks, proj, started={("H0", "A0"), ("H1", "A1")})
+        self.assertEqual(bets, [])
+        self.assertEqual([s["legs"] for s in skipped], [4, 5, 6])
+
+    def test_three_player_parlay_unchanged(self):
+        # The original parlay may still fall back to a second player from the same game.
+        picks, proj = big_slate(2)
+        bet = bt.choose_parlay(picks, proj)
+        self.assertEqual(len(bet["legs"]), 3)
+        self.assertIsNone(bt.choose_parlay(picks, proj, one_per_game=True))
+
+    def test_slate_keys(self):
+        picks, proj = big_slate(7)
+        bets, _ = bt.choose_big_parlays(picks, proj)
+        keys = [bt.slate_key("2026-12-28", b) for b in [bt.choose_game_bet(GAMES), bt.choose_parlay(PICKS, PROJ), *bets]]
+        self.assertEqual(keys, ["2026-12-28:paper:game", "2026-12-28:paper:parlay", "2026-12-28:paper:parlay4",
+                                "2026-12-28:paper:parlay5", "2026-12-28:paper:parlay6"])
+        self.assertEqual(len(set(keys)), len(keys))
+        self.assertEqual(bt.to_row(bets[0], "2026-12-28", keys[2], now_iso="t")["kind"], "parlay")
+
+    def test_summary_by_size(self):
+        def parlay(i, n, status, profit):
+            return {"id": i, "bet_date": "2026-12-28", "kind": "parlay", "mode": "paper", "stake": 10, "status": status,
+                    "profit": profit, "legs": [{"kind": "prop", "model_prob": 0.8, "result": "won"}] * n}
+        s = bt.mode_summary([parlay(1, 3, "won", 5.0), parlay(2, 4, "lost", -10.0), parlay(3, 6, "pending", None),
+                             parlay(4, 3, "lost", -10.0)])
+        by = {r["legs"]: r for r in s["parlay_by_size"]}
+        self.assertEqual(sorted(by), [3, 4, 6])
+        self.assertEqual((by[3]["won"], by[3]["lost"], by[3]["profit"]), (1, 1, -5.0))
+        self.assertEqual((by[4]["lost"], by[6]["pending"]), (1, 1))
+        self.assertEqual(s["parlay"]["bets"], 4)
+        doc = bt.build_history([parlay(1, 3, "won", 5.0)])
+        self.assertEqual(doc["settings"]["parlay_sizes"], [3, 4, 5, 6])
+        self.assertAlmostEqual(doc["settings"]["parlay_book_cut_max"], round(1 - bt.PARLAY_LEG_FACTOR ** 6, 3))
+
+
 class GradeTests(unittest.TestCase):
     def setUp(self):
         self.game = {**bt.choose_game_bet(GAMES), "bet_date": "2026-12-01"}
@@ -272,11 +346,28 @@ class NodeTests(unittest.TestCase):
         out = subprocess.run([NODE, "-e", script, str(ROOT / "tracker.js"), json.dumps(doc, default=str)],
                              capture_output=True, text=True, check=True).stdout
         html, empty = out.split("|||")
-        for text in ("CCC to win (+250)", "3-player parlay", "Waiting on results", "+$25.00", "est."):
+        for text in ("CCC to win (+250)", "3-player parlay", "Waiting on results", "+$25.00", "est.", "3-pick parlay"):
             self.assertIn(text, html)
         for bad in ("undefined", "NaN", "null%"):
             self.assertNotIn(bad, html)
         self.assertIn("No bets yet", empty)
+
+    def test_tracker_shows_parlays_by_size(self):
+        picks, proj = big_slate(7)
+        big, _ = bt.choose_big_parlays(picks, proj)
+        bets = [{**bt.choose_parlay(PICKS, PROJ), "id": 2, "bet_date": "2026-12-02", "mode": "paper", "status": "won",
+                 "profit": 8.0, "payout": 18.0}]
+        bets += [{**b, "id": 10 + i, "bet_date": "2026-12-02", "mode": "paper", "status": "lost", "profit": -10.0,
+                  "payout": 0.0} for i, b in enumerate(big)]
+        doc = bt.build_history(bets)
+        script = ("const T=require(process.argv[1]);const el={innerHTML:''};"
+                  "T.render(el, JSON.parse(process.argv[2]), null);process.stdout.write(el.innerHTML);")
+        html = subprocess.run([NODE, "-e", script, str(ROOT / "tracker.js"), json.dumps(doc, default=str)],
+                              capture_output=True, text=True, check=True).stdout
+        for text in ("Parlays by size", "6-pick parlay", "4, 5 and 6-player parlay", "rising to about 44%"):
+            self.assertIn(text, html)
+        for bad in ("undefined", "NaN", "null%"):
+            self.assertNotIn(bad, html)
 
     def test_encrypted_file_round_trip(self):
         doc = bt.build_history([{**bt.choose_game_bet(GAMES), "id": 1, "bet_date": "2026-12-01", "mode": "paper",

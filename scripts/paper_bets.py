@@ -1,4 +1,5 @@
-"""Place today's paper bets: $10 on one game and $10 on a 3-player parlay.
+"""Place today's paper bets: $10 on one game, $10 on a 3-player parlay, and
+$10 each on a 4-, 5- and 6-player parlay when the slate has enough games.
 
 Runs after the projections are built (run_1hr_before_tipoff.py). Reads
 games_today.json and player_projections.json, picks the bets (see
@@ -111,6 +112,10 @@ def main():
     if game_bet is None and gap_skips:
         print("No game bet today: every unstarted game with a moneyline was too far from the book's line.")
     parlay = bt.choose_parlay(prop_picks(players, active), players, started or set())
+    big_parlays, big_skipped = bt.choose_big_parlays(prop_picks(players, active), players, started or set())
+    for skip in big_skipped:
+        print(f"No {skip['legs']}-pick practice parlay today: only {skip['games']} game(s) have a qualifying "
+              "player pick, and each leg needs its own game.")
     cfg = nc.supabase_config()
     if cfg is None or started is None:
         # Dry run (preview job): show the slate. Scheduled runs keep it out of the public log.
@@ -119,16 +124,18 @@ def main():
             print(f"  skipped {skip['matchup']}: model and book {skip['gap']:g} pts apart")
         if game_bet is None and not gap_skips:
             print(" (No game bet: no unstarted game has a moneyline from ESPN.)")
+        for bet in big_parlays:
+            print(f" {len(bet['legs'])}-PICK PARLAY\n{describe(bet)}")
         print("Not saved (no database configured or start times unknown).")
         return 0
 
     existing = {r["slate_key"]: r for r in nc.sb_get(cfg, "nba_bets", select="slate_key,legs",
                                                        bet_date=f"eq.{bet_date}", source="eq.auto")}
     rows = []
-    for bet in (game_bet, parlay):
+    for bet in (game_bet, parlay, *big_parlays):
         if bet is None:
             continue
-        key = f"{bet_date}:paper:{bet['kind']}"
+        key = bt.slate_key(bet_date, bet)
         old = existing.get(key)
         if old is not None and bt.legs_started(old.get("legs"), started):
             print(f"The {bet['kind']} bet is locked (a game in it has started).")
