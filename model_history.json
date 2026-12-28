@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-27T23:59:00Z",
+  "generated_at": "2026-12-28T18:32:43Z",
   "totals": {
-    "n": 13,
-    "model_mae": 11.162,
-    "market_n": 13,
-    "model_mae_on_market": 11.162,
-    "market_mae": 10.577
+    "n": 25,
+    "model_mae": 11.372,
+    "market_n": 25,
+    "model_mae_on_market": 11.372,
+    "market_mae": 11.06
   },
   "daily": [
     {
@@ -19,6 +19,12 @@
       "n": 8,
       "model_mae": 7.062,
       "market_mae": 7.125
+    },
+    {
+      "date": "2026-12-27",
+      "n": 12,
+      "model_mae": 11.6,
+      "market_mae": 11.583
     }
   ],
   "weights": [
@@ -57,23 +63,32 @@
       "injury_scale": 0.15,
       "mae": 7.063,
       "sample_size": 8
+    },
+    {
+      "date": "2026-12-28",
+      "net_rating_weight": 0.5712,
+      "home_court_edge": 1.9017,
+      "rest_penalty": 2.1553,
+      "injury_scale": 0.15,
+      "mae": 11.6,
+      "sample_size": 12
     }
   ],
   "props": {
     "AST": {
-      "n": 180,
-      "mae": 1.538,
-      "bias": -0.407
+      "n": 332,
+      "mae": 1.54,
+      "bias": -0.38
     },
     "PTS": {
-      "n": 180,
-      "mae": 5.504,
-      "bias": -1.4
+      "n": 332,
+      "mae": 5.393,
+      "bias": -1.19
     },
     "REB": {
-      "n": 180,
-      "mae": 2.016,
-      "bias": -0.378
+      "n": 332,
+      "mae": 2.075,
+      "bias": -0.345
     }
   }
 }
