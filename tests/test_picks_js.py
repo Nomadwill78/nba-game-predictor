@@ -26,8 +26,18 @@ const team = P.teamPicks(games);
 const active = new Set(games.map(g => g.away + "@" + g.home));
 const props = P.propPicks(players, active);
 const parlays = P.buildParlays(team, props);
+// A seven-game slate, enough to fill 4, 5 and 6-pick parlays.
+const bigGames = [], bigPlayers = [];
+for (let i = 0; i < 7; i++) {
+  const away = "A" + i, home = "H" + i;
+  bigGames.push({ away, home, margin: 4 + i, market: null });
+  bigPlayers.push({ matchup: away + " @ " + home, player: "S" + i, team: home, proj_min: 34, proj_pts: 22 + i, proj_reb: 6, proj_ast: 5 });
+}
+const bigTeam = P.teamPicks(bigGames);
+const bigProps = P.propPicks(bigPlayers, new Set(bigGames.map(g => g.away + "@" + g.home)));
+const bigParlays = P.buildParlays(bigTeam, bigProps);
 console.log(JSON.stringify({
-  team, props, parlays,
+  team, props, parlays, bigParlays,
   odds: [P.fairAmericanOdds(0.5), P.fairAmericanOdds(0.25), P.fairAmericanOdds(0.8)],
 }));
 """
@@ -68,6 +78,30 @@ class PicksJsTest(unittest.TestCase):
                     product *= l["prob"]
                 self.assertAlmostEqual(pl["prob"], product)
         self.assertTrue(self.r["parlays"]["2"])
+
+    def test_small_slate_cannot_fill_big_parlays(self):
+        for k in ("4", "5", "6"):
+            self.assertEqual(self.r["parlays"][k], [])
+
+    def test_big_parlays_one_leg_per_game(self):
+        for k in (2, 3, 4, 5, 6):
+            lst = self.r["bigParlays"][str(k)]
+            self.assertTrue(lst, f"no {k}-pick parlay")
+            self.assertLessEqual(len(lst), 3)
+            for pl in lst:
+                legs = pl["legs"]
+                self.assertEqual(len(legs), k)
+                self.assertEqual(len({l["gameKey"] for l in legs}), k)
+                self.assertEqual({l["kind"] for l in legs}, {"team", "prop"})
+        # More picks, lower chance.
+        best = [self.r["bigParlays"][str(k)][0]["prob"] for k in (2, 3, 4, 5, 6)]
+        self.assertEqual(best, sorted(best, reverse=True))
+
+    def test_site_shows_every_size(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8-sig")
+        for k in (2, 3, 4, 5, 6):
+            self.assertIn(f'id="parlays{k}"', html)
+        self.assertIn("[2, 3, 4, 5, 6].forEach", html)
 
     def test_fair_odds(self):
         self.assertEqual(self.r["odds"], [-100, 300, -400])

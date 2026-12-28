@@ -165,7 +165,13 @@
         <div id="parlays2" class="pick-grid"></div>
         <h3 style="font-size:1rem;margin:18px 0 10px;color:var(--muted);">3 picks</h3>
         <div id="parlays3" class="pick-grid"></div>
-        <p class="fine-print">Chances are the model's estimates. Parlay chance multiplies the picks' chances, which assumes the games don't affect each other. "Fair odds" are what those chances are worth with no bookmaker cut: a book price longer than fair odds is better value. This page suggests picks only; it places no bets.</p>
+        <h3 style="font-size:1rem;margin:18px 0 10px;color:var(--muted);">4 picks</h3>
+        <div id="parlays4" class="pick-grid"></div>
+        <h3 style="font-size:1rem;margin:18px 0 10px;color:var(--muted);">5 picks</h3>
+        <div id="parlays5" class="pick-grid"></div>
+        <h3 style="font-size:1rem;margin:18px 0 10px;color:var(--muted);">6 picks</h3>
+        <div id="parlays6" class="pick-grid"></div>
+        <p class="fine-print">Chances are the model's estimates. Parlay chance multiplies the picks' chances, which assumes the games don't affect each other. "Fair odds" are what those chances are worth with no bookmaker cut: a book price longer than fair odds is better value. Each added pick also adds the book's cut again, so a 6-pick parlay pays more but loses much more per dollar on average than a 2-pick one. This page suggests picks only; it places no bets.</p>
       </div>
     </section>
     <section id="gamesTab" class="tab-panel">
@@ -371,7 +377,7 @@
           <div class="meter"><span style="width:${Math.round(x.prob * 100)}%"></span></div>
         </div>`).join("") : '<p class="empty-note">No prop picks for today\'s games yet.</p>';
       const parlays = P.buildParlays(team, props);
-      [2, 3].forEach(k => {
+      [2, 3, 4, 5, 6].forEach(k => {
         const list = parlays[k] || [];
         document.getElementById(`parlays${k}`).innerHTML = list.length ? list.map(pl => `
           <div class="parlay-card">

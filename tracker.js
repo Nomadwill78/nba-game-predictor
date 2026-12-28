@@ -51,7 +51,8 @@
 
   function betRow(b) {
     const [word, cls] = RESULT[b.status] || ["?", ""];
-    const kind = b.kind === "game" ? "Game" : "Parlay";
+    const n = (b.legs || []).length;
+    const kind = b.kind === "game" ? "Game" : (n ? `${n}-pick parlay` : "Parlay");
     return `<tr>
       <td>${esc(String(b.bet_date).slice(5))}</td>
       <td class="wrap"><strong>${esc(b.label)}</strong>${b.mode === "real" ? ' <span class="badge solid">REAL</span>' : ""}${legsHtml(b)}</td>
@@ -66,6 +67,12 @@
       <td class="${cls}">${word}</td>
       <td class="${tone(b.profit)}">${b.status === "pending" ? "&mdash;" : money(b.profit, true)}</td>
     </tr>`;
+  }
+
+  // Parlay results split by size, so the 3-pick can be compared with the 4, 5 and 6-pick.
+  function sizeTable(rows) {
+    if (!rows || rows.length < 2) return "";
+    return `<h3 class="bt-h3">Parlays by size</h3><table><thead><tr><th>Picks</th><th>Bets</th><th>Won-lost</th><th>Waiting</th><th>Profit or loss</th><th>Return</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.legs}</td><td>${r.bets}</td><td>${r.won + r.lost ? record(r) : "&mdash;"}</td><td>${r.pending}</td><td class="${tone(r.profit)}">${money(r.profit, true)}</td><td class="${tone(r.roi)}">${r.roi == null ? "&mdash;" : `${r.roi > 0 ? "+" : ""}${(r.roi * 100).toFixed(1)}%`}</td></tr>`).join("")}</tbody></table>`;
   }
 
   function calTable(rows, title) {
@@ -93,6 +100,7 @@
           ${statCard("Parlays", `${s.parlay.won + s.parlay.lost ? record(s.parlay) : "&mdash;"} &middot; ${money(s.parlay.profit, true)}`, tone(s.parlay.profit))}
           ${statCard("Waiting on results", t.pending)}
         </div>
+        ${sizeTable(s.parlay_by_size)}
       </div>
       <div class="card">
         <div class="card-header"><h2>Model vs. the book (game bets)</h2></div>
@@ -123,7 +131,7 @@
     const done = bets.filter(b => b.status !== "pending");
     const table = list => `<table><thead><tr><th>Date</th><th>Bet</th><th>Type</th><th>Odds</th><th>Close</th><th>CLV</th><th>Model</th><th>Book</th><th>Edge (pts)</th><th>Stake</th><th>Result</th><th>Profit</th></tr></thead><tbody>${list.map(betRow).join("")}</tbody></table>`;
     el.innerHTML = `
-      <div class="note">Practice bets only: no money is placed. Each game day the tracker puts $${Number(s.stake).toFixed(0)} on the game where the model beats the book's price by the most, and $${Number(s.stake).toFixed(0)} on a ${s.parlay_legs || 3}-player parlay from the model's top player picks.</div>
+      <div class="note">Practice bets only: no money is placed. Each game day the tracker puts $${Number(s.stake).toFixed(0)} on the game where the model beats the book's price by the most, and $${Number(s.stake).toFixed(0)} on a ${s.parlay_legs || 3}-player parlay from the model's top player picks.${s.parlay_sizes && s.parlay_sizes.length > 1 ? ` It also puts $${Number(s.stake).toFixed(0)} each on a ${s.parlay_sizes.slice(1).join(", ").replace(/, (\d+)$/, " and $1")}-player parlay, one player per game, on days with enough games.` : ""}</div>
       ${modeBlock(h.paper, s, chart, "How the practice bets are doing")}
       ${h.real ? modeBlock(h.real, s, chart, "Real bets") : ""}
       <div class="card">
@@ -133,7 +141,7 @@
       <div class="card">
         <div class="card-header"><h2>Graded bets</h2></div>
         ${done.length ? table(done) : '<p class="empty-note">Nothing graded yet. Results are filled in each morning.</p>'}
-        <p class="fine-print">Model = the model's chance the bet wins. Book = the chance the book's price implies, its cut included. Edge = model minus book, in percentage points. Close = the book's last price for our side before tip-off; CLV compares our price with it. Game odds are DraftKings moneylines from ESPN. We don't have player prop prices yet, so parlay odds are estimates that assume the book keeps about ${Math.round((s.parlay_book_cut || 0.25) * 100)}% (marked "est."). A player who doesn't play voids that leg and the parlay pays on the rest.${h.generated_at ? ` Updated ${esc(h.generated_at.slice(0, 16).replace("T", " "))} UTC.` : ""}</p>
+        <p class="fine-print">Model = the model's chance the bet wins. Book = the chance the book's price implies, its cut included. Edge = model minus book, in percentage points. Close = the book's last price for our side before tip-off; CLV compares our price with it. Game odds are DraftKings moneylines from ESPN. We don't have player prop prices yet, so parlay odds are estimates that assume the book keeps about ${Math.round((s.parlay_book_cut || 0.25) * 100)}%${s.parlay_book_cut_max ? ` on a ${s.parlay_legs || 3}-pick parlay, rising to about ${Math.round(s.parlay_book_cut_max * 100)}% on a ${Math.max(...(s.parlay_sizes || [6]))}-pick one` : ""} (marked "est."). A player who doesn't play voids that leg and the parlay pays on the rest.${h.generated_at ? ` Updated ${esc(h.generated_at.slice(0, 16).replace("T", " "))} UTC.` : ""}</p>
       </div>`;
   }
 

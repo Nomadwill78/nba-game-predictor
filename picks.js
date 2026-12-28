@@ -1,5 +1,5 @@
 // Picks & parlays: turns the model's game margins and player projections into
-// team picks, prop picks and suggested 2- and 3-pick parlays.
+// team picks, prop picks and suggested 2- to 6-pick parlays.
 // Pure functions only, so they can be checked with node (see tests/test_picks_js.py).
 (function (root) {
   "use strict";
@@ -109,7 +109,7 @@
   // the same game move together and multiplying their chances would overstate
   // the parlay. Needs at least one team leg and one prop leg.
   function buildParlays(team, props, opts) {
-    const sizes = (opts && opts.sizes) || [2, 3], perSize = (opts && opts.perSize) || 3;
+    const sizes = (opts && opts.sizes) || [2, 3, 4, 5, 6], perSize = (opts && opts.perSize) || 3;
     const pool = [...team.filter(t => t.prob >= 0.55).slice(0, 8), ...props.slice(0, 12)];
     const result = {};
     sizes.forEach(k => {

@@ -4,11 +4,14 @@ Each day the tracker places two practice ("paper") bets from the model:
   * $10 on one game's moneyline: the side where the model's win chance beats
     the chance the book's price implies by the most (the biggest "edge").
   * $10 on a 3-player parlay built from the model's player milestone picks.
+  * $10 each on a 4-, 5- and 6-player parlay from the same picks, one player
+    per game, on days with enough games to fill them (BIG_PARLAY_LEGS).
 
 Game bets use the real moneyline ESPN shows (DraftKings). We have no source
 for player prop prices yet, so a parlay's payout is an estimate: each leg is
 priced as if the book charged about a 9% cut on it, which comes to roughly the
-25% books keep on a 3-leg prop parlay. Those bets are marked odds_estimated.
+25% books keep on a 3-leg prop parlay (about 44% on 6 legs, since the cut
+compounds with each leg). Those bets are marked odds_estimated.
 
 Everything here is pure (no network) so it can be tested offline. The scripts
 scripts/paper_bets.py and scripts/grade_bets.py do the fetching and saving.
@@ -21,6 +24,10 @@ import price_log
 
 DEFAULT_STAKE = 10.0
 PARLAY_LEGS = 3
+# Bigger practice parlays, tracked separately so their results can be compared
+# with the 3-player one. Strictly one player per game (same-game legs move
+# together); a size that can't be filled is skipped that day.
+BIG_PARLAY_LEGS = (4, 5, 6)
 # 0.9086 ** 3 is about 0.75: a book keeping ~25% of a 3-leg prop parlay.
 PARLAY_LEG_FACTOR = 0.9086
 MIN_LEG_DECIMAL = 1.05          # books rarely pay less than about -2000 on a leg
@@ -166,15 +173,22 @@ def _leg_decimal(p):
     return max(MIN_LEG_DECIMAL, PARLAY_LEG_FACTOR / p)
 
 
-def choose_parlay(prop_picks, projections, started=frozenset(), stake=DEFAULT_STAKE, legs=PARLAY_LEGS):
+def choose_parlay(prop_picks, projections, started=frozenset(), stake=DEFAULT_STAKE, legs=PARLAY_LEGS,
+                  one_per_game=False):
     """A parlay of `legs` different players, or None if there aren't enough.
 
     prop_picks: output of picks.js propPicks (one best milestone per player,
     strongest first). projections: rows of player_projections.json, used for
     player ids and injury tags. Players tagged out/doubtful/questionable/
     day-to-day and games already started are skipped. Legs come from different
-    games where possible, then from different teams.
+    games where possible, then from different teams; with one_per_game=True
+    they only ever come from different games.
     """
+    pool = _eligible_pool(prop_picks, projections, started)
+    return _parlay_from_pool(pool, stake, legs, one_per_game)
+
+
+def _eligible_pool(prop_picks, projections, started):
     rows = {(r.get("player"), r.get("team")): r for r in projections or []}
     started_keys = {matchup_key(a, h) for h, a in started}
     pool = []
@@ -192,7 +206,10 @@ def choose_parlay(prop_picks, projections, started=frozenset(), stake=DEFAULT_ST
             continue
         pool.append((x, row, p))
     pool.sort(key=lambda t: -t[2])
+    return pool
 
+
+def _parlay_from_pool(pool, stake, legs, one_per_game):
     chosen, games_used, teams_used = [], set(), set()
     for x, row, p in pool:  # first pass: one leg per game
         if len(chosen) < legs and x["gameKey"] not in games_used:
@@ -200,6 +217,8 @@ def choose_parlay(prop_picks, projections, started=frozenset(), stake=DEFAULT_ST
             games_used.add(x["gameKey"])
             teams_used.add(x["team"])
     for x, row, p in pool:  # second pass: one leg per team
+        if one_per_game:
+            break
         if len(chosen) < legs and (x, row, p) not in chosen and x["team"] not in teams_used:
             chosen.append((x, row, p))
             teams_used.add(x["team"])
@@ -223,6 +242,31 @@ def choose_parlay(prop_picks, projections, started=frozenset(), stake=DEFAULT_ST
         "model_prob": _r(prob), "book_odds": book_odds, "book_prob": _r(1.0 / dec),
         "decimal_odds": _r(dec), "odds_estimated": True, "edge": None,
     }
+
+
+def choose_big_parlays(prop_picks, projections, started=frozenset(), stake=DEFAULT_STAKE, sizes=BIG_PARLAY_LEGS):
+    """The day's bigger practice parlays: (bets, skipped).
+
+    bets: one parlay per size that can be filled with one player per game, each
+    tagged with slate_name 'parlay4' / 'parlay5' / 'parlay6' so it gets its own
+    slate key. skipped: [{legs, games}] for sizes with too few games that have a
+    qualifying player pick (games = how many did).
+    """
+    pool = _eligible_pool(prop_picks, projections, started)
+    games = len({x["gameKey"] for x, _, _ in pool})
+    bets, skipped = [], []
+    for n in sizes:
+        bet = _parlay_from_pool(pool, stake, n, one_per_game=True)
+        if bet is None:
+            skipped.append({"legs": n, "games": games})
+        else:
+            bets.append({**bet, "slate_name": f"parlay{n}"})
+    return bets, skipped
+
+
+def slate_key(bet_date, bet):
+    """nba_bets.slate_key for an auto paper bet ('YYYY-MM-DD:paper:game', ':paper:parlay', ':paper:parlay4' ...)."""
+    return f"{bet_date}:paper:{bet.get('slate_name') or bet['kind']}"
 
 
 def legs_started(legs, started):
@@ -385,6 +429,14 @@ def _verdict(game_bets):
     return {"level": "behind", "text": f"Behind the book by {abs(gap):.1f} points. Stay on paper."}
 
 
+def _by_size(parlays):
+    """Parlay records split by how many legs were placed: [{legs, ...record}], smallest first."""
+    sizes = {}
+    for b in parlays:
+        sizes.setdefault(len(b.get("legs") or []), []).append(b)
+    return [{"legs": n, **_record(sizes[n])} for n in sorted(sizes) if n > 0]
+
+
 def mode_summary(bets):
     """Totals, per-kind records, model vs book, calibration and daily running profit."""
     game = [b for b in bets if b.get("kind") == "game"]
@@ -412,6 +464,7 @@ def mode_summary(bets):
         "totals": _record(bets),
         "game": _record(game),
         "parlay": _record(parlay),
+        "parlay_by_size": _by_size(parlay),
         "game_vs_book": {
             "n": len(graded_game),
             "win_rate": round(sum(b["status"] == "won" for b in graded_game) / len(graded_game), 4) if graded_game else None,
@@ -448,7 +501,9 @@ def build_history(bets, now=None):
         "generated_at": now.isoformat(timespec="seconds"),
         "settings": {"stake": DEFAULT_STAKE, "parlay_legs": PARLAY_LEGS, "edge_goal": EDGE_GOAL,
                      "min_bets_for_read": MIN_BETS_FOR_READ,
-                     "clv_goal": CLV_GOAL, "clv_bets_for_read": CLV_BETS_FOR_READ, "parlay_book_cut": round(1 - PARLAY_LEG_FACTOR ** PARLAY_LEGS, 3)},
+                     "clv_goal": CLV_GOAL, "clv_bets_for_read": CLV_BETS_FOR_READ, "parlay_book_cut": round(1 - PARLAY_LEG_FACTOR ** PARLAY_LEGS, 3),
+                     "parlay_sizes": [PARLAY_LEGS, *BIG_PARLAY_LEGS],
+                     "parlay_book_cut_max": round(1 - PARLAY_LEG_FACTOR ** max(PARLAY_LEGS, *BIG_PARLAY_LEGS), 3)},
         "paper": mode_summary(paper),
         "real": mode_summary(real) if real else None,
         "bets": [_public_bet(b) for b in bets[:MAX_BETS_IN_EXPORT]],
