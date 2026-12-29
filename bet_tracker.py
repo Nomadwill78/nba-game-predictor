@@ -7,11 +7,13 @@ Each day the tracker places two practice ("paper") bets from the model:
   * $10 each on a 4-, 5- and 6-player parlay from the same picks, one player
     per game, on days with enough games to fill them (BIG_PARLAY_LEGS).
 
-Game bets use the real moneyline ESPN shows (DraftKings). We have no source
-for player prop prices yet, so a parlay's payout is an estimate: each leg is
-priced as if the book charged about a 9% cut on it, which comes to roughly the
-25% books keep on a 3-leg prop parlay (about 44% on 6 legs, since the cut
-compounds with each leg). Those bets are marked odds_estimated.
+Game bets use the real moneyline ESPN shows (DraftKings). A player leg uses
+the book's real price when the pick carries one (book_odds); otherwise its
+price is an estimate: priced as if the book charged about a 9% cut on it,
+which comes to roughly the 25% books keep on a 3-leg prop parlay (about 44% on
+6 legs, since the cut compounds with each leg). Those bets are marked
+odds_estimated. Parlays are only placed when they pass the value rule (see
+MIN_PARLAY_EDGE and value_parlays).
 
 Everything here is pure (no network) so it can be tested offline. The scripts
 scripts/paper_bets.py and scripts/grade_bets.py do the fetching and saving.
@@ -173,6 +175,63 @@ def _leg_decimal(p):
     return max(MIN_LEG_DECIMAL, PARLAY_LEG_FACTOR / p)
 
 
+def _leg_price(x, p):
+    """(decimal odds, estimated?) for one leg: the book's real price when the
+    pick carries one (book_odds, American), else the estimate."""
+    if x.get("book_odds") is not None:
+        return american_to_decimal(x["book_odds"]), False
+    return _leg_decimal(p), True
+
+
+# Value rule: a practice parlay is placed only when the model's chance of the
+# whole parlay beats the chance the book's price implies (its cut included) by
+# more than MIN_PARLAY_EDGE. Every parlay before this rule was placed with the
+# model below the book (Dec 26: 70.9% vs 86.4%). An estimated price is built
+# from the model's own chance plus the book's usual cut, so it can never show
+# value: until real prop prices come in, parlays are skipped and the reason logged.
+MIN_PARLAY_EDGE = 0.0
+
+
+def value_skip_reason(bet, min_edge=MIN_PARLAY_EDGE):
+    """None if the parlay has value, else a plain reason it was skipped."""
+    if bet is None:
+        return None
+    if bet.get("odds_estimated"):
+        return ("no real book price for every leg, so value can't be measured "
+                f"(estimated: model {bet['model_prob']:.0%} vs book {bet['book_prob']:.0%})")
+    if bet.get("edge") is None or bet["edge"] <= min_edge:
+        return f"no value: model {bet['model_prob']:.0%} vs book {bet['book_prob']:.0%}"
+    return None
+
+
+def value_parlays(prop_picks, projections, started=frozenset(), stake=DEFAULT_STAKE, min_edge=MIN_PARLAY_EDGE):
+    """The day's practice parlays that pass the value rule: (bets, skipped).
+
+    Builds the 3-player parlay and the 4/5/6-player ones from legs the book
+    prices below the model's chance (leg value), then keeps a parlay only if
+    the whole thing still beats the book. skipped: [{name, legs, reason}].
+    """
+    pool = [t for t in _eligible_pool(prop_picks, projections, started) if t[3] > 0]
+    bets, skipped = [], []
+    sizes = [("parlay", PARLAY_LEGS, False)] + [(f"parlay{n}", n, True) for n in BIG_PARLAY_LEGS]
+    full = _eligible_pool(prop_picks, projections, started)
+    for name, n, one_per_game in sizes:
+        bet = _parlay_from_pool(pool, stake, n, one_per_game)
+        if bet is None:
+            # Say why: too few picks at all, or too few with value.
+            probe = _parlay_from_pool(full, stake, n, one_per_game)
+            reason = (value_skip_reason(probe, min_edge) or "too few legs with value") if probe else \
+                f"not enough player picks for {n} legs"
+            skipped.append({"name": name, "legs": n, "reason": reason})
+            continue
+        reason = value_skip_reason(bet, min_edge)
+        if reason:
+            skipped.append({"name": name, "legs": n, "reason": reason})
+            continue
+        bets.append({**bet, "slate_name": None if name == "parlay" else name})
+    return bets, skipped
+
+
 def choose_parlay(prop_picks, projections, started=frozenset(), stake=DEFAULT_STAKE, legs=PARLAY_LEGS,
                   one_per_game=False):
     """A parlay of `legs` different players, or None if there aren't enough.
@@ -204,19 +263,20 @@ def _eligible_pool(prop_picks, projections, started):
         p = float(x["prob"])
         if not 0 < p < 1:
             continue
-        pool.append((x, row, p))
+        dec, _ = _leg_price(x, p)
+        pool.append((x, row, p, p - 1.0 / dec))  # last: the leg's edge over the book
     pool.sort(key=lambda t: -t[2])
     return pool
 
 
 def _parlay_from_pool(pool, stake, legs, one_per_game):
     chosen, games_used, teams_used = [], set(), set()
-    for x, row, p in pool:  # first pass: one leg per game
+    for x, row, p, _ in pool:  # first pass: one leg per game
         if len(chosen) < legs and x["gameKey"] not in games_used:
             chosen.append((x, row, p))
             games_used.add(x["gameKey"])
             teams_used.add(x["team"])
-    for x, row, p in pool:  # second pass: one leg per team
+    for x, row, p, _ in pool:  # second pass: one leg per team
         if one_per_game:
             break
         if len(chosen) < legs and (x, row, p) not in chosen and x["team"] not in teams_used:
@@ -225,22 +285,29 @@ def _parlay_from_pool(pool, stake, legs, one_per_game):
     if len(chosen) < legs:
         return None
 
-    out_legs, prob, dec = [], 1.0, 1.0
+    out_legs, prob, dec, estimated = [], 1.0, 1.0, False
     for x, row, p in chosen:
-        d = _leg_decimal(p)
+        d, est = _leg_price(x, p)
+        estimated = estimated or est
         prob *= p
         dec *= d
-        out_legs.append({
+        leg = {
             "kind": "prop", "matchup": x.get("matchup"), "player": x["player"], "player_id": int(row["player_id"]),
             "team": x["team"], "stat": x["stat"], "milestone": int(x["milestone"]),
             "label": f"{x['player']} {int(x['milestone'])}+ {x['stat']}",
-            "model_prob": _r(p), "decimal": _r(d),
-        })
+            "model_prob": _r(p), "decimal": _r(d), "odds_estimated": est,
+        }
+        if not est:
+            leg["book_odds"] = int(x["book_odds"])
+            leg["book_prob"] = _r(1.0 / d)
+        out_legs.append(leg)
     book_odds = decimal_to_american(dec)
     return {
-        "kind": "parlay", "stake": stake, "label": f"{legs}-player parlay ({fmt_odds(book_odds)} est.)", "legs": out_legs,
+        "kind": "parlay", "stake": stake,
+        "label": f"{legs}-player parlay ({fmt_odds(book_odds)}{' est.' if estimated else ''})", "legs": out_legs,
         "model_prob": _r(prob), "book_odds": book_odds, "book_prob": _r(1.0 / dec),
-        "decimal_odds": _r(dec), "odds_estimated": True, "edge": None,
+        "decimal_odds": _r(dec), "odds_estimated": estimated,
+        "edge": None if estimated else _r(prob - 1.0 / dec),
     }
 
 
@@ -253,7 +320,7 @@ def choose_big_parlays(prop_picks, projections, started=frozenset(), stake=DEFAU
     qualifying player pick (games = how many did).
     """
     pool = _eligible_pool(prop_picks, projections, started)
-    games = len({x["gameKey"] for x, _, _ in pool})
+    games = len({t[0]["gameKey"] for t in pool})
     bets, skipped = [], []
     for n in sizes:
         bet = _parlay_from_pool(pool, stake, n, one_per_game=True)

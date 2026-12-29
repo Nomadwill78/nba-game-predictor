@@ -18,6 +18,13 @@
   }
   function fmtOdds(o) { return o == null ? "-" : (o > 0 ? `+${o}` : `${o}`); }
 
+  // Chance a book's American price implies, its cut included. null if no price.
+  function impliedProb(odds) {
+    const o = Number(odds);
+    if (odds == null || !Number.isFinite(o) || o === 0) return null;
+    return o > 0 ? 100 / (o + 100) : -o / (-o + 100);
+  }
+
   function tier(p) {
     if (p >= 0.70) return "Strong";
     if (p >= 0.60) return "Solid";
@@ -37,10 +44,12 @@
         // Positive = model likes the pick by more points than the market does.
         marketEdge = homeFav ? g.margin - Number(g.market) : Number(g.market) - g.margin;
       }
+      // The book's price on the pick (moneyline), when the slate has one.
+      const bookProb = impliedProb(homeFav ? g.homeMl : g.awayMl);
       return {
         kind: "team", gameKey: `${g.away}@${g.home}`, gameIdx: i, matchup: `${g.away} @ ${g.home}`,
         pick, opp, label: `${pick} to win`, detail: `by ${Math.abs(g.margin).toFixed(1)} vs ${opp}`,
-        prob: p, tier: tier(p), marketEdge
+        prob: p, tier: tier(p), marketEdge, bookProb
       };
     }).sort((a, b) => b.prob - a.prob);
   }
@@ -83,10 +92,15 @@
           const p = 1 - normCdf((m - 0.5 - proj) / sd);
           if (p >= minProb && (!best || m > best.m)) best = { m, p };
         });
+        // A real book price for this exact milestone, when the data has one
+        // (book_props: { PTS: { line: 19.5, over: -120 } } means "20+ PTS" at -120).
+        const bp = pl.book_props && pl.book_props[stat];
+        const bookOdds = best && bp && Number(bp.line) === best.m - 0.5 && bp.over != null ? Number(bp.over) : null;
         if (best) out.push({
           kind: "prop", gameKey: key, matchup: pl.matchup, player: pl.player, team: pl.team, stat,
           label: `${pl.player} ${best.m}+ ${stat}`, detail: `projects ${proj.toFixed(1)}`,
-          milestone: best.m, proj, prob: best.p, tier: tier(best.p)
+          milestone: best.m, proj, prob: best.p, tier: tier(best.p),
+          book_odds: bookOdds, bookProb: impliedProb(bookOdds)
         });
       });
     });
@@ -121,8 +135,13 @@
         return legs.some(l => l.kind === "team") && legs.some(l => l.kind === "prop");
       }).map(legs => {
         const prob = legs.reduce((p, l) => p * l.prob, 1);
-        return { legs, prob, fairOdds: fairAmericanOdds(prob) };
-      }).sort((a, b) => b.prob - a.prob);
+        // Value check: only when the book prices every leg. The parlay's book
+        // chance is the product of the legs' (the book multiplies the odds).
+        const priced = legs.every(l => l.bookProb != null);
+        const bookProb = priced ? legs.reduce((p, l) => p * l.bookProb, 1) : null;
+        const edge = priced ? prob - bookProb : null;
+        return { legs, prob, fairOdds: fairAmericanOdds(prob), bookProb, edge, value: priced ? edge > 0 : null };
+      }).sort((a, b) => (b.value === true) - (a.value === true) || b.prob - a.prob);
       // Keep the list varied: skip a parlay that repeats all but one leg of
       // one already chosen.
       const chosen = [];
@@ -137,7 +156,7 @@
     return result;
   }
 
-  const api = { normCdf, fairAmericanOdds, fmtOdds, tier, teamPicks, propPicks, buildParlays, statSd };
+  const api = { normCdf, fairAmericanOdds, fmtOdds, impliedProb, tier, teamPicks, propPicks, buildParlays, statSd };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Picks = api;
 })(typeof window !== "undefined" ? window : this);
