@@ -107,6 +107,13 @@ class SlateTests(unittest.TestCase):
         # With the rule turned off, OKC wins on edge.
         self.assertEqual(bt.choose_game_bet([okc] + GAMES, max_gap=None)["legs"][0]["pick"], "OKC")
 
+    def test_gap_uses_the_unanchored_model_margin(self):
+        # The anchored pick sits near the book (gap 2.3), but the model itself is 11.3 away.
+        okc = {"away": "OKC", "home": "HOU", "model_margin": 6.2, "proj_margin": 15.2, "market_margin": 17.5,
+               "home_ml": -1320, "away_ml": 800}
+        self.assertAlmostEqual(bt.model_book_gap(okc), 11.3)
+        self.assertIsNone(bt.choose_game_bet([okc]))
+
     def test_gap_rule_boundary_is_more_than_six(self):
         g = {"away": "AAA", "home": "BBB", "proj_margin": 6.0, "market_margin": 0.0, "home_ml": 120, "away_ml": -140}
         self.assertEqual(bt.MAX_MODEL_BOOK_GAP, 6.0)
@@ -169,6 +176,51 @@ def big_slate(n_games):
     picks.insert(1, pick("Twin", "A0", "A0@H0", "REB", 6, 0.79))
     proj.append({"player": "Twin", "team": "A0", "player_id": 99, "matchup": "A0 @ H0", "inj_status": ""})
     return picks, proj
+
+
+class ValueRuleTests(unittest.TestCase):
+    def priced(self, picks, odds):
+        return [{**x, "book_odds": odds.get(x["player"])} if x["player"] in odds else x for x in picks]
+
+    def test_estimated_prices_never_pass(self):
+        # An estimate is the model's own chance plus the book's cut, so it can't show value.
+        picks, proj = big_slate(7)
+        bets, skipped = bt.value_parlays(picks, proj)
+        self.assertEqual(bets, [])
+        self.assertEqual([s["name"] for s in skipped], ["parlay", "parlay4", "parlay5", "parlay6"])
+        self.assertTrue(all("value can't be measured" in s["reason"] for s in skipped))
+
+    def test_real_prices_with_value_are_placed(self):
+        # Model 80% on each leg; the book prices each at -150 (60%): every leg and the parlay beat the book.
+        picks, proj = big_slate(7)
+        odds = {x["player"]: -150 for x in picks}
+        bets, skipped = bt.value_parlays(self.priced(picks, odds), proj)
+        self.assertEqual([len(b["legs"]) for b in bets], [3, 4, 5, 6])
+        self.assertEqual(skipped, [])
+        for b in bets:
+            self.assertFalse(b["odds_estimated"])
+            self.assertGreater(b["edge"], 0)
+            self.assertNotIn("est.", b["label"])
+            self.assertEqual(b["legs"][0]["book_odds"], -150)
+        self.assertEqual(bt.slate_key("2026-12-29", bets[0]), "2026-12-29:paper:parlay")
+        self.assertEqual(bt.slate_key("2026-12-29", bets[1]), "2026-12-29:paper:parlay4")
+
+    def test_legs_the_book_prices_higher_are_left_out(self):
+        # The book has S0, Twin and S1 at -900 (90%), above the model: those legs are dropped.
+        picks, proj = big_slate(7)
+        odds = {x["player"]: -150 for x in picks}
+        odds.update({"S0": -900, "Twin": -900, "S1": -900})
+        bets, skipped = bt.value_parlays(self.priced(picks, odds), proj)
+        for b in bets:
+            self.assertNotIn("S0", [l["player"] for l in b["legs"]])
+            self.assertNotIn("S1", [l["player"] for l in b["legs"]])
+        self.assertEqual([s["name"] for s in skipped], ["parlay6"])  # only 5 games left with value
+        self.assertIn("too few legs with value", skipped[0]["reason"])
+
+    def test_value_skip_reason(self):
+        self.assertIsNone(bt.value_skip_reason({"odds_estimated": False, "edge": 0.02, "model_prob": .3, "book_prob": .28}))
+        self.assertIn("no value", bt.value_skip_reason(
+            {"odds_estimated": False, "edge": -0.01, "model_prob": .3, "book_prob": .31}))
 
 
 class BigParlayTests(unittest.TestCase):

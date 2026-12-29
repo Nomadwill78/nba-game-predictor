@@ -171,7 +171,7 @@
         <div id="parlays5" class="pick-grid"></div>
         <h3 style="font-size:1rem;margin:18px 0 10px;color:var(--muted);">6 picks</h3>
         <div id="parlays6" class="pick-grid"></div>
-        <p class="fine-print">Chances are the model's estimates. Parlay chance multiplies the picks' chances, which assumes the games don't affect each other. "Fair odds" are what those chances are worth with no bookmaker cut: a book price longer than fair odds is better value. Each added pick also adds the book's cut again, so a 6-pick parlay pays more but loses much more per dollar on average than a 2-pick one. This page suggests picks only; it places no bets.</p>
+        <p class="fine-print">Chances are the model's estimates. Parlay chance multiplies the picks' chances, which assumes the games don't affect each other. VALUE means the model's chance beats the chance the book's price implies, cut included; parlays with value are listed first. NO BOOK PRICE means a leg has no real price yet (player props don't), so value can't be checked and the practice tracker won't place it. "Fair odds" are what those chances are worth with no bookmaker cut: a book price longer than fair odds is better value. Each added pick also adds the book's cut again, so a 6-pick parlay pays more but loses much more per dollar on average than a 2-pick one. This page suggests picks only; it places no bets.</p>
       </div>
     </section>
     <section id="gamesTab" class="tab-panel">
@@ -282,8 +282,10 @@
         propsUpdatedAt = livePropsPayload && livePropsPayload.updated_at ? livePropsPayload.updated_at : null;
         if (Array.isArray(liveGames) && liveGames.length > 0) {
           if (!weightsSeeded && liveGames[0] && liveGames[0].weights_used) { seedSliders(liveGames[0].weights_used); weightsSeeded = true; }
-          gamesData = liveGames.map((g, i) => ({ id: `live_g_${i}`, away: g.away, home: g.home, awayNet: g.away_net ?? 0, homeNet: g.home_net ?? 0, awayB2B: Boolean(g.away_b2b), homeB2B: Boolean(g.home_b2b), proj_margin: Number(g.proj_margin ?? 0), injAdj: Number(g.inj_adj ?? 0), market: g.market_margin ?? null }));
+          gamesData = liveGames.map((g, i) => ({ id: `live_g_${i}`, away: g.away, home: g.home, awayNet: g.away_net ?? 0, homeNet: g.home_net ?? 0, awayB2B: Boolean(g.away_b2b), homeB2B: Boolean(g.home_b2b), proj_margin: Number(g.proj_margin ?? 0), injAdj: Number(g.inj_adj ?? 0), market: g.market_margin ?? null, modelMargin: g.model_margin ?? null, book: g.book_margin ?? null, anchorK: g.anchor_k ?? null }));
         }
+        // Moneylines for the value check on team picks.
+        if (Array.isArray(liveGames)) liveGames.forEach((g, i) => { if (gamesData[i]) { gamesData[i].homeMl = g.home_ml ?? null; gamesData[i].awayMl = g.away_ml ?? null; } });
         if (livePropsPayload && Array.isArray(livePropsPayload.projections)) {
           liveRoster = livePropsPayload.projections;
           document.getElementById("rosterDatalist").innerHTML = liveRoster.map(p => `<option value="${p.player}">${p.team} (${p.matchup})</option>`).join("");
@@ -329,8 +331,10 @@
       return gamesData.map(g => {
         let restMod = (g.awayB2B ? Math.abs(restPen) : 0) + (g.homeB2B ? restPen : 0);
         const injAdj = g.injAdj || 0;
-        const margin = (g.homeNet !== 0 || g.awayNet !== 0) ? ((g.homeNet - g.awayNet) * netWeight) + homeEdge + restMod + injAdj : g.proj_margin;
-        return { ...g, restMod, injAdj, margin, winProb: Math.min(99, Math.max(1, Math.round(100 * normCdf(margin / 14)))), isBlowout: Math.abs(margin) >= blowoutThresh };
+        const modelMargin = (g.homeNet !== 0 || g.awayNet !== 0) ? ((g.homeNet - g.awayNet) * netWeight) + homeEdge + restMod + injAdj : (g.modelMargin ?? g.proj_margin);
+        // The pick starts from the book's line and the model only nudges it (anchor_k, set by the backend).
+        const margin = (g.book != null && g.anchorK != null) ? g.book + g.anchorK * (modelMargin - g.book) : modelMargin;
+        return { ...g, restMod, injAdj, modelMargin, margin, winProb: Math.min(99, Math.max(1, Math.round(100 * normCdf(margin / 14)))), isBlowout: Math.abs(margin) >= blowoutThresh };
       });
     }
 
@@ -349,7 +353,7 @@
     function renderPicks(cg) {
       const P = window.Picks, note = document.getElementById("picksNote");
       if (!P) { note.innerHTML = '<div class="note">The picks module didn\'t load. Try reloading the page.</div>'; return; }
-      const team = P.teamPicks(cg.map(g => ({ away: g.away, home: g.home, margin: g.margin, market: g.market })));
+      const team = P.teamPicks(cg.map(g => ({ away: g.away, home: g.home, margin: g.margin, market: g.market, homeMl: g.homeMl, awayMl: g.awayMl })));
       const active = new Set(cg.map(g => `${g.away}@${g.home}`));
       const props = P.propPicks(liveRoster, active);
       const notes = [];
@@ -381,7 +385,7 @@
         const list = parlays[k] || [];
         document.getElementById(`parlays${k}`).innerHTML = list.length ? list.map(pl => `
           <div class="parlay-card">
-            <div class="head"><span class="prob">${pct(pl.prob)}</span><span class="detail">fair odds ${P.fmtOdds(pl.fairOdds)}</span></div>
+            <div class="head"><span class="prob">${pct(pl.prob)}</span>${pl.value === true ? '<span class="badge play">VALUE</span>' : pl.value === false ? '<span class="badge pass">NO VALUE</span>' : '<span class="badge lean">NO BOOK PRICE</span>'}<span class="detail">fair odds ${P.fmtOdds(pl.fairOdds)}${pl.bookProb == null ? "" : ` &middot; book ${pct(pl.bookProb)}`}</span></div>
             <ul>${pl.legs.map(l => `<li><span><span class="kind">${l.kind === "team" ? "Team" : "Prop"}</span>${esc(l.label)}</span><span class="leg-meta">${pct(l.prob)}</span></li>`).join("")}</ul>
           </div>`).join("") : `<p class="empty-note">Needs at least one team pick and one prop pick from ${k} different games.</p>`;
       });

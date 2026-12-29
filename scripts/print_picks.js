@@ -10,7 +10,7 @@ const games = JSON.parse(fs.readFileSync(path.join(root, "games_today.json"), "u
 const proj = JSON.parse(fs.readFileSync(path.join(root, "player_projections.json"), "utf8"));
 const pct = p => `${Math.round(p * 100)}%`;
 
-const team = P.teamPicks(games.map(g => ({ away: g.away, home: g.home, margin: Number(g.proj_margin), market: g.market_margin })));
+const team = P.teamPicks(games.map(g => ({ away: g.away, home: g.home, margin: Number(g.proj_margin), market: g.market_margin, homeMl: g.home_ml, awayMl: g.away_ml })));
 const active = new Set(games.map(g => `${g.away}@${g.home}`));
 const props = P.propPicks(proj.projections, active);
 const parlays = P.buildParlays(team, props);
@@ -37,7 +37,7 @@ props.forEach(x => {
 });
 [2, 3].forEach(k => {
   console.log(`\n${k}-PICK PARLAYS`);
-  (parlays[k] || []).forEach(pl => console.log(`  ${pl.legs.map(l => l.label).join(" + ")}  ${pct(pl.prob)}  fair ${P.fmtOdds(pl.fairOdds)}`));
+  (parlays[k] || []).forEach(pl => console.log(`  ${pl.legs.map(l => l.label).join(" + ")}  ${pct(pl.prob)}  fair ${P.fmtOdds(pl.fairOdds)}  ${pl.value == null ? "no book price" : `book ${pct(pl.bookProb)} ${pl.value ? "VALUE" : "no value"}`}`));
 });
 const flagged = proj.projections.filter(r => r.inj_status && active.has((r.matchup || "").replace(/\s/g, "")));
 console.log("\nINJURY TAGS (ESPN) on projected players:");

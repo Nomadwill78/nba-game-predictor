@@ -64,6 +64,27 @@ class RestTests(unittest.TestCase):
         self.assertIsNone(nc.b2b_team_ids(df.drop(columns=["TEAM_ID"]), date(2026, 12, 19)))
 
 
+class AnchorTests(unittest.TestCase):
+    def test_anchor_starts_from_the_line(self):
+        # Book HOU by 17.5, model HOU by 6.2: the pick stays near the book.
+        self.assertEqual(nc.anchor_margin(6.2, 17.5, k=0.2), 15.2)
+        self.assertEqual(nc.anchor_margin(6.2, 17.5, k=0.0), 17.5)
+        self.assertEqual(nc.anchor_margin(6.2, 17.5, k=1.0), 6.2)
+
+    def test_anchor_without_a_line_uses_the_model(self):
+        self.assertEqual(nc.anchor_margin(4.0, None), 4.0)
+        self.assertEqual(nc.anchor_margin(None, -3.5), -3.5)
+        self.assertIsNone(nc.anchor_margin(None, None))
+
+    def test_fit_k(self):
+        # actual = market + 0.3 x (model - market) exactly -> k = 0.3
+        rows = [(m + d, m, m + 0.3 * d) for m, d in [(2, 4), (-5, -6), (8, 3), (0, -2)]]
+        self.assertAlmostEqual(nc.fit_anchor_k(rows), 0.3)
+        # Model worse than useless -> clipped at 0; nothing to fit -> None.
+        self.assertEqual(nc.fit_anchor_k([(m + d, m, m - d) for m, d in [(1, 3), (2, -4)]]), 0.0)
+        self.assertIsNone(nc.fit_anchor_k([(5, 5, 9), (None, 1, 2)]))
+
+
 class SupabaseUrlTests(unittest.TestCase):
     def test_clean_url(self):
         for raw in ("https://x.supabase.co", "https://x.supabase.co/", " https://x.supabase.co/rest/v1/ "):

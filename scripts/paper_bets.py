@@ -1,5 +1,7 @@
 """Place today's paper bets: $10 on one game, $10 on a 3-player parlay, and
 $10 each on a 4-, 5- and 6-player parlay when the slate has enough games.
+A parlay goes in only when the model's chance beats the book's price
+(bet_tracker.value_parlays); otherwise it is skipped and the reason printed.
 
 Runs after the projections are built (run_1hr_before_tipoff.py). Reads
 games_today.json and player_projections.json, picks the bets (see
@@ -111,20 +113,20 @@ def main():
               f"are more than {bt.MAX_MODEL_BOOK_GAP:g} points apart.")
     if game_bet is None and gap_skips:
         print("No game bet today: every unstarted game with a moneyline was too far from the book's line.")
-    parlay = bt.choose_parlay(prop_picks(players, active), players, started or set())
-    big_parlays, big_skipped = bt.choose_big_parlays(prop_picks(players, active), players, started or set())
-    for skip in big_skipped:
-        print(f"No {skip['legs']}-pick practice parlay today: only {skip['games']} game(s) have a qualifying "
-              "player pick, and each leg needs its own game.")
+    # Value rule (bet_tracker.MIN_PARLAY_EDGE): a parlay goes in only when the
+    # model's chance beats the book's. The reason for each skip is logged.
+    parlays, parlay_skips = bt.value_parlays(prop_picks(players, active), players, started or set())
+    for skip in parlay_skips:
+        print(f"No {skip['legs']}-player practice parlay today: {skip['reason']}.")
     cfg = nc.supabase_config()
     if cfg is None or started is None:
         # Dry run (preview job): show the slate. Scheduled runs keep it out of the public log.
-        print(f"Paper slate for {bet_date}:\n GAME BET\n{describe(game_bet)}\n PARLAY\n{describe(parlay)}")
+        print(f"Paper slate for {bet_date}:\n GAME BET\n{describe(game_bet)}")
         for skip in gap_skips:
             print(f"  skipped {skip['matchup']}: model and book {skip['gap']:g} pts apart")
         if game_bet is None and not gap_skips:
             print(" (No game bet: no unstarted game has a moneyline from ESPN.)")
-        for bet in big_parlays:
+        for bet in parlays:
             print(f" {len(bet['legs'])}-PICK PARLAY\n{describe(bet)}")
         print("Not saved (no database configured or start times unknown).")
         return 0
@@ -132,7 +134,7 @@ def main():
     existing = {r["slate_key"]: r for r in nc.sb_get(cfg, "nba_bets", select="slate_key,legs",
                                                        bet_date=f"eq.{bet_date}", source="eq.auto")}
     rows = []
-    for bet in (game_bet, parlay, *big_parlays):
+    for bet in (game_bet, *parlays):
         if bet is None:
             continue
         key = bt.slate_key(bet_date, bet)
