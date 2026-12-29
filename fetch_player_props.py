@@ -7,6 +7,7 @@ import pandas as pd
 from nba_api.stats.endpoints import PlayerGameLogs, LeagueDashTeamStats
 from nba_api.stats.static import teams
 
+import minutes
 import nba_common as nc
 import espn_players
 
@@ -71,6 +72,8 @@ def fetch_rolling_player_logs(season=SEASON):
     newest = logs["GAME_DATE"].max().date()
     logs = logs.sort_values(["PLAYER_ID", "GAME_DATE"], ascending=[True, False])
     recent = logs.groupby("PLAYER_ID").head(ROLLING_GAMES).copy()
+    team_dates = {t: {d.date().isoformat() for d in grp["GAME_DATE"]}
+                  for t, grp in logs.groupby("TEAM_ABBREVIATION")}
 
     player_stats = []
     for player_id, group in recent.groupby("PLAYER_ID"):
@@ -84,7 +87,11 @@ def fetch_rolling_player_logs(season=SEASON):
             "player_name": group["PLAYER_NAME"].iloc[0],
             "team_abbr": group["TEAM_ABBREVIATION"].iloc[0],
             "team_id": int(group["TEAM_ID"].iloc[0]),
-            "base_min": round(float(group.head(5)["MIN"].mean()), 1),
+            # Minutes model (minutes.py); base_min_last5 is the old plain average.
+            "base_min": minutes.project_minutes(
+                [{"min": float(m), "date": d.date().isoformat()} for m, d in zip(group["MIN"], group["GAME_DATE"])],
+                team_dates.get(group["TEAM_ABBREVIATION"].iloc[0])),
+            "base_min_last5": round(float(group.head(5)["MIN"].mean()), 1),
             "ppm": round(float(group["PTS"].sum() / total_min), 4),
             "rpm": round(float(group["REB"].sum() / total_min), 4),
             "apm": round(float(group["AST"].sum() / total_min), 4),
@@ -253,6 +260,7 @@ def build_player_projections():
                 "team": p["team_abbr"],
                 "opp": opp_abbr,
                 "base_min": p["base_min"],
+                "base_min_last5": p.get("base_min_last5"),
                 "proj_min": round(adj_min, 1),
                 "blowout_applied": is_blowout,
                 "min_boost": round(min_boost, 1),

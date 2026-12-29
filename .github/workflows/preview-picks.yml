@@ -27,6 +27,8 @@ jobs:
         run: node scripts/print_picks.js
       - name: Market vs model benchmark (this season, ESPN lines)
         run: python scripts/benchmark_market.py --out market_benchmark.json
+      - name: Minutes projection benchmark (last 14 days, ESPN box scores)
+        run: python scripts/benchmark_minutes.py --out minutes_benchmark.json
       - uses: actions/upload-artifact@v4
         with:
           name: projections
@@ -34,3 +36,4 @@ jobs:
             games_today.json
             player_projections.json
             market_benchmark.json
+            minutes_benchmark.json
