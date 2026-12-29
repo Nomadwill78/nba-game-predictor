@@ -40,9 +40,45 @@ def replay(p_games, test_dates, calibration=1.0):
     for r in p_games:
         by_player.setdefault(r["espn_id"] or r["player"], []).append(r)
         team_dates.setdefault(r["team"], set()).add(r["date"])
-    out = []
     for games in by_player.values():
         games.sort(key=lambda g: g["date"], reverse=True)
+
+    def regular(games, day, team):
+        """(projected minutes, played that day?) for a rotation player as of `day`, else None.
+
+        Rotation = averages MIN_AVG_MINUTES over his last 10 games before `day`
+        and played in one of the team's last 3 games, as the live props step sees it."""
+        hist = [g for g in games if g["date"] < day]
+        last10 = hist[:10]
+        if len(hist) < MIN_GAMES or sum(g["min"] for g in last10) / len(last10) < MIN_AVG_MINUTES:
+            return None
+        recent = sorted((d for d in team_dates.get(team, ()) if d < day), reverse=True)[:3]
+        if hist[0]["team"] != team or hist[0]["date"] not in recent:
+            return None
+        before = {d for d in team_dates.get(team, ()) if d < day}
+        return mm.project_minutes(hist, before, calibration=1.0), any(g["date"] == day for g in games)
+
+    # Minutes freed by rotation players who sat out each team-game (they have no row that day).
+    freed = {}
+    for day in test_dates:
+        for team, dates in team_dates.items():
+            if day not in dates:
+                continue
+            out_min = rest_min = 0.0
+            for games in by_player.values():
+                if not any(g["team"] == team for g in games):
+                    continue
+                reg = regular(games, day, team)
+                if reg is None or reg[0] is None:
+                    continue
+                if reg[1]:
+                    rest_min += reg[0]
+                else:
+                    out_min += reg[0]
+            freed[(day, team)] = out_min / rest_min if rest_min else 0.0
+
+    out = []
+    for games in by_player.values():
         for i, r in enumerate(games):
             if r["date"] not in test_dates:
                 continue
@@ -52,12 +88,32 @@ def replay(p_games, test_dates, calibration=1.0):
                 continue
             ppm = sum(g["pts"] for g in last10) / sum(g["min"] for g in last10)
             before = {d for d in team_dates.get(r["team"], ()) if d < r["date"]}
+            new = mm.project_minutes(hist, before, calibration=1.0)
             out.append({
                 "date": r["date"], "min": r["min"], "pts": r["pts"], "ppm": ppm,
-                "old": mm.old_minutes(hist),
-                "new": mm.project_minutes(hist, before, calibration=1.0),
+                "old": mm.old_minutes(hist), "new": new,
+                # Extra minutes per unit of redistribution share: the live step's
+                # injury boost is share x this (capped), when teammates sit out.
+                "boost_unit": (new or 0.0) * freed.get((r["date"], r["team"]), 0.0),
             })
     return out
+
+
+def boost_study(rows, live_share=0.7, cap=4.0):
+    """How much of a sitting teammate's minutes the remaining rotation players really get.
+
+    Fits share s in actual - projected = s x boost_unit on team-games where a
+    rotation player sat, and scores the live share against it."""
+    hit = [r for r in rows if r["boost_unit"] > 0 and r["new"]]
+    den = sum(r["boost_unit"] ** 2 for r in hit)
+    s = sum(r["boost_unit"] * (r["min"] - r["new"]) for r in hit) / den if den else None
+
+    def mae(share):
+        return _mean([abs(r["min"] - r["new"] - min(cap, share * r["boost_unit"])) for r in hit])
+    return {"games_with_absences": len(hit), "fitted_share": None if s is None else round(s, 3),
+            "mae_no_boost": mae(0.0), "mae_live_share": mae(live_share),
+            "mae_fitted_share": None if s is None else mae(max(0.0, s)),
+            "avg_live_boost": _mean([min(cap, live_share * r["boost_unit"]) for r in hit])}
 
 
 def score(rows, key, calibration=1.0):
@@ -83,6 +139,7 @@ def benchmark(rows):
         "new_calibrated_test_half": score(test_rows, "new", cal),
         "calibration_fit_first_half": cal,
         "calibration_fit_all": mm.fit_calibration([(r["new"], r["min"]) for r in rows]),
+        "injury_boost": boost_study(rows),
     }
 
 
@@ -117,6 +174,10 @@ def main(argv):
               f"points miss {s['pts_mae']} (bias {s['pts_bias']})")
     print(f"Calibration fit on the first half: {res['calibration_fit_first_half']}; on all: "
           f"{res['calibration_fit_all']} (live setting {mm.CALIBRATION})")
+    b = res["injury_boost"]
+    print(f"Injury minutes boost, {b['games_with_absences']} player games with a rotation teammate out: "
+          f"minutes miss {b['mae_no_boost']} with no boost, {b['mae_live_share']} at the live share "
+          f"(avg +{b['avg_live_boost']} min), {b['mae_fitted_share']} at the fitted share {b['fitted_share']}")
     if out:
         with open(out, "w") as f:
             json.dump(res, f, indent=2)
@@ -137,6 +198,15 @@ def selftest():
     assert t["new"] == 30.0 and t["old"] == 25.2, t  # the early exit drags the old average down
     s = score(tested, "new")
     assert s["min_mae"] == 0.0, s
+    # A teammate (20 min a game) sits out the last day and P plays 36 instead of 30:
+    # boost_unit = 30 x 20/30 = 20, so the fitted share is 6/20 = 0.3.
+    mate = [{"espn_id": "2", "player": "Q", "team": "AAA", "date": (d0 + timedelta(days=i)).isoformat(),
+             "min": 20.0, "pts": 10, "reb": 0, "ast": 0} for i in range(19)]
+    rows[-1] = {**rows[-1], "min": 36.0, "pts": 36.0}
+    tested = replay(rows + mate, {(d0 + timedelta(days=19)).isoformat()})
+    assert [t["boost_unit"] for t in tested] == [20.0], tested
+    b = boost_study(tested)
+    assert b["fitted_share"] == 0.3 and b["mae_no_boost"] == 6.0 and b["mae_fitted_share"] == 2.0, b  # 4-min cap
     print("selftest OK")
 
 
