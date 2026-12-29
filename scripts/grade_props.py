@@ -50,6 +50,26 @@ def grade_rows(pending, actuals, teams_played, now_iso):
     return out
 
 
+def line_record(rows):
+    """Graded rows with a book line -> how often the model's side of the line was right.
+
+    The model's side is over when its projection is above the line. Returns
+    {n, right, share, over_n, over_right} (share None when there are no rows).
+    """
+    rows = [r for r in rows if r.get("book_line") is not None and r.get("actual") is not None
+            and r.get("projection") is not None and float(r["projection"]) != float(r["book_line"])]
+    right = over_n = over_right = 0
+    for r in rows:
+        over = float(r["projection"]) > float(r["book_line"])
+        hit = (float(r["actual"]) > float(r["book_line"])) == over
+        right += hit
+        if over:
+            over_n += 1
+            over_right += hit
+    return {"n": len(rows), "right": right, "share": round(right / len(rows), 3) if rows else None,
+            "over_n": over_n, "over_right": over_right}
+
+
 def fetch_day_logs(date_str):
     from nba_api.stats.endpoints import PlayerGameLogs
 
@@ -140,6 +160,16 @@ def main():
             nc.warn(f"could not save prop grades for {date_str} ({exc}).")
             problems += 1
     print(f"Graded {graded} prop projection(s); {problems} problem(s).")
+    try:
+        lined = nc.sb_get_all(cfg, "nba_prop_predictions", select="projection,actual,book_line",
+                              book_line="not.is.null", actual="not.is.null")
+        rec = line_record(lined)
+        if rec["n"]:
+            print(f"Against the book's points line: model's side right {rec['right']} of {rec['n']} "
+                  f"({rec['share']:.0%}); overs {rec['over_right']} of {rec['over_n']}. "
+                  "About 52.4% is break-even at -110.")
+    except Exception as exc:  # noqa: BLE001 - extra summary, needs the v5 schema columns
+        nc.warn(f"could not read book lines ({exc}).")
     return 1 if problems and not graded else 0
 
 
@@ -158,6 +188,10 @@ def selftest():
     assert out[0]["actual"] == 30.0 and out[0]["error"] == 6.0, out[0]
     assert out[1]["actual"] is None and out[1]["graded_at"] == "now", out[1]
     assert extract_actuals(df.drop(columns=["PTS"])) == ({}, set())
+    rec = line_record([{"projection": 25, "book_line": 22.5, "actual": 30},   # over, right
+                       {"projection": 18, "book_line": 22.5, "actual": 25},   # under, wrong
+                       {"projection": 20, "book_line": None, "actual": 10}])  # no line: left out
+    assert rec == {"n": 2, "right": 1, "share": 0.5, "over_n": 1, "over_right": 1}, rec
     print("selftest OK")
 
 

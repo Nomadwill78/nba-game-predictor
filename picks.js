@@ -77,6 +77,8 @@
   // Picks the highest milestone the model gives at least minProb to.
   function propPicks(players, activeGames, opts) {
     const minProb = (opts && opts.minProb) || 0.6, minMin = (opts && opts.minMinutes) || 24;
+    // A leg priced by the book only needs to beat the book's price and be more likely than not.
+    const minPricedProb = (opts && opts.minPricedProb) || 0.5;
     const out = [];
     (players || []).forEach(pl => {
       const key = (pl.matchup || "").replace(/\s/g, "");
@@ -92,23 +94,37 @@
           const p = 1 - normCdf((m - 0.5 - proj) / sd);
           if (p >= minProb && (!best || m > best.m)) best = { m, p };
         });
-        // A real book price for this exact milestone, when the data has one
-        // (book_props: { PTS: { line: 19.5, over: -120 } } means "20+ PTS" at -120).
+        // A real book line for this stat (book_props from the odds feed):
+        // { PTS: { line: 22.5, over: -115 } } is "23+ PTS" at -115. When the
+        // model beats the book's over price, that priced leg replaces the
+        // unpriced milestone, since only a priced leg can pass the value rule.
         const bp = pl.book_props && pl.book_props[stat];
-        const bookOdds = best && bp && Number(bp.line) === best.m - 0.5 && bp.over != null ? Number(bp.over) : null;
+        const line = bp ? Number(bp.line) : NaN;
+        if (bp && bp.over != null && Number.isFinite(line) && line % 1 !== 0) {
+          const pOver = 1 - normCdf((line - proj) / sd), bookProb = impliedProb(bp.over);
+          if (bookProb != null && pOver >= minPricedProb && pOver > bookProb) {
+            const m = Math.ceil(line);
+            out.push({
+              kind: "prop", gameKey: key, matchup: pl.matchup, player: pl.player, team: pl.team, stat,
+              label: `${pl.player} ${m}+ ${stat}`, detail: `projects ${proj.toFixed(1)}, book line ${line}`,
+              milestone: m, proj, prob: pOver, tier: tier(pOver), book_odds: Number(bp.over), bookProb, value: true
+            });
+            return;
+          }
+        }
         if (best) out.push({
           kind: "prop", gameKey: key, matchup: pl.matchup, player: pl.player, team: pl.team, stat,
           label: `${pl.player} ${best.m}+ ${stat}`, detail: `projects ${proj.toFixed(1)}`,
-          milestone: best.m, proj, prob: best.p, tier: tier(best.p),
-          book_odds: bookOdds, bookProb: impliedProb(bookOdds)
+          milestone: best.m, proj, prob: best.p, tier: tier(best.p), book_odds: null, bookProb: null
         });
       });
     });
     // Keep each player's single best leg so one player can't fill a parlay.
+    // A leg with value against a real price comes before an unpriced one.
     const byPlayer = new Map();
     out.forEach(x => {
       const cur = byPlayer.get(x.player);
-      const score = x.prob * Math.log(1 + x.milestone);
+      const score = (x.value ? 10 : 0) + x.prob * Math.log(1 + x.milestone);
       if (!cur || score > cur.score) byPlayer.set(x.player, { ...x, score });
     });
     return [...byPlayer.values()].sort((a, b) => b.prob - a.prob);
