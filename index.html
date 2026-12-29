@@ -282,7 +282,7 @@
         propsUpdatedAt = livePropsPayload && livePropsPayload.updated_at ? livePropsPayload.updated_at : null;
         if (Array.isArray(liveGames) && liveGames.length > 0) {
           if (!weightsSeeded && liveGames[0] && liveGames[0].weights_used) { seedSliders(liveGames[0].weights_used); weightsSeeded = true; }
-          gamesData = liveGames.map((g, i) => ({ id: `live_g_${i}`, away: g.away, home: g.home, awayNet: g.away_net ?? 0, homeNet: g.home_net ?? 0, awayB2B: Boolean(g.away_b2b), homeB2B: Boolean(g.home_b2b), proj_margin: Number(g.proj_margin ?? 0), injAdj: Number(g.inj_adj ?? 0), market: g.market_margin ?? null }));
+          gamesData = liveGames.map((g, i) => ({ id: `live_g_${i}`, away: g.away, home: g.home, awayNet: g.away_net ?? 0, homeNet: g.home_net ?? 0, awayB2B: Boolean(g.away_b2b), homeB2B: Boolean(g.home_b2b), proj_margin: Number(g.proj_margin ?? 0), injAdj: Number(g.inj_adj ?? 0), market: g.market_margin ?? null, modelMargin: g.model_margin ?? null, book: g.book_margin ?? null, anchorK: g.anchor_k ?? null }));
         }
         if (livePropsPayload && Array.isArray(livePropsPayload.projections)) {
           liveRoster = livePropsPayload.projections;
@@ -329,8 +329,10 @@
       return gamesData.map(g => {
         let restMod = (g.awayB2B ? Math.abs(restPen) : 0) + (g.homeB2B ? restPen : 0);
         const injAdj = g.injAdj || 0;
-        const margin = (g.homeNet !== 0 || g.awayNet !== 0) ? ((g.homeNet - g.awayNet) * netWeight) + homeEdge + restMod + injAdj : g.proj_margin;
-        return { ...g, restMod, injAdj, margin, winProb: Math.min(99, Math.max(1, Math.round(100 * normCdf(margin / 14)))), isBlowout: Math.abs(margin) >= blowoutThresh };
+        const modelMargin = (g.homeNet !== 0 || g.awayNet !== 0) ? ((g.homeNet - g.awayNet) * netWeight) + homeEdge + restMod + injAdj : (g.modelMargin ?? g.proj_margin);
+        // The pick starts from the book's line and the model only nudges it (anchor_k, set by the backend).
+        const margin = (g.book != null && g.anchorK != null) ? g.book + g.anchorK * (modelMargin - g.book) : modelMargin;
+        return { ...g, restMod, injAdj, modelMargin, margin, winProb: Math.min(99, Math.max(1, Math.round(100 * normCdf(margin / 14)))), isBlowout: Math.abs(margin) >= blowoutThresh };
       });
     }
 

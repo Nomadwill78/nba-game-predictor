@@ -37,6 +37,14 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
+def model_prediction(r):
+    """The model's own margin for a row. Since v4 the saved pick (predicted_margin)
+    is anchored to the book's line, so the weights are tuned on the unanchored
+    margin kept in weights_used.model_margin."""
+    raw = (r.get("weights_used") or {}).get("model_margin")
+    return float(raw) if raw is not None else float(r["predicted_margin"])
+
+
 def compute_update(rows, weights, lr=LR):
     """Pure function: graded rows + current weights -> (new_weights, stats).
 
@@ -50,7 +58,7 @@ def compute_update(rows, weights, lr=LR):
     per run, and the results are clamped to BOUNDS.
     """
     n = len(rows)
-    errors = [float(r["actual_margin"]) - float(r["predicted_margin"]) for r in rows]
+    errors = [float(r["actual_margin"]) - model_prediction(r) for r in rows]
     mae = sum(abs(e) for e in errors) / n
     mean_err = sum(errors) / n
     shrink = min(1.0, n / FULL_CONFIDENCE_N)  # small slates take small steps

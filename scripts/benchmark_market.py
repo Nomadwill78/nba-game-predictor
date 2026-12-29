@@ -47,6 +47,44 @@ def replay_margin(game, earlier, weights=WEIGHTS):
             + weights["home_court_edge"] + weights["rest_penalty"] * rest_sign)
 
 
+MIN_FIT_GAMES = 60  # walk-forward anchor fit waits for this many earlier games with a line
+K_GRID = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 1.0)
+
+
+def _winners(rows, key):
+    """Games where `key`'s margin picked the winner (a pick'em line of 0 counts as a miss)."""
+    return sum((r[key] > 0 and r["actual"] > 0) or (r[key] < 0 and r["actual"] < 0) for r in rows)
+
+
+def anchor_study(rows, default_k=nc.MARKET_ANCHOR_K):
+    """How the market-anchored pick (market + k x (model - market)) does on rows with both.
+
+    rows: in date order, each with actual, model, market and date. k is refit
+    walk-forward from earlier days only (the default k until MIN_FIT_GAMES
+    games are in), so the result is out of sample. Also reports the average
+    miss at fixed k values and the single best k in hindsight.
+    """
+    both = [r for r in rows if r["model"] is not None and r["market"] is not None]
+    out = []
+    for r in both:
+        earlier = [(x["model"], x["market"], x["actual"]) for x in both if x["date"] < r["date"]]
+        k = nc.fit_anchor_k(earlier) if len(earlier) >= MIN_FIT_GAMES else None
+        k = default_k if k is None else k
+        out.append({**r, "anchored": nc.anchor_margin(r["model"], r["market"], k), "k": k})
+    by_k = {str(k): _mean([abs(r["actual"] - nc.anchor_margin(r["model"], r["market"], k)) for r in both])
+            for k in K_GRID}
+    return {
+        "compared": len(both),
+        "anchored_mae": _mean([abs(r["actual"] - r["anchored"]) for r in out]),
+        "anchored_winners": _winners(out, "anchored"),
+        "model_winners": _winners(both, "model"),
+        "market_winners": _winners(both, "market"),
+        "mae_by_k": by_k,
+        "best_k_hindsight": nc.fit_anchor_k([(r["model"], r["market"], r["actual"]) for r in both]),
+        "last_walk_forward_k": out[-1]["k"] if out else None,
+    }
+
+
 def benchmark(games, weights=WEIGHTS):
     """games: finished games with home_score, away_score, date and market_margin (or None).
 
@@ -60,7 +98,7 @@ def benchmark(games, weights=WEIGHTS):
         earlier = [x for x in done if x["date"] < g["date"]]
         model = replay_margin(g, earlier, weights)
         actual = g["home_score"] - g["away_score"]
-        rows.append({"actual": actual, "model": model, "market": g.get("market_margin")})
+        rows.append({"actual": actual, "model": model, "market": g.get("market_margin"), "date": g["date"]})
     both = [r for r in rows if r["model"] is not None and r["market"] is not None]
     return {
         "games": len(done),
@@ -71,6 +109,7 @@ def benchmark(games, weights=WEIGHTS):
         "model_closer_share": round(sum(abs(r["actual"] - r["model"]) < abs(r["actual"] - r["market"])
                                         for r in both) / len(both), 3) if both else None,
         "model_mae_all": _mean([abs(r["actual"] - r["model"]) for r in rows if r["model"] is not None]),
+        "anchor": anchor_study(rows),
     }
 
 
@@ -136,6 +175,13 @@ def main(argv):
         print(f"Average miss, market spread: {res['market_mae']} points")
         print(f"Average miss, model replay:  {res['model_mae']} points (same games)")
         print(f"Model closer than the market in {res['model_closer_share']:.0%} of games")
+        a = res["anchor"]
+        print(f"Market-anchored pick (k refit walk-forward): average miss {a['anchored_mae']} points")
+        print(f"Winners picked: anchored {a['anchored_winners']}, model {a['model_winners']}, "
+              f"market {a['market_winners']} of {a['compared']}")
+        print(f"Average miss by k: {a['mae_by_k']}")
+        print(f"Best k in hindsight: {a['best_k_hindsight']}; latest walk-forward k: {a['last_walk_forward_k']} "
+              f"(live setting: {nc.MARKET_ANCHOR_K})")
     else:
         print("ESPN returned no lines for past games, so there is nothing to compare yet. "
               "The price log fills this in going forward.")
@@ -157,6 +203,13 @@ def selftest():
     assert res["model_mae"] == 2.8 and res["market_mae"] == 2.0, res
     pc = {"pickcenter": [{"details": None}, {"provider": {"name": "ESPN BET"}, "details": "BBB -6.5"}]}
     assert parse_pickcenter(pc, "AAA", "BBB") == -6.5 and parse_pickcenter({}, "AAA", "BBB") is None
+    # Anchoring: the market is right on average and the model is off by +/-4,
+    # so the best share of the model's disagreement to keep is 0.
+    rows = [{"date": f"2026-11-{1 + i // 4:02d}", "actual": 5.0, "market": 5.0, "model": 5.0 + (4 if i % 2 else -4)}
+            for i in range(80)]
+    a = anchor_study(rows)
+    assert a["best_k_hindsight"] == 0.0 and a["compared"] == 80, a
+    assert a["mae_by_k"]["0.0"] == 0.0 and a["mae_by_k"]["1.0"] == 4.0, a
     print("selftest OK")
 
 
