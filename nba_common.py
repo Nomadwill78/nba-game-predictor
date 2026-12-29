@@ -351,3 +351,41 @@ def sb_patch(cfg, table, match, payload, timeout=15.0):
         timeout=timeout,
     )
     r.raise_for_status()
+
+
+# ------------------------------------------------------- market anchoring ---
+# Game picks start from the book's line and the model only nudges it:
+#     pick margin = market + MARKET_ANCHOR_K * (model margin - market)
+# The market's spread misses by less than the model on its own (11.03 vs 11.19
+# pts over 379 games this season; 10.8 vs 11.4 on the first 29 graded picks),
+# so the model keeps only a small share of its disagreement with the book.
+# K is fit by scripts/benchmark_market.py (walk-forward, least squares); 0 means
+# "copy the book", 1 means "ignore the book". With no line, the model stands alone.
+MARKET_ANCHOR_K = 0.2
+ANCHOR_K_BOUNDS = (0.0, 0.5)
+
+
+def anchor_margin(model_margin, market_margin, k=MARKET_ANCHOR_K):
+    """Home margin for the pick: the market's line nudged toward the model by share k."""
+    if model_margin is None:
+        return None if market_margin is None else round(float(market_margin), 1)
+    if market_margin is None:
+        return round(float(model_margin), 1)
+    m = float(market_margin)
+    return round(m + k * (float(model_margin) - m), 1)
+
+
+def fit_anchor_k(rows, bounds=ANCHOR_K_BOUNDS):
+    """Least-squares share of the model's disagreement with the book that is worth keeping.
+
+    rows: (model, market, actual) home margins. Solves
+        actual - market = k * (model - market)
+    and clips k to `bounds`. None if there is nothing to fit on.
+    """
+    pts = [(float(x) - float(m), float(a) - float(m)) for x, m, a in rows
+           if x is not None and m is not None and a is not None]
+    den = sum(d * d for d, _ in pts)
+    if den <= 1e-9:
+        return None
+    k = sum(d * y for d, y in pts) / den
+    return round(max(bounds[0], min(bounds[1], k)), 3)
