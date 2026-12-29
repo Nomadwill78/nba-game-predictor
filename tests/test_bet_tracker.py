@@ -107,6 +107,13 @@ class SlateTests(unittest.TestCase):
         # With the rule turned off, OKC wins on edge.
         self.assertEqual(bt.choose_game_bet([okc] + GAMES, max_gap=None)["legs"][0]["pick"], "OKC")
 
+    def test_gap_uses_the_unanchored_model_margin(self):
+        # The anchored pick sits near the book (gap 2.3), but the model itself is 11.3 away.
+        okc = {"away": "OKC", "home": "HOU", "model_margin": 6.2, "proj_margin": 15.2, "market_margin": 17.5,
+               "home_ml": -1320, "away_ml": 800}
+        self.assertAlmostEqual(bt.model_book_gap(okc), 11.3)
+        self.assertIsNone(bt.choose_game_bet([okc]))
+
     def test_gap_rule_boundary_is_more_than_six(self):
         g = {"away": "AAA", "home": "BBB", "proj_margin": 6.0, "market_margin": 0.0, "home_ml": 120, "away_ml": -140}
         self.assertEqual(bt.MAX_MODEL_BOOK_GAP, 6.0)
