@@ -133,3 +133,10 @@ alter table public.nba_price_log add column if not exists snapshot_type text not
   check (snapshot_type in ('open', 'snapshot', 'close'));
 alter table public.nba_price_log add column if not exists espn_state text;          -- ESPN status when saved ('pre')
 alter table public.nba_price_log add column if not exists start_seen_at timestamptz; -- on the close row: first run that saw the game started
+
+-- v5: the book's player points line (free Odds API plan), saved by
+-- scripts/fetch_prop_prices.py, so projections can be graded against real lines.
+alter table public.nba_prop_predictions add column if not exists book_line  numeric;
+alter table public.nba_prop_predictions add column if not exists book_over  int;
+alter table public.nba_prop_predictions add column if not exists book_under int;
+alter table public.nba_prop_predictions add column if not exists book       text;

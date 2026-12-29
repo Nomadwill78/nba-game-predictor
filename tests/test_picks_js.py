@@ -43,14 +43,17 @@ const pricedPlayers = players.map(pl => {
   const x = props.find(q => q.player === pl.player);
   return x ? { ...pl, book_props: { [x.stat]: { line: x.milestone - 0.5, over: 150 } } } : pl;
 });
+// A real line away from the milestones: P1 projects 26, book line 21.5 at -110 -> "22+ PTS" priced.
+const lineProps = P.propPicks([{ ...players[0], book_props: { PTS: { line: 21.5, over: -110 } } }], active);
 const pTeam = P.teamPicks(pricedGames), pProps = P.propPicks(pricedPlayers, active);
 const priced = P.buildParlays(pTeam, pProps);
 const unpricedTeam = P.teamPicks(games.map(g => ({ ...g, homeMl: -5000, awayMl: -5000 })));
 const dearPlayers = pricedPlayers.map(pl => pl.book_props
   ? { ...pl, book_props: Object.fromEntries(Object.entries(pl.book_props).map(([k, v]) => [k, { ...v, over: -900 }])) } : pl);
-const noValue = P.buildParlays(unpricedTeam, P.propPicks(dearPlayers, active));
+const dearProps = P.propPicks(dearPlayers, active);
+const noValue = P.buildParlays(unpricedTeam, dearProps);
 console.log(JSON.stringify({
-  team, props, parlays, bigParlays, priced, noValue, pProps,
+  team, props, parlays, bigParlays, priced, noValue, pProps, dearProps, lineProps,
   implied: [P.impliedProb(-150), P.impliedProb(150), P.impliedProb(null)],
   odds: [P.fairAmericanOdds(0.5), P.fairAmericanOdds(0.25), P.fairAmericanOdds(0.8)],
 }));
@@ -127,10 +130,17 @@ class PicksJsTest(unittest.TestCase):
             self.assertGreater(pl["edge"], 0)
         self.assertTrue(self.r["noValue"]["2"])
         for pl in self.r["noValue"]["2"]:  # team -5000 and props -900: the book's chance is above the model's
-            self.assertIs(pl["value"], False)
+            self.assertIsNot(pl["value"], True)
+        # A prop the book prices above the model falls back to the unpriced milestone.
+        self.assertTrue(all(p["book_odds"] is None for p in self.r["dearProps"]))
         self.assertAlmostEqual(self.r["implied"][0], 0.6)
         self.assertAlmostEqual(self.r["implied"][1], 0.4)
         self.assertIsNone(self.r["implied"][2])
+
+    def test_priced_line_becomes_the_leg(self):
+        leg = self.r["lineProps"][0]
+        self.assertEqual((leg["milestone"], leg["book_odds"], leg["stat"]), (22, -110, "PTS"))
+        self.assertGreater(leg["prob"], leg["bookProb"])
 
     def test_fair_odds(self):
         self.assertEqual(self.r["odds"], [-100, 300, -400])
