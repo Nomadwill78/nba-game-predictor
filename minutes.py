@@ -4,7 +4,9 @@ Every player stat projection is minutes x per-minute rate, so a minutes miss
 moves points, rebounds and assists together. The old projection was the plain
 average of the player's last five games. Graded projections ran high on all
 three stats (Dec 25-28: PTS -1.13, REB -0.36, AST -0.33 actual minus
-projection), which points at minutes.
+projection), which points at minutes. The replay in
+scripts/benchmark_minutes.py found the biggest cause in the injury minutes
+boost (fetch_player_props.MINUTES_REDISTRIBUTED), now cut from 0.7 to 0.06.
 
 This projection:
   * weights recent games more (half-life HALF_LIFE games) over the last WINDOW

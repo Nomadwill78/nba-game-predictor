@@ -16,7 +16,13 @@ ROLLING_GAMES = 10
 MIN_AVG_MINUTES = 18.0
 BLOWOUT_THRESHOLD = 12.0
 BLOWOUT_MIN_PENALTY = 2.5
-MINUTES_REDISTRIBUTED = 0.7  # share of an injured player's minutes handed to teammates
+# Share of an injured rotation player's minutes added on top of each remaining
+# rotation player's projection. It was 0.7, but scripts/benchmark_minutes.py
+# found the remaining rotation players get only about 6% more (fitted 0.061 over
+# 689 player games, Dec 15-28): most of those minutes go to the bench, and recent
+# games already show the new rotation. At 0.7 the boost averaged +3.4 minutes and
+# made the minutes miss worse (4.88 vs 4.44 with no boost; 4.39 at 0.06).
+MINUTES_REDISTRIBUTED = 0.06
 MAX_MIN_BOOST = 4.0          # cap on extra minutes for any one teammate
 MAX_PROJ_MIN = 38.0          # boosted minutes never push a player past this (unless already above)
 GAMES_INPUT_FILE = "games_today.json"
