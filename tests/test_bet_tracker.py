@@ -178,6 +178,51 @@ def big_slate(n_games):
     return picks, proj
 
 
+class ValueRuleTests(unittest.TestCase):
+    def priced(self, picks, odds):
+        return [{**x, "book_odds": odds.get(x["player"])} if x["player"] in odds else x for x in picks]
+
+    def test_estimated_prices_never_pass(self):
+        # An estimate is the model's own chance plus the book's cut, so it can't show value.
+        picks, proj = big_slate(7)
+        bets, skipped = bt.value_parlays(picks, proj)
+        self.assertEqual(bets, [])
+        self.assertEqual([s["name"] for s in skipped], ["parlay", "parlay4", "parlay5", "parlay6"])
+        self.assertTrue(all("value can't be measured" in s["reason"] for s in skipped))
+
+    def test_real_prices_with_value_are_placed(self):
+        # Model 80% on each leg; the book prices each at -150 (60%): every leg and the parlay beat the book.
+        picks, proj = big_slate(7)
+        odds = {x["player"]: -150 for x in picks}
+        bets, skipped = bt.value_parlays(self.priced(picks, odds), proj)
+        self.assertEqual([len(b["legs"]) for b in bets], [3, 4, 5, 6])
+        self.assertEqual(skipped, [])
+        for b in bets:
+            self.assertFalse(b["odds_estimated"])
+            self.assertGreater(b["edge"], 0)
+            self.assertNotIn("est.", b["label"])
+            self.assertEqual(b["legs"][0]["book_odds"], -150)
+        self.assertEqual(bt.slate_key("2026-12-29", bets[0]), "2026-12-29:paper:parlay")
+        self.assertEqual(bt.slate_key("2026-12-29", bets[1]), "2026-12-29:paper:parlay4")
+
+    def test_legs_the_book_prices_higher_are_left_out(self):
+        # The book has S0, Twin and S1 at -900 (90%), above the model: those legs are dropped.
+        picks, proj = big_slate(7)
+        odds = {x["player"]: -150 for x in picks}
+        odds.update({"S0": -900, "Twin": -900, "S1": -900})
+        bets, skipped = bt.value_parlays(self.priced(picks, odds), proj)
+        for b in bets:
+            self.assertNotIn("S0", [l["player"] for l in b["legs"]])
+            self.assertNotIn("S1", [l["player"] for l in b["legs"]])
+        self.assertEqual([s["name"] for s in skipped], ["parlay6"])  # only 5 games left with value
+        self.assertIn("too few legs with value", skipped[0]["reason"])
+
+    def test_value_skip_reason(self):
+        self.assertIsNone(bt.value_skip_reason({"odds_estimated": False, "edge": 0.02, "model_prob": .3, "book_prob": .28}))
+        self.assertIn("no value", bt.value_skip_reason(
+            {"odds_estimated": False, "edge": -0.01, "model_prob": .3, "book_prob": .31}))
+
+
 class BigParlayTests(unittest.TestCase):
     def test_four_five_six_one_player_per_game(self):
         picks, proj = big_slate(7)
