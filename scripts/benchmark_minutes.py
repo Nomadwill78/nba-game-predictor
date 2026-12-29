@@ -56,7 +56,7 @@ def replay(p_games, test_dates, calibration=1.0):
         if hist[0]["team"] != team or hist[0]["date"] not in recent:
             return None
         before = {d for d in team_dates.get(team, ()) if d < day}
-        return mm.project_minutes(hist, before, calibration=1.0), any(g["date"] == day for g in games)
+        return mm.project_minutes(hist, before, calibration=1.0, current_team=team), any(g["date"] == day for g in games)
 
     # Minutes freed by rotation players who sat out each team-game (they have no row that day).
     freed = {}
@@ -88,7 +88,7 @@ def replay(p_games, test_dates, calibration=1.0):
                 continue
             ppm = sum(g["pts"] for g in last10) / sum(g["min"] for g in last10)
             before = {d for d in team_dates.get(r["team"], ()) if d < r["date"]}
-            new = mm.project_minutes(hist, before, calibration=1.0)
+            new = mm.project_minutes(hist, before, calibration=1.0, current_team=r["team"])
             out.append({
                 "date": r["date"], "min": r["min"], "pts": r["pts"], "ppm": ppm,
                 "old": mm.old_minutes(hist), "new": new,

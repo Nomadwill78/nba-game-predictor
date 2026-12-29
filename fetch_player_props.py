@@ -95,7 +95,8 @@ def fetch_rolling_player_logs(season=SEASON):
             "team_id": int(group["TEAM_ID"].iloc[0]),
             # Minutes model (minutes.py); base_min_last5 is the old plain average.
             "base_min": minutes.project_minutes(
-                [{"min": float(m), "date": d.date().isoformat()} for m, d in zip(group["MIN"], group["GAME_DATE"])],
+                [{"min": float(m), "date": d.date().isoformat(), "team": t}
+                 for m, d, t in zip(group["MIN"], group["GAME_DATE"], group["TEAM_ABBREVIATION"])],
                 team_dates.get(group["TEAM_ABBREVIATION"].iloc[0])),
             "base_min_last5": round(float(group.head(5)["MIN"].mean()), 1),
             "ppm": round(float(group["PTS"].sum() / total_min), 4),

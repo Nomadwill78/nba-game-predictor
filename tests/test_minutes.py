@@ -31,6 +31,16 @@ class MinutesTests(unittest.TestCase):
         self.assertEqual(mm.project_minutes(g, team), 27.0)
         self.assertEqual(mm.project_minutes(g, {f"2026-12-{d:02d}" for d in range(12, 18)}), 30.0)
 
+    def test_traded_player_old_team_game_on_same_date(self):
+        old = [dict(g, team="BOS") for g in games([30] * 5, start=19)]  # Dec 15-19
+        g = [dict(games([30])[0], team="NYK")] + old  # first NYK game Dec 20
+        nyk = {"2026-12-18", "2026-12-19", "2026-12-20"}
+        self.assertEqual(mm.missed_recent(g, nyk), 2)
+        self.assertEqual(mm.project_minutes(g, nyk), 27.0)
+        # Traded but not yet played for the new team: the caller names it.
+        self.assertEqual(mm.missed_recent(old, nyk, current_team="NYK"), 3)
+        self.assertEqual(mm.project_minutes(old, nyk, current_team="NYK"), 27.0)
+
     def test_calibration_and_fit(self):
         self.assertEqual(mm.project_minutes(games([30] * 5), calibration=0.9), 27.0)
         self.assertEqual(mm.fit_calibration([(30, 27), (20, 18)]), 0.9)

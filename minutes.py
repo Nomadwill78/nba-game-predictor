@@ -33,19 +33,23 @@ def old_minutes(games):
     return round(sum(last5) / len(last5), 1) if last5 else None
 
 
-def missed_recent(games, team_dates, look=3):
+def missed_recent(games, team_dates, look=3, current_team=None):
     """How many of the team's last `look` games the player sat out.
 
     games: the player's games, newest first, each with 'date'. team_dates: the
-    team's game dates before the projected game (any order).
+    team's game dates before the projected game (any order). Only games for
+    current_team (default: the newest game's team) count as played, so an
+    old-team game on the same date cannot hide a missed one after a trade.
     """
-    played = {g["date"] for g in games}
+    if current_team is None and games:
+        current_team = games[0].get("team")
+    played = {g["date"] for g in games if g.get("team") == current_team}
     recent = sorted(team_dates, reverse=True)[:look]
     return sum(d not in played for d in recent)
 
 
-def project_minutes(games, team_dates=None, calibration=CALIBRATION):
-    """Projected minutes from a player's recent games (newest first, each with 'min' and 'date')."""
+def project_minutes(games, team_dates=None, calibration=CALIBRATION, current_team=None):
+    """Projected minutes from a player's recent games (newest first, each with 'min', 'date' and 'team')."""
     games = [g for g in games if g.get("min") is not None and g["min"] > 0][:WINDOW]
     if not games:
         return None
@@ -54,7 +58,7 @@ def project_minutes(games, team_dates=None, calibration=CALIBRATION):
     kept = [g for g in games if g["min"] >= SHORT_GAME_SHARE * typical] or games
     w = [0.5 ** (i / HALF_LIFE) for i in range(len(kept))]
     proj = sum(wi * g["min"] for wi, g in zip(w, kept)) / sum(w)
-    if team_dates and missed_recent(games, team_dates) >= 2:
+    if team_dates and missed_recent(games, team_dates, current_team=current_team) >= 2:
         proj *= RETURN_FACTOR
     return round(proj * calibration, 1)
 
