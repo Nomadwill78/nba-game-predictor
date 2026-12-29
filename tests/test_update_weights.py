@@ -19,6 +19,15 @@ class ComputeUpdateTests(unittest.TestCase):
         new, _ = uw.compute_update(rows(40, 9, 5, net_diff=6.0), dict(uw.DEFAULTS))
         self.assertLess(new["home_court_edge"], uw.DEFAULTS["home_court_edge"])
 
+    def test_tunes_on_the_unanchored_model_margin(self):
+        # The saved pick is anchored to the line; the tuner must use the model's own margin.
+        row = {"predicted_margin": 9.0, "actual_margin": 9.0,
+               "weights_used": {"net_diff": 6.0, "rest_sign": 0, "inj_diff": 0, "model_margin": 5.0}}
+        self.assertEqual(uw.model_prediction(row), 5.0)
+        _, stats = uw.compute_update([row] * 40, dict(uw.DEFAULTS))
+        self.assertEqual(stats["mean_error"], 4.0)
+        self.assertEqual(uw.model_prediction({"predicted_margin": 3.0}), 3.0)
+
     def test_untouched_when_feature_absent(self):
         new, _ = uw.compute_update(rows(40, 5, 9, net_diff=6.0), dict(uw.DEFAULTS))
         self.assertEqual(new["rest_penalty"], uw.DEFAULTS["rest_penalty"])

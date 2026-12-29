@@ -44,8 +44,8 @@ CLV_GOAL = 0.015                # plan's go/no-go: average CLV of +1.5% or bette
 CLV_BETS_FOR_READ = 250         # ... over at least 250 paper bets
 CLV_LOOKBACK_DAYS = 14          # stop looking for a close this long after the bet
 VOID_AFTER_DAYS = 4             # a leg still ungraded this long after (postponed game) is voided
-# Skip rule: no game bet on a game where the model's projected margin and the
-# book's margin are more than this many points apart. The model doesn't factor
+# Skip rule: no game bet on a game where the model's own margin (before it is
+# anchored to the line) and the book's margin are more than this many points apart. The model doesn't factor
 # injuries yet, so a gap that big usually means stars are sitting (Dec 27: model
 # HOU by 6.2, book HOU by 17.5, which made OKC +800 the "best edge"). Keep it
 # until the injury / minutes upgrade is built. None turns the rule off.
@@ -103,11 +103,16 @@ def market_home_margin(g):
 
 
 def model_book_gap(g):
-    """Points between the model's projected home margin and the book's, or None."""
+    """Points between the model's own home margin and the book's, or None.
+
+    Uses model_margin (the model before it is anchored to the line) when the
+    row has it: the anchored proj_margin always sits close to the book, so it
+    would hide exactly the disagreement the skip rule looks for."""
     market = market_home_margin(g)
-    if market is None or g.get("proj_margin") is None:
+    model = g.get("model_margin", g.get("proj_margin"))
+    if market is None or model is None:
         return None
-    return abs(float(g["proj_margin"]) - market)
+    return abs(float(model) - market)
 
 
 def _too_far_apart(gap, max_gap):

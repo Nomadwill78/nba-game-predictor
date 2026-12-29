@@ -13,13 +13,14 @@ except ImportError:  # pragma: no cover - httpx is optional for local runs
 from nba_api.stats.endpoints import ScoreboardV2, LeagueDashTeamStats, PlayerGameLogs
 from nba_api.stats.static import teams
 
+import bet_tracker
 import espn_data
 import espn_players
 import nba_common as nc
 
 SEASON = "2026-27"
 OUTPUT_FILE = "games_today.json"
-MODEL_VERSION = "v3-tuned-2026-12"
+MODEL_VERSION = "v4-market-anchored"
 
 # Ratings = (1 - RECENT_BLEND) * season net rating + RECENT_BLEND * last-N-games net rating.
 RECENT_GAMES = 15
@@ -449,12 +450,18 @@ def build_todays_games():
         home_b2b = home_id in b2b_ids
         away_b2b = away_id in b2b_ids
         inj_diff = nc.injury_loss(away_abbr, injuries, values) - nc.injury_loss(home_abbr, injuries, values)
-        proj_margin, net_diff, rest_sign, inj_adj = project_margin(
+        model_margin, net_diff, rest_sign, inj_adj = project_margin(
             home_net, away_net, home_b2b, away_b2b, inj_diff, weights
         )
         print(injury_summary(away_abbr, home_abbr, injuries, values, inj_adj))
         market_margin = market.get((home_abbr, away_abbr))
         home_ml, away_ml = moneylines.get((home_abbr, away_abbr), (None, None))
+        # The pick starts from the book's line (spread, else no-vig moneyline)
+        # and the model only nudges it. See nc.MARKET_ANCHOR_K.
+        book_margin = bet_tracker.market_home_margin(
+            {"market_margin": market_margin, "home_ml": home_ml, "away_ml": away_ml})
+        proj_margin = nc.anchor_margin(model_margin, book_margin)
+        anchor = "spread" if market_margin is not None else ("moneyline" if book_margin is not None else "none")
 
         games_out.append({
             "date": today_str,
@@ -467,9 +474,13 @@ def build_todays_games():
             "inj_adj": inj_adj,
             "inj_source": inj_source,
             "market_margin": market_margin,
+            "book_margin": None if book_margin is None else round(book_margin, 1),
             "home_ml": home_ml,
             "away_ml": away_ml,
+            "model_margin": model_margin,
             "proj_margin": proj_margin,
+            "anchor_k": nc.MARKET_ANCHOR_K,
+            "anchored_to": anchor,
             "weights_used": dict(weights),
         })
 
@@ -496,6 +507,11 @@ def build_todays_games():
                 # Where injured players were valued: "nba", "espn", or "off"
                 # (no values, so inj_diff is 0 because injuries were not counted).
                 "inj_source": inj_source,
+                # The model's own margin before anchoring to the book: the tuner
+                # fits the weights on this, not on the anchored pick.
+                "model_margin": model_margin,
+                "anchor_k": nc.MARKET_ANCHOR_K,
+                "anchored_to": anchor,
             },
         })
 
