@@ -17,6 +17,7 @@ Parsers are pure (no network) so they can be unit tested offline.
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
+import minutes
 import nba_common as nc
 import espn_data as ed
 
@@ -171,9 +172,10 @@ def team_metrics(team_games):
 
 def player_rows(player_games, rolling_games, min_avg_minutes):
     """Per-game player rows (with 'date') -> list of dicts shaped like the stats.nba.com path."""
-    by_player = {}
+    by_player, team_dates = {}, {}
     for r in player_games:
         by_player.setdefault((r["espn_id"], r["player"]), []).append(r)
+        team_dates.setdefault(r["team"], set()).add(r["date"])
     out = []
     for (espn_id, name), games in by_player.items():
         games = sorted(games, key=lambda g: g["date"], reverse=True)[:rolling_games]
@@ -183,7 +185,9 @@ def player_rows(player_games, rolling_games, min_avg_minutes):
         last5 = games[:5]
         out.append({
             "espn_id": espn_id, "player_name": name, "team_abbr": games[0]["team"],
-            "base_min": round(sum(g["min"] for g in last5) / len(last5), 1),
+            # Minutes model (minutes.py); base_min_last5 is the old plain average, kept for comparison.
+            "base_min": minutes.project_minutes(games, team_dates.get(games[0]["team"])),
+            "base_min_last5": minutes.old_minutes(games),
             "ppm": round(sum(g["pts"] for g in games) / total_min, 4),
             "rpm": round(sum(g["reb"] for g in games) / total_min, 4),
             "apm": round(sum(g["ast"] for g in games) / total_min, 4),
