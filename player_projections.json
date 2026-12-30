@@ -1,915 +1,152 @@
 {
-  "updated_at": "2026-12-30T00:39:10Z",
+  "updated_at": "2026-12-30T18:28:47Z",
   "season": "2026-27",
-  "count": 131,
+  "count": 88,
   "projections": [
     {
       "game_idx": 0,
-      "player_id": 1630168,
-      "matchup": "CHI @ ATL",
-      "player": "Onyeka Okongwu",
-      "team": "ATL",
-      "opp": "CHI",
-      "base_min": 29.0,
-      "base_min_last5": 29.2,
-      "proj_min": 29.5,
+      "player_id": 1629130,
+      "matchup": "NOP @ DET",
+      "player": "Duncan Robinson",
+      "team": "DET",
+      "opp": "NOP",
+      "base_min": 30.1,
+      "base_min_last5": 30.2,
+      "proj_min": 30.4,
       "blowout_applied": false,
-      "min_boost": 0.5,
+      "min_boost": 0.3,
       "inj_status": "",
-      "ppm": 0.6314,
-      "rpm": 0.2594,
-      "apm": 0.1126,
-      "def_mult": 1.0131,
-      "proj_pts": 18.9,
-      "proj_reb": 7.6,
-      "proj_ast": 3.4,
+      "ppm": 0.4737,
+      "rpm": 0.0888,
+      "apm": 0.0954,
+      "def_mult": 0.9929,
+      "proj_pts": 14.3,
+      "proj_reb": 2.7,
+      "proj_ast": 2.9,
       "last5_pts": [
         12,
-        29,
-        21,
-        28,
-        9
-      ],
-      "last5_reb": [
-        9,
-        8,
-        5,
-        10,
-        8
-      ],
-      "last5_ast": [
-        3,
-        3,
-        2,
-        5,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 15.5,
-          "book": "draftkings",
-          "over": -121,
-          "under": -106
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1629638,
-      "matchup": "CHI @ ATL",
-      "player": "Nickeil Alexander-Walker",
-      "team": "ATL",
-      "opp": "CHI",
-      "base_min": 31.4,
-      "base_min_last5": 31.4,
-      "proj_min": 32.0,
-      "blowout_applied": false,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.6087,
-      "rpm": 0.1056,
-      "apm": 0.1025,
-      "def_mult": 1.0131,
-      "proj_pts": 19.7,
-      "proj_reb": 3.4,
-      "proj_ast": 3.3,
-      "last5_pts": [
-        7,
-        12,
-        19,
-        22,
-        24
-      ],
-      "last5_reb": [
-        1,
-        4,
-        2,
-        3,
-        7
-      ],
-      "last5_ast": [
-        1,
-        4,
-        5,
-        2,
-        6
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 21.5,
-          "book": "draftkings",
-          "over": -123,
-          "under": -104
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1630700,
-      "matchup": "CHI @ ATL",
-      "player": "Dyson Daniels",
-      "team": "ATL",
-      "opp": "CHI",
-      "base_min": 31.8,
-      "base_min_last5": 31.8,
-      "proj_min": 32.4,
-      "blowout_applied": false,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.3077,
-      "rpm": 0.2862,
-      "apm": 0.1723,
-      "def_mult": 1.0131,
-      "proj_pts": 10.1,
-      "proj_reb": 9.2,
-      "proj_ast": 5.7,
-      "last5_pts": [
-        13,
-        22,
-        2,
-        6,
-        8
-      ],
-      "last5_reb": [
-        8,
-        14,
-        6,
-        6,
-        9
-      ],
-      "last5_ast": [
-        3,
-        4,
-        6,
-        7,
-        7
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 10.5,
-          "book": "draftkings",
-          "over": -121,
-          "under": -106
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1643412,
-      "matchup": "CHI @ ATL",
-      "player": "Kingston Flemings",
-      "team": "ATL",
-      "opp": "CHI",
-      "base_min": 32.2,
-      "base_min_last5": 32.0,
-      "proj_min": 32.8,
-      "blowout_applied": false,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.3827,
-      "rpm": 0.0926,
-      "apm": 0.216,
-      "def_mult": 1.0131,
-      "proj_pts": 12.7,
-      "proj_reb": 3.0,
-      "proj_ast": 7.2,
-      "last5_pts": [
-        13,
-        12,
-        11,
-        14,
-        12
-      ],
-      "last5_reb": [
-        1,
-        1,
-        2,
-        6,
-        2
-      ],
-      "last5_ast": [
-        5,
-        8,
-        5,
-        8,
-        6
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 10.5,
-          "book": "draftkings",
-          "over": -129,
-          "under": 101
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1630557,
-      "matchup": "CHI @ ATL",
-      "player": "Corey Kispert",
-      "team": "ATL",
-      "opp": "CHI",
-      "base_min": 23.2,
-      "base_min_last5": 24.8,
-      "proj_min": 23.6,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.4417,
-      "rpm": 0.1942,
-      "apm": 0.068,
-      "def_mult": 1.0131,
-      "proj_pts": 10.6,
-      "proj_reb": 4.6,
-      "proj_ast": 1.6,
-      "last5_pts": [
-        0,
         16,
-        9,
-        15,
-        16
-      ],
-      "last5_reb": [
-        2,
-        5,
-        2,
-        3,
-        4
-      ],
-      "last5_ast": [
-        2,
-        0,
-        2,
-        5,
-        2
-      ]
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1643544,
-      "matchup": "CHI @ ATL",
-      "player": "Zuby Ejiofor",
-      "team": "ATL",
-      "opp": "CHI",
-      "base_min": 21.4,
-      "base_min_last5": 21.2,
-      "proj_min": 21.8,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.399,
-      "rpm": 0.2512,
-      "apm": 0.0443,
-      "def_mult": 1.0131,
-      "proj_pts": 8.8,
-      "proj_reb": 5.5,
-      "proj_ast": 1.0,
-      "last5_pts": [
-        10,
-        6,
-        13,
-        12,
-        8
-      ],
-      "last5_reb": [
-        10,
-        3,
-        9,
-        1,
-        3
-      ],
-      "last5_ast": [
-        1,
-        3,
-        0,
-        0,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 7.5,
-          "book": "draftkings",
-          "over": -115,
-          "under": -111
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1629652,
-      "matchup": "CHI @ ATL",
-      "player": "Luguentz Dort",
-      "team": "ATL",
-      "opp": "CHI",
-      "base_min": 29.4,
-      "base_min_last5": 29.6,
-      "proj_min": 29.9,
-      "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.4112,
-      "rpm": 0.1449,
-      "apm": 0.0561,
-      "def_mult": 1.0131,
-      "proj_pts": 12.5,
-      "proj_reb": 4.3,
-      "proj_ast": 1.7,
-      "last5_pts": [
-        2,
-        19,
-        27,
-        15,
-        6
-      ],
-      "last5_reb": [
-        3,
-        2,
-        9,
-        5,
-        4
-      ],
-      "last5_ast": [
-        1,
-        0,
-        4,
-        2,
-        0
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 11.5,
-          "book": "draftkings",
-          "over": -107,
-          "under": -120
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1630171,
-      "matchup": "CHI @ ATL",
-      "player": "Isaac Okoro",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 26.2,
-      "base_min_last5": 26.4,
-      "proj_min": 26.4,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.3083,
-      "rpm": 0.1167,
-      "apm": 0.0667,
-      "def_mult": 1.0062,
-      "proj_pts": 8.2,
-      "proj_reb": 3.1,
-      "proj_ast": 1.8,
-      "last5_pts": [
-        3,
-        12,
-        3,
-        2,
-        14
-      ],
-      "last5_reb": [
-        1,
-        1,
-        3,
-        4,
-        1
-      ],
-      "last5_ast": [
-        1,
-        1,
-        1,
-        0,
-        5
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 6.5,
-          "book": "draftkings",
-          "over": -110,
-          "under": -116
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1641824,
-      "matchup": "CHI @ ATL",
-      "player": "Matas Buzelis",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 26.2,
-      "base_min_last5": 26.0,
-      "proj_min": 26.4,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.5085,
-      "rpm": 0.1864,
-      "apm": 0.0975,
-      "def_mult": 1.0062,
-      "proj_pts": 13.5,
-      "proj_reb": 4.9,
-      "proj_ast": 2.6,
-      "last5_pts": [
-        15,
-        12,
-        14,
-        19,
-        12
-      ],
-      "last5_reb": [
         8,
-        4,
-        8,
-        3,
-        2
-      ],
-      "last5_ast": [
-        6,
-        2,
-        4,
-        0,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 13.5,
-          "book": "draftkings",
-          "over": -126,
-          "under": -101
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1630581,
-      "matchup": "CHI @ ATL",
-      "player": "Josh Giddey",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 29.3,
-      "base_min_last5": 29.4,
-      "proj_min": 29.5,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.366,
-      "rpm": 0.2426,
-      "apm": 0.2894,
-      "def_mult": 1.0062,
-      "proj_pts": 10.9,
-      "proj_reb": 7.1,
-      "proj_ast": 8.6,
-      "last5_pts": [
-        11,
-        5,
-        14,
-        2,
-        13
-      ],
-      "last5_reb": [
-        7,
-        7,
-        10,
-        4,
-        10
-      ],
-      "last5_ast": [
-        9,
-        7,
-        14,
-        6,
-        10
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 11.5,
-          "book": "draftkings",
-          "over": -105,
-          "under": -122
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1630172,
-      "matchup": "CHI @ ATL",
-      "player": "Patrick Williams",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 19.0,
-      "base_min_last5": 21.6,
-      "proj_min": 19.1,
-      "blowout_applied": false,
-      "min_boost": 0.1,
-      "inj_status": "",
-      "ppm": 0.2778,
-      "rpm": 0.1389,
-      "apm": 0.1042,
-      "def_mult": 1.0062,
-      "proj_pts": 5.3,
-      "proj_reb": 2.6,
-      "proj_ast": 2.0,
-      "last5_pts": [
-        9,
-        8,
-        5,
-        10,
-        3
-      ],
-      "last5_reb": [
-        4,
-        6,
-        3,
-        5,
-        0
-      ],
-      "last5_ast": [
-        0,
-        5,
-        3,
-        0,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 4.5,
-          "book": "fanduel",
-          "over": -130,
-          "under": 102
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1629651,
-      "matchup": "CHI @ ATL",
-      "player": "Nic Claxton",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 25.8,
-      "base_min_last5": 25.8,
-      "proj_min": 26.0,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.4318,
-      "rpm": 0.2773,
-      "apm": 0.0636,
-      "def_mult": 1.0062,
-      "proj_pts": 11.3,
-      "proj_reb": 7.2,
-      "proj_ast": 1.7,
-      "last5_pts": [
-        18,
-        9,
-        17,
-        6,
-        8
-      ],
-      "last5_reb": [
-        15,
-        9,
-        9,
-        4,
-        4
-      ],
-      "last5_ast": [
-        1,
-        3,
-        3,
-        1,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -127,
-          "under": 100
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1630200,
-      "matchup": "CHI @ ATL",
-      "player": "Tre Jones",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 21.6,
-      "base_min_last5": 21.2,
-      "proj_min": 21.7,
-      "blowout_applied": false,
-      "min_boost": 0.1,
-      "inj_status": "",
-      "ppm": 0.6788,
-      "rpm": 0.1399,
-      "apm": 0.2021,
-      "def_mult": 1.0062,
-      "proj_pts": 14.8,
-      "proj_reb": 3.0,
-      "proj_ast": 4.4,
-      "last5_pts": [
-        15,
-        15,
-        12,
-        23,
+        22,
         15
       ],
       "last5_reb": [
-        5,
+        4,
         2,
-        5,
         1,
+        5,
         3
       ],
       "last5_ast": [
-        4,
-        6,
-        4,
+        2,
+        2,
         5,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 11.5,
-          "book": "draftkings",
-          "over": -106,
-          "under": -120
-        }
-      }
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1626181,
-      "matchup": "CHI @ ATL",
-      "player": "Norman Powell",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 29.5,
-      "base_min_last5": 29.4,
-      "proj_min": 29.7,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.7778,
-      "rpm": 0.058,
-      "apm": 0.058,
-      "def_mult": 1.0062,
-      "proj_pts": 23.2,
-      "proj_reb": 1.7,
-      "proj_ast": 1.7,
-      "last5_pts": [
-        21,
-        12,
-        40,
-        16,
-        24
-      ],
-      "last5_reb": [
-        1,
-        0,
         2,
-        4,
-        1
-      ],
-      "last5_ast": [
-        0,
-        4,
-        3,
-        0,
-        1
+        6
       ],
       "book_props": {
         "PTS": {
-          "line": 20.5,
+          "line": 14.5,
           "book": "draftkings",
-          "over": -105,
-          "under": -121
+          "over": -115,
+          "under": -110
         }
       }
     },
     {
       "game_idx": 0,
-      "player_id": 1643637,
-      "matchup": "CHI @ ATL",
-      "player": "Jaylin Sellers",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 21.0,
-      "base_min_last5": 23.5,
-      "proj_min": 21.1,
+      "player_id": 1630198,
+      "matchup": "NOP @ DET",
+      "player": "Isaiah Joe",
+      "team": "DET",
+      "opp": "NOP",
+      "base_min": 30.2,
+      "base_min_last5": 29.0,
+      "proj_min": 30.5,
       "blowout_applied": false,
-      "min_boost": 0.1,
+      "min_boost": 0.3,
       "inj_status": "",
-      "ppm": 0.5106,
-      "rpm": 0.0426,
-      "apm": 0.1277,
-      "def_mult": 1.0062,
-      "proj_pts": 10.9,
-      "proj_reb": 0.9,
-      "proj_ast": 2.7,
-      "last5_pts": [
-        11,
-        13
-      ],
-      "last5_reb": [
-        2,
-        0
-      ],
-      "last5_ast": [
-        3,
-        3
-      ]
-    },
-    {
-      "game_idx": 0,
-      "player_id": 1643410,
-      "matchup": "CHI @ ATL",
-      "player": "Caleb Wilson",
-      "team": "CHI",
-      "opp": "ATL",
-      "base_min": 19.8,
-      "base_min_last5": 22.0,
-      "proj_min": 19.9,
-      "blowout_applied": false,
-      "min_boost": 0.1,
-      "inj_status": "",
-      "ppm": 0.3636,
-      "rpm": 0.1818,
-      "apm": 0.0909,
-      "def_mult": 1.0062,
-      "proj_pts": 7.3,
-      "proj_reb": 3.6,
-      "proj_ast": 1.8,
-      "last5_pts": [
-        8
-      ],
-      "last5_reb": [
-        4
-      ],
-      "last5_ast": [
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 13.5,
-          "book": "draftkings",
-          "over": -119,
-          "under": -107
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1628976,
-      "matchup": "ORL @ CHA",
-      "player": "Wendell Carter Jr.",
-      "team": "ORL",
-      "opp": "CHA",
-      "base_min": 30.6,
-      "base_min_last5": 32.0,
-      "proj_min": 31.1,
-      "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.3322,
-      "rpm": 0.2796,
-      "apm": 0.0625,
-      "def_mult": 0.9905,
-      "proj_pts": 10.2,
-      "proj_reb": 8.4,
-      "proj_ast": 1.9,
+      "ppm": 0.4489,
+      "rpm": 0.0803,
+      "apm": 0.1423,
+      "def_mult": 0.9929,
+      "proj_pts": 13.6,
+      "proj_reb": 2.4,
+      "proj_ast": 4.3,
       "last5_pts": [
         13,
-        7,
-        10,
-        15,
-        7
-      ],
-      "last5_reb": [
-        8,
-        12,
-        3,
-        7,
-        10
-      ],
-      "last5_ast": [
-        6,
-        4,
-        2,
-        2,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 10.5,
-          "book": "draftkings",
-          "over": -122,
-          "under": -105
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1630217,
-      "matchup": "ORL @ CHA",
-      "player": "Desmond Bane",
-      "team": "ORL",
-      "opp": "CHA",
-      "base_min": 33.2,
-      "base_min_last5": 33.6,
-      "proj_min": 33.8,
-      "blowout_applied": false,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.6877,
-      "rpm": 0.0781,
-      "apm": 0.1021,
-      "def_mult": 0.9905,
-      "proj_pts": 23.0,
-      "proj_reb": 2.5,
-      "proj_ast": 3.4,
-      "last5_pts": [
-        19,
-        29,
         28,
-        30,
-        22
+        17,
+        14,
+        6
       ],
       "last5_reb": [
-        3,
-        2,
-        3,
-        2,
-        2
-      ],
-      "last5_ast": [
-        3,
-        6,
-        4,
-        2,
+        5,
+        0,
+        1,
+        0,
         4
       ],
-      "book_props": {
-        "PTS": {
-          "line": 19.5,
-          "book": "draftkings",
-          "over": -106,
-          "under": -121
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1630591,
-      "matchup": "ORL @ CHA",
-      "player": "Jalen Suggs",
-      "team": "ORL",
-      "opp": "CHA",
-      "base_min": 29.8,
-      "base_min_last5": 31.2,
-      "proj_min": 30.3,
-      "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.4965,
-      "rpm": 0.1901,
-      "apm": 0.1901,
-      "def_mult": 0.9905,
-      "proj_pts": 14.9,
-      "proj_reb": 5.5,
-      "proj_ast": 5.7,
-      "last5_pts": [
-        9,
-        8,
-        15,
-        22,
-        21
-      ],
-      "last5_reb": [
-        2,
-        7,
-        7,
-        2,
-        9
-      ],
       "last5_ast": [
         3,
         3,
-        9,
-        11,
-        3
+        2,
+        8,
+        1
       ],
       "book_props": {
         "PTS": {
           "line": 15.5,
+          "book": "draftkings",
+          "over": -124,
+          "under": -103
+        }
+      }
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1641709,
+      "matchup": "NOP @ DET",
+      "player": "Ausar Thompson",
+      "team": "DET",
+      "opp": "NOP",
+      "base_min": 29.6,
+      "base_min_last5": 29.0,
+      "proj_min": 29.9,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.3932,
+      "rpm": 0.3085,
+      "apm": 0.2034,
+      "def_mult": 0.9929,
+      "proj_pts": 11.7,
+      "proj_reb": 9.2,
+      "proj_ast": 6.0,
+      "last5_pts": [
+        10,
+        12,
+        7,
+        12,
+        12
+      ],
+      "last5_reb": [
+        15,
+        3,
+        8,
+        5,
+        8
+      ],
+      "last5_ast": [
+        9,
+        5,
+        2,
+        13,
+        7
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 11.5,
           "book": "draftkings",
           "over": -114,
           "under": -112
@@ -917,1459 +154,49 @@
       }
     },
     {
-      "game_idx": 1,
-      "player_id": 1641783,
-      "matchup": "ORL @ CHA",
-      "player": "Tristan da Silva",
-      "team": "ORL",
-      "opp": "CHA",
-      "base_min": 32.2,
-      "base_min_last5": 33.8,
-      "proj_min": 32.7,
-      "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.4403,
-      "rpm": 0.1195,
-      "apm": 0.0535,
-      "def_mult": 0.9905,
-      "proj_pts": 14.3,
-      "proj_reb": 3.8,
-      "proj_ast": 1.7,
-      "last5_pts": [
-        16,
-        17,
-        10,
-        13,
-        17
-      ],
-      "last5_reb": [
-        3,
-        3,
-        6,
-        4,
-        4
-      ],
-      "last5_ast": [
-        2,
-        0,
-        3,
-        2,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 12.5,
-          "book": "draftkings",
-          "over": -122,
-          "under": -105
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 202696,
-      "matchup": "ORL @ CHA",
-      "player": "Nikola Vucevic",
-      "team": "ORL",
-      "opp": "CHA",
-      "base_min": 24.7,
-      "base_min_last5": 27.2,
-      "proj_min": 25.1,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.3503,
-      "rpm": 0.3147,
-      "apm": 0.1168,
-      "def_mult": 0.9905,
-      "proj_pts": 8.7,
-      "proj_reb": 7.6,
-      "proj_ast": 2.9,
-      "last5_pts": [
-        2,
-        7,
-        16,
-        18,
-        3
-      ],
-      "last5_reb": [
-        7,
-        12,
-        8,
-        7,
-        9
-      ],
-      "last5_ast": [
-        4,
-        4,
-        1,
-        3,
-        6
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": 100,
-          "under": -127
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1629645,
-      "matchup": "ORL @ CHA",
-      "player": "Kevin Porter Jr.",
-      "team": "ORL",
-      "opp": "CHA",
-      "base_min": 19.9,
-      "base_min_last5": 17.2,
-      "proj_min": 20.2,
-      "blowout_applied": false,
-      "min_boost": 0.3,
-      "inj_status": "",
-      "ppm": 0.7111,
-      "rpm": 0.2167,
-      "apm": 0.1333,
-      "def_mult": 0.9905,
-      "proj_pts": 14.3,
-      "proj_reb": 4.2,
-      "proj_ast": 2.7,
-      "last5_pts": [
-        27,
-        3,
-        10,
-        12,
-        13
-      ],
-      "last5_reb": [
-        8,
-        2,
-        2,
-        3,
-        4
-      ],
-      "last5_ast": [
-        4,
-        0,
-        3,
-        2,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 10.5,
-          "book": "draftkings",
-          "over": -101,
-          "under": -127
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1641710,
-      "matchup": "ORL @ CHA",
-      "player": "Anthony Black",
-      "team": "ORL",
-      "opp": "CHA",
-      "base_min": 32.2,
-      "base_min_last5": 32.2,
-      "proj_min": 32.7,
-      "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.4226,
-      "rpm": 0.171,
-      "apm": 0.1645,
-      "def_mult": 0.9905,
-      "proj_pts": 13.7,
-      "proj_reb": 5.4,
-      "proj_ast": 5.3,
-      "last5_pts": [
-        20,
-        18,
-        19,
-        11,
-        4
-      ],
-      "last5_reb": [
-        7,
-        7,
-        3,
-        5,
-        5
-      ],
-      "last5_ast": [
-        5,
-        6,
-        3,
-        4,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 13.5,
-          "book": "draftkings",
-          "over": -125,
-          "under": -102
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1631217,
-      "matchup": "ORL @ CHA",
-      "player": "Moussa Diabate",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 23.6,
-      "base_min_last5": 24.8,
-      "proj_min": 23.6,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.3211,
-      "rpm": 0.3421,
-      "apm": 0.0737,
-      "def_mult": 0.9617,
-      "proj_pts": 7.3,
-      "proj_reb": 7.8,
-      "proj_ast": 1.7,
-      "last5_pts": [
-        3,
-        5,
-        7,
-        10,
-        10
-      ],
-      "last5_reb": [
-        7,
-        9,
-        4,
-        10,
-        16
-      ],
-      "last5_ast": [
-        4,
-        4,
-        0,
-        0,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 7.5,
-          "book": "draftkings",
-          "over": -137,
-          "under": 108
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1641706,
-      "matchup": "ORL @ CHA",
-      "player": "Brandon Miller",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 35.3,
-      "base_min_last5": 36.0,
-      "proj_min": 35.3,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.6303,
-      "rpm": 0.1697,
-      "apm": 0.1182,
-      "def_mult": 0.9617,
-      "proj_pts": 21.4,
-      "proj_reb": 5.8,
-      "proj_ast": 4.0,
-      "last5_pts": [
-        33,
-        19,
-        35,
-        14,
-        18
-      ],
-      "last5_reb": [
-        5,
-        5,
-        3,
-        5,
-        2
-      ],
-      "last5_ast": [
-        4,
-        7,
-        3,
-        3,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 21.5,
-          "book": "draftkings",
-          "over": -107,
-          "under": -119
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1629675,
-      "matchup": "ORL @ CHA",
-      "player": "Naz Reid",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 35.8,
-      "base_min_last5": 37.2,
-      "proj_min": 35.8,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.4828,
-      "rpm": 0.2759,
-      "apm": 0.0878,
-      "def_mult": 0.9617,
-      "proj_pts": 16.6,
-      "proj_reb": 9.5,
-      "proj_ast": 3.0,
-      "last5_pts": [
-        31,
-        23,
-        17,
-        28,
-        14
-      ],
-      "last5_reb": [
-        10,
-        9,
-        16,
-        8,
-        8
-      ],
-      "last5_ast": [
-        3,
-        4,
-        3,
-        3,
-        6
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 17.5,
-          "book": "draftkings",
-          "over": -105,
-          "under": -122
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1628960,
-      "matchup": "ORL @ CHA",
-      "player": "Grayson Allen",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 33.8,
-      "base_min_last5": 30.6,
-      "proj_min": 33.8,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.4797,
-      "rpm": 0.1033,
-      "apm": 0.0886,
-      "def_mult": 0.9617,
-      "proj_pts": 15.6,
-      "proj_reb": 3.4,
-      "proj_ast": 2.9,
-      "last5_pts": [
-        24,
-        0,
-        22,
-        8,
-        28
-      ],
-      "last5_reb": [
-        6,
-        1,
-        6,
-        4,
-        1
-      ],
-      "last5_ast": [
-        2,
-        1,
-        4,
-        2,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 14.5,
-          "book": "draftkings",
-          "over": -107,
-          "under": -119
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1629632,
-      "matchup": "ORL @ CHA",
-      "player": "Coby White",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 27.3,
-      "base_min_last5": 26.4,
-      "proj_min": 27.3,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.6768,
-      "rpm": 0.0859,
-      "apm": 0.1818,
-      "def_mult": 0.9617,
-      "proj_pts": 17.8,
-      "proj_reb": 2.3,
-      "proj_ast": 4.8,
-      "last5_pts": [
-        7,
-        18,
-        30,
-        21,
-        21
-      ],
-      "last5_reb": [
-        2,
-        0,
-        1,
-        5,
-        2
-      ],
-      "last5_ast": [
-        3,
-        4,
-        4,
-        2,
-        6
-      ]
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1629684,
-      "matchup": "ORL @ CHA",
-      "player": "Grant Williams",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 22.6,
-      "base_min_last5": 21.0,
-      "proj_min": 22.6,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.3972,
-      "rpm": 0.1028,
-      "apm": 0.0374,
-      "def_mult": 0.9617,
-      "proj_pts": 8.6,
-      "proj_reb": 2.2,
-      "proj_ast": 0.8,
-      "last5_pts": [
-        19,
-        3,
-        20,
-        0,
-        5
-      ],
-      "last5_reb": [
-        6,
-        3,
-        1,
-        1,
-        1
-      ],
-      "last5_ast": [
-        0,
-        1,
-        1,
-        0,
-        0
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 6.5,
-          "book": "draftkings",
-          "over": -120,
-          "under": -106
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1641750,
-      "matchup": "ORL @ CHA",
-      "player": "Ryan Kalkbrenner",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 24.2,
-      "base_min_last5": 25.6,
-      "proj_min": 24.2,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.2831,
-      "rpm": 0.2922,
-      "apm": 0.0822,
-      "def_mult": 0.9617,
-      "proj_pts": 6.6,
-      "proj_reb": 6.8,
-      "proj_ast": 1.9,
-      "last5_pts": [
-        6,
-        3,
-        7,
-        10,
-        4
-      ],
-      "last5_reb": [
-        4,
-        5,
-        9,
-        7,
-        6
-      ],
-      "last5_ast": [
-        1,
-        4,
-        6,
-        2,
-        0
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 4.5,
-          "book": "draftkings",
-          "over": 107,
-          "under": -136
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 203471,
-      "matchup": "ORL @ CHA",
-      "player": "Dennis Schroder",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 24.5,
-      "base_min_last5": 25.4,
-      "proj_min": 24.5,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.4167,
-      "rpm": 0.088,
-      "apm": 0.1806,
-      "def_mult": 0.9617,
-      "proj_pts": 9.8,
-      "proj_reb": 2.1,
-      "proj_ast": 4.3,
-      "last5_pts": [
-        17,
-        20,
-        19,
-        6,
-        2
-      ],
-      "last5_reb": [
-        2,
-        2,
-        3,
-        6,
-        0
-      ],
-      "last5_ast": [
-        7,
-        5,
-        4,
-        3,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 10.5,
-          "book": "draftkings",
-          "over": -116,
-          "under": -110
-        }
-      }
-    },
-    {
-      "game_idx": 1,
-      "player_id": 1643515,
-      "matchup": "ORL @ CHA",
-      "player": "Christian Anderson",
-      "team": "CHA",
-      "opp": "ORL",
-      "base_min": 20.8,
-      "base_min_last5": 20.2,
-      "proj_min": 20.8,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.4127,
-      "rpm": 0.1217,
-      "apm": 0.127,
-      "def_mult": 0.9617,
-      "proj_pts": 8.3,
-      "proj_reb": 2.4,
-      "proj_ast": 2.5,
-      "last5_pts": [
-        7,
-        6,
-        2,
-        7,
-        2
-      ],
-      "last5_reb": [
-        1,
-        1,
-        2,
-        4,
-        3
-      ],
-      "last5_ast": [
-        6,
-        1,
-        6,
-        2,
-        1
-      ]
-    },
-    {
-      "game_idx": 2,
-      "player_id": 203932,
-      "matchup": "LAC @ IND",
-      "player": "Aaron Gordon",
-      "team": "LAC",
-      "opp": "IND",
-      "base_min": 26.9,
-      "base_min_last5": 26.8,
-      "proj_min": 27.1,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.4032,
-      "rpm": 0.2204,
-      "apm": 0.129,
-      "def_mult": 0.9931,
-      "proj_pts": 10.9,
-      "proj_reb": 6.1,
-      "proj_ast": 3.5,
-      "last5_pts": [
-        13,
-        10,
-        19,
-        13,
-        8
-      ],
-      "last5_reb": [
-        7,
-        6,
-        4,
-        7,
-        8
-      ],
-      "last5_ast": [
-        7,
-        3,
-        5,
-        1,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 14.5,
-          "book": "draftkings",
-          "over": -103,
-          "under": -124
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1627783,
-      "matchup": "LAC @ IND",
-      "player": "Pascal Siakam",
-      "team": "IND",
-      "opp": "LAC",
-      "base_min": 31.2,
-      "base_min_last5": 33.4,
-      "proj_min": 31.4,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.6557,
-      "rpm": 0.1392,
-      "apm": 0.1062,
-      "def_mult": 1.0206,
-      "proj_pts": 21.0,
-      "proj_reb": 4.4,
-      "proj_ast": 3.4,
-      "last5_pts": [
-        20,
-        20,
-        22,
-        24,
-        18
-      ],
-      "last5_reb": [
-        5,
-        8,
-        5,
-        5,
-        1
-      ],
-      "last5_ast": [
-        8,
-        1,
-        2,
-        3,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 22.5,
-          "book": "draftkings",
-          "over": -104,
-          "under": -123
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1627826,
-      "matchup": "LAC @ IND",
-      "player": "Ivica Zubac",
-      "team": "IND",
-      "opp": "LAC",
-      "base_min": 28.2,
-      "base_min_last5": 28.0,
-      "proj_min": 28.4,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.5106,
-      "rpm": 0.4014,
-      "apm": 0.0634,
-      "def_mult": 1.0206,
-      "proj_pts": 14.8,
-      "proj_reb": 11.5,
-      "proj_ast": 1.8,
-      "last5_pts": [
-        13,
-        14,
-        13,
-        8,
-        16
-      ],
-      "last5_reb": [
-        11,
-        14,
-        8,
-        9,
-        13
-      ],
-      "last5_ast": [
-        2,
-        2,
-        1,
-        0,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 13.5,
-          "book": "draftkings",
-          "over": -107,
-          "under": -119
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1629614,
-      "matchup": "LAC @ IND",
-      "player": "Andrew Nembhard",
-      "team": "IND",
-      "opp": "LAC",
-      "base_min": 30.8,
+      "game_idx": 0,
+      "player_id": 1642450,
+      "matchup": "NOP @ DET",
+      "player": "Daniss Jenkins",
+      "team": "DET",
+      "opp": "NOP",
+      "base_min": 31.4,
       "base_min_last5": 30.8,
-      "proj_min": 31.0,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.278,
-      "rpm": 0.1086,
-      "apm": 0.2428,
-      "def_mult": 1.0206,
-      "proj_pts": 8.8,
-      "proj_reb": 3.4,
-      "proj_ast": 7.7,
-      "last5_pts": [
-        2,
-        10,
-        4,
-        12,
-        21
-      ],
-      "last5_reb": [
-        2,
-        4,
-        5,
-        2,
-        5
-      ],
-      "last5_ast": [
-        7,
-        6,
-        9,
-        9,
-        10
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 13.5,
-          "book": "draftkings",
-          "over": -109,
-          "under": -117
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1630174,
-      "matchup": "LAC @ IND",
-      "player": "Aaron Nesmith",
-      "team": "IND",
-      "opp": "LAC",
-      "base_min": 30.8,
-      "base_min_last5": 31.4,
-      "proj_min": 31.0,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.6318,
-      "rpm": 0.1047,
-      "apm": 0.0939,
-      "def_mult": 1.0206,
-      "proj_pts": 20.0,
-      "proj_reb": 3.3,
-      "proj_ast": 3.0,
-      "last5_pts": [
-        18,
-        24,
-        23,
-        16,
-        22
-      ],
-      "last5_reb": [
-        1,
-        3,
-        4,
-        4,
-        2
-      ],
-      "last5_ast": [
-        3,
-        2,
-        5,
-        2,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 14.5,
-          "book": "draftkings",
-          "over": -119,
-          "under": -107
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1630167,
-      "matchup": "LAC @ IND",
-      "player": "Obi Toppin",
-      "team": "IND",
-      "opp": "LAC",
-      "base_min": 20.6,
-      "base_min_last5": 20.0,
-      "proj_min": 20.7,
-      "blowout_applied": false,
-      "min_boost": 0.1,
-      "inj_status": "",
-      "ppm": 0.6135,
-      "rpm": 0.2077,
-      "apm": 0.0773,
-      "def_mult": 1.0206,
-      "proj_pts": 13.0,
-      "proj_reb": 4.4,
-      "proj_ast": 1.6,
-      "last5_pts": [
-        13,
-        6,
-        25,
-        12,
-        16
-      ],
-      "last5_reb": [
-        4,
-        2,
-        5,
-        5,
-        7
-      ],
-      "last5_ast": [
-        2,
-        1,
-        0,
-        3,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 10.5,
-          "book": "fanduel",
-          "over": 100,
-          "under": -128
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1626162,
-      "matchup": "LAC @ IND",
-      "player": "Kelly Oubre Jr.",
-      "team": "IND",
-      "opp": "LAC",
-      "base_min": 28.6,
-      "base_min_last5": 28.0,
-      "proj_min": 28.8,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.4862,
-      "rpm": 0.1448,
-      "apm": 0.0207,
-      "def_mult": 1.0206,
-      "proj_pts": 14.3,
-      "proj_reb": 4.2,
-      "proj_ast": 0.6,
-      "last5_pts": [
-        14,
-        18,
-        6,
-        11,
-        12
-      ],
-      "last5_reb": [
-        2,
-        8,
-        7,
-        3,
-        1
-      ],
-      "last5_ast": [
-        0,
-        0,
-        0,
-        0,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 13.5,
-          "book": "draftkings",
-          "over": -117,
-          "under": -109
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1627742,
-      "matchup": "LAC @ IND",
-      "player": "Brandon Ingram",
-      "team": "LAC",
-      "opp": "IND",
-      "base_min": 31.3,
-      "base_min_last5": 25.6,
-      "proj_min": 31.6,
-      "blowout_applied": false,
-      "min_boost": 0.3,
-      "inj_status": "",
-      "ppm": 0.5618,
-      "rpm": 0.1199,
-      "apm": 0.1124,
-      "def_mult": 0.9931,
-      "proj_pts": 17.6,
-      "proj_reb": 3.8,
-      "proj_ast": 3.5,
-      "last5_pts": [
-        19,
-        11,
-        6,
-        22,
-        5
-      ],
-      "last5_reb": [
-        1,
-        3,
-        3,
-        3,
-        4
-      ],
-      "last5_ast": [
-        0,
-        6,
-        0,
-        2,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 18.5,
-          "book": "draftkings",
-          "over": -112,
-          "under": -114
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 201572,
-      "matchup": "LAC @ IND",
-      "player": "Brook Lopez",
-      "team": "LAC",
-      "opp": "IND",
-      "base_min": 25.0,
-      "base_min_last5": 25.4,
-      "proj_min": 25.2,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.4527,
-      "rpm": 0.1728,
-      "apm": 0.0535,
-      "def_mult": 0.9931,
-      "proj_pts": 11.3,
-      "proj_reb": 4.4,
-      "proj_ast": 1.3,
-      "last5_pts": [
-        21,
-        14,
-        18,
-        12,
-        21
-      ],
-      "last5_reb": [
-        9,
-        2,
-        7,
-        0,
-        8
-      ],
-      "last5_ast": [
-        2,
-        0,
-        3,
-        1,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 10.5,
-          "book": "draftkings",
-          "over": -124,
-          "under": -103
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1629622,
-      "matchup": "LAC @ IND",
-      "player": "Max Strus",
-      "team": "LAC",
-      "opp": "IND",
-      "base_min": 27.3,
-      "base_min_last5": 29.2,
-      "proj_min": 27.5,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.3563,
-      "rpm": 0.2107,
-      "apm": 0.0843,
-      "def_mult": 0.9931,
-      "proj_pts": 9.7,
-      "proj_reb": 5.9,
-      "proj_ast": 2.3,
-      "last5_pts": [
-        11,
-        5,
-        18,
-        5,
-        25
-      ],
-      "last5_reb": [
-        9,
-        3,
-        12,
-        4,
-        5
-      ],
-      "last5_ast": [
-        4,
-        2,
-        4,
-        1,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 8.5,
-          "book": "fanduel",
-          "over": -102,
-          "under": -125
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1642920,
-      "matchup": "LAC @ IND",
-      "player": "Kobe Sanders",
-      "team": "LAC",
-      "opp": "IND",
-      "base_min": 23.2,
-      "base_min_last5": 24.2,
-      "proj_min": 23.4,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.3738,
-      "rpm": 0.0874,
-      "apm": 0.0485,
-      "def_mult": 0.9931,
-      "proj_pts": 8.7,
-      "proj_reb": 2.1,
-      "proj_ast": 1.1,
-      "last5_pts": [
-        15,
-        4,
-        16,
-        4,
-        9
-      ],
-      "last5_reb": [
-        1,
-        2,
-        4,
-        1,
-        0
-      ],
-      "last5_ast": [
-        1,
-        2,
-        0,
-        2,
-        2
-      ]
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1643413,
-      "matchup": "LAC @ IND",
-      "player": "Keaton Wagler",
-      "team": "LAC",
-      "opp": "IND",
-      "base_min": 23.1,
-      "base_min_last5": 24.8,
-      "proj_min": 23.3,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.51,
-      "rpm": 0.175,
-      "apm": 0.09,
-      "def_mult": 0.9931,
-      "proj_pts": 11.8,
-      "proj_reb": 4.1,
-      "proj_ast": 2.1,
-      "last5_pts": [
-        19,
-        7,
-        7,
-        9,
-        20
-      ],
-      "last5_reb": [
-        5,
-        4,
-        5,
-        3,
-        4
-      ],
-      "last5_ast": [
-        5,
-        1,
-        2,
-        2,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 14.5,
-          "book": "draftkings",
-          "over": -119,
-          "under": -107
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1642394,
-      "matchup": "LAC @ IND",
-      "player": "Baba Miller",
-      "team": "LAC",
-      "opp": "IND",
-      "base_min": 25.3,
-      "base_min_last5": 27.4,
-      "proj_min": 25.5,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.4192,
-      "rpm": 0.2335,
-      "apm": 0.0838,
-      "def_mult": 0.9931,
-      "proj_pts": 10.6,
-      "proj_reb": 6.0,
-      "proj_ast": 2.1,
-      "last5_pts": [
-        10,
-        11,
-        7,
-        15,
-        7
-      ],
-      "last5_reb": [
-        10,
-        6,
-        5,
-        9,
-        5
-      ],
-      "last5_ast": [
-        0,
-        3,
-        4,
-        3,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -129,
-          "under": 101
-        }
-      }
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1629618,
-      "matchup": "LAC @ IND",
-      "player": "Jalen Pickett",
-      "team": "LAC",
-      "opp": "IND",
-      "base_min": 20.2,
-      "base_min_last5": 19.6,
-      "proj_min": 20.4,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.3265,
-      "rpm": 0.0714,
-      "apm": 0.2347,
-      "def_mult": 0.9931,
-      "proj_pts": 6.6,
-      "proj_reb": 1.5,
-      "proj_ast": 4.7,
-      "last5_pts": [
-        6,
-        7,
-        6,
-        5,
-        8
-      ],
-      "last5_reb": [
-        3,
-        3,
-        0,
-        0,
-        1
-      ],
-      "last5_ast": [
-        3,
-        7,
-        5,
-        5,
-        3
-      ]
-    },
-    {
-      "game_idx": 2,
-      "player_id": 1631104,
-      "matchup": "LAC @ IND",
-      "player": "Blake Wesley",
-      "team": "IND",
-      "opp": "LAC",
-      "base_min": 19.0,
-      "base_min_last5": 19.0,
-      "proj_min": 19.1,
-      "blowout_applied": false,
-      "min_boost": 0.1,
-      "inj_status": "",
-      "ppm": 0.2,
-      "rpm": 0.1053,
-      "apm": 0.1474,
-      "def_mult": 1.0206,
-      "proj_pts": 3.9,
-      "proj_reb": 2.0,
-      "proj_ast": 2.9,
-      "last5_pts": [
-        2,
-        5,
-        2,
-        3,
-        7
-      ],
-      "last5_reb": [
-        1,
-        0,
-        5,
-        3,
-        1
-      ],
-      "last5_ast": [
-        1,
-        0,
-        6,
-        6,
-        1
-      ]
-    },
-    {
-      "game_idx": 3,
-      "player_id": 203507,
-      "matchup": "MIA @ DAL",
-      "player": "Giannis Antetokounmpo",
-      "team": "MIA",
-      "opp": "DAL",
-      "base_min": 30.8,
-      "base_min_last5": 30.0,
-      "proj_min": 30.8,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.7994,
-      "rpm": 0.3657,
-      "apm": 0.1683,
-      "def_mult": 1.0036,
-      "proj_pts": 24.7,
-      "proj_reb": 11.3,
-      "proj_ast": 5.2,
-      "last5_pts": [
-        27,
-        21,
-        28,
-        24,
-        33
-      ],
-      "last5_reb": [
-        10,
-        7,
-        9,
-        9,
-        10
-      ],
-      "last5_ast": [
-        5,
-        1,
-        3,
-        4,
-        6
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 26.5,
-          "book": "draftkings",
-          "over": -112,
-          "under": -114
-        }
-      }
-    },
-    {
-      "game_idx": 3,
-      "player_id": 1628389,
-      "matchup": "MIA @ DAL",
-      "player": "Bam Adebayo",
-      "team": "MIA",
-      "opp": "DAL",
-      "base_min": 31.7,
-      "base_min_last5": 31.2,
       "proj_min": 31.7,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.3,
       "inj_status": "",
-      "ppm": 0.6364,
-      "rpm": 0.2915,
-      "apm": 0.0972,
-      "def_mult": 1.0036,
-      "proj_pts": 20.2,
-      "proj_reb": 9.3,
-      "proj_ast": 3.1,
+      "ppm": 0.5205,
+      "rpm": 0.0789,
+      "apm": 0.1735,
+      "def_mult": 0.9929,
+      "proj_pts": 16.4,
+      "proj_reb": 2.5,
+      "proj_ast": 5.5,
       "last5_pts": [
-        26,
+        9,
+        9,
         10,
-        4,
-        24,
-        30
+        21,
+        23
       ],
       "last5_reb": [
-        10,
-        7,
-        6,
-        8,
-        15
+        0,
+        4,
+        4,
+        5,
+        1
       ],
       "last5_ast": [
+        5,
+        13,
+        4,
         6,
-        2,
-        7,
-        0,
-        2
+        4
       ],
       "book_props": {
         "PTS": {
-          "line": 18.5,
+          "line": 14.5,
           "book": "draftkings",
           "over": -115,
           "under": -111
@@ -2377,43 +204,427 @@
       }
     },
     {
-      "game_idx": 3,
-      "player_id": 202691,
-      "matchup": "MIA @ DAL",
-      "player": "Klay Thompson",
-      "team": "MIA",
-      "opp": "DAL",
-      "base_min": 23.8,
-      "base_min_last5": 24.2,
-      "proj_min": 23.8,
+      "game_idx": 0,
+      "player_id": 1642449,
+      "matchup": "NOP @ DET",
+      "player": "Tolu Smith",
+      "team": "DET",
+      "opp": "NOP",
+      "base_min": 19.3,
+      "base_min_last5": 18.8,
+      "proj_min": 19.5,
       "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.5226,
-      "rpm": 0.0947,
-      "apm": 0.07,
-      "def_mult": 1.0036,
-      "proj_pts": 12.5,
-      "proj_reb": 2.3,
-      "proj_ast": 1.7,
+      "min_boost": 0.2,
+      "inj_status": "Day-To-Day",
+      "ppm": 0.2878,
+      "rpm": 0.3597,
+      "apm": 0.0647,
+      "def_mult": 0.9929,
+      "proj_pts": 5.6,
+      "proj_reb": 7.0,
+      "proj_ast": 1.3,
       "last5_pts": [
-        16,
+        8,
         2,
-        14,
-        18,
-        11
+        9,
+        0,
+        4
       ],
       "last5_reb": [
-        1,
-        2,
+        9,
         3,
-        1,
-        2
+        5,
+        6,
+        9
       ],
       "last5_ast": [
         0,
+        1,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1628989,
+      "matchup": "NOP @ DET",
+      "player": "Kevin Huerter",
+      "team": "DET",
+      "opp": "NOP",
+      "base_min": 27.8,
+      "base_min_last5": 28.0,
+      "proj_min": 28.0,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.4244,
+      "rpm": 0.1144,
+      "apm": 0.1439,
+      "def_mult": 0.9929,
+      "proj_pts": 11.8,
+      "proj_reb": 3.2,
+      "proj_ast": 4.0,
+      "last5_pts": [
+        19,
+        7,
+        12,
+        8,
+        15
+      ],
+      "last5_reb": [
+        6,
+        1,
+        5,
+        3,
+        2
+      ],
+      "last5_ast": [
+        4,
+        3,
+        7,
+        2,
+        6
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 10.5,
+          "book": "draftkings",
+          "over": -105,
+          "under": -122
+        }
+      }
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1629008,
+      "matchup": "NOP @ DET",
+      "player": "Michael Porter Jr.",
+      "team": "NOP",
+      "opp": "DET",
+      "base_min": 30.2,
+      "base_min_last5": 29.2,
+      "proj_min": 30.5,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "Day-To-Day",
+      "ppm": 0.5174,
+      "rpm": 0.2271,
+      "apm": 0.0662,
+      "def_mult": 1.0158,
+      "proj_pts": 16.0,
+      "proj_reb": 6.9,
+      "proj_ast": 2.0,
+      "last5_pts": [
+        10,
+        19,
+        11,
+        11,
+        12
+      ],
+      "last5_reb": [
+        0,
+        9,
+        9,
+        10,
+        11
+      ],
+      "last5_ast": [
+        2,
+        3,
+        1,
+        4,
+        3
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 16.5,
+          "book": "draftkings",
+          "over": -105,
+          "under": -122
+        }
+      }
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1629627,
+      "matchup": "NOP @ DET",
+      "player": "Zion Williamson",
+      "team": "NOP",
+      "opp": "DET",
+      "base_min": 34.7,
+      "base_min_last5": 34.8,
+      "proj_min": 35.0,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.6038,
+      "rpm": 0.1195,
+      "apm": 0.0818,
+      "def_mult": 1.0158,
+      "proj_pts": 21.5,
+      "proj_reb": 4.2,
+      "proj_ast": 2.9,
+      "last5_pts": [
+        12,
+        29,
+        8,
+        17,
+        20
+      ],
+      "last5_reb": [
+        3,
+        4,
+        3,
+        4,
+        6
+      ],
+      "last5_ast": [
+        2,
+        4,
+        0,
+        3,
+        3
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 22.5,
+          "book": "draftkings",
+          "over": -106,
+          "under": -120
+        }
+      }
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1630224,
+      "matchup": "NOP @ DET",
+      "player": "Jalen Green",
+      "team": "NOP",
+      "opp": "DET",
+      "base_min": 29.1,
+      "base_min_last5": 29.4,
+      "proj_min": 29.4,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.5152,
+      "rpm": 0.1044,
+      "apm": 0.1077,
+      "def_mult": 1.0158,
+      "proj_pts": 15.4,
+      "proj_reb": 3.0,
+      "proj_ast": 3.2,
+      "last5_pts": [
+        14,
+        11,
+        19,
+        16,
+        15
+      ],
+      "last5_reb": [
+        1,
+        1,
+        0,
+        4,
+        5
+      ],
+      "last5_ast": [
+        1,
+        0,
+        1,
+        5,
+        5
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 15.5,
+          "book": "draftkings",
+          "over": -118,
+          "under": -108
+        }
+      }
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1642847,
+      "matchup": "NOP @ DET",
+      "player": "Jeremiah Fears",
+      "team": "NOP",
+      "opp": "DET",
+      "base_min": 32.4,
+      "base_min_last5": 34.6,
+      "proj_min": 32.7,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.4185,
+      "rpm": 0.1278,
+      "apm": 0.1406,
+      "def_mult": 1.0158,
+      "proj_pts": 13.9,
+      "proj_reb": 4.2,
+      "proj_ast": 4.7,
+      "last5_pts": [
+        14,
+        15,
+        24,
+        16,
+        12
+      ],
+      "last5_reb": [
+        4,
+        5,
+        5,
+        3,
+        3
+      ],
+      "last5_ast": [
+        6,
+        4,
+        6,
+        5,
+        2
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 14.5,
+          "book": "draftkings",
+          "over": -125,
+          "under": -102
+        }
+      }
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1630529,
+      "matchup": "NOP @ DET",
+      "player": "Herbert Jones",
+      "team": "NOP",
+      "opp": "DET",
+      "base_min": 20.2,
+      "base_min_last5": 15.6,
+      "proj_min": 20.4,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.19,
+      "rpm": 0.09,
+      "apm": 0.03,
+      "def_mult": 1.0158,
+      "proj_pts": 3.9,
+      "proj_reb": 1.8,
+      "proj_ast": 0.6,
+      "last5_pts": [
+        4,
+        3,
+        5,
+        3,
+        0
+      ],
+      "last5_reb": [
+        5,
+        0,
         2,
         1,
+        0
+      ],
+      "last5_ast": [
+        0,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1642852,
+      "matchup": "NOP @ DET",
+      "player": "Derik Queen",
+      "team": "NOP",
+      "opp": "DET",
+      "base_min": 20.1,
+      "base_min_last5": 20.0,
+      "proj_min": 20.3,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.3952,
+      "rpm": 0.3143,
+      "apm": 0.1238,
+      "def_mult": 1.0158,
+      "proj_pts": 8.1,
+      "proj_reb": 6.3,
+      "proj_ast": 2.5,
+      "last5_pts": [
+        6,
+        8,
+        7,
+        2,
+        8
+      ],
+      "last5_reb": [
+        9,
+        5,
+        6,
+        4,
+        10
+      ],
+      "last5_ast": [
+        5,
+        2,
+        3,
+        3,
+        1
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 8.5,
+          "book": "draftkings",
+          "over": -128,
+          "under": 101
+        }
+      }
+    },
+    {
+      "game_idx": 0,
+      "player_id": 1630194,
+      "matchup": "NOP @ DET",
+      "player": "Paul Reed",
+      "team": "DET",
+      "opp": "NOP",
+      "base_min": 21.0,
+      "base_min_last5": 20.4,
+      "proj_min": 21.2,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.4804,
+      "rpm": 0.3529,
+      "apm": 0.0686,
+      "def_mult": 0.9929,
+      "proj_pts": 10.1,
+      "proj_reb": 7.4,
+      "proj_ast": 1.4,
+      "last5_pts": [
+        15,
+        8,
+        10,
+        12,
+        4
+      ],
+      "last5_reb": [
+        11,
+        5,
+        7,
+        8,
+        5
+      ],
+      "last5_ast": [
+        1,
+        3,
+        0,
         2,
         1
       ],
@@ -2421,305 +632,247 @@
         "PTS": {
           "line": 12.5,
           "book": "draftkings",
-          "over": -124,
-          "under": -103
+          "over": 101,
+          "under": -129
         }
       }
     },
     {
-      "game_idx": 3,
-      "player_id": 1630558,
-      "matchup": "MIA @ DAL",
-      "player": "Davion Mitchell",
-      "team": "MIA",
-      "opp": "DAL",
-      "base_min": 31.8,
-      "base_min_last5": 30.8,
-      "proj_min": 31.8,
+      "game_idx": 1,
+      "player_id": 203076,
+      "matchup": "WAS @ TOR",
+      "player": "Anthony Davis",
+      "team": "WAS",
+      "opp": "TOR",
+      "base_min": 31.0,
+      "base_min_last5": 34.6,
+      "proj_min": 31.7,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.7,
       "inj_status": "",
-      "ppm": 0.3385,
-      "rpm": 0.0901,
-      "apm": 0.2453,
-      "def_mult": 1.0036,
-      "proj_pts": 10.8,
-      "proj_reb": 2.9,
-      "proj_ast": 7.8,
+      "ppm": 0.6475,
+      "rpm": 0.3885,
+      "apm": 0.0755,
+      "def_mult": 1.0046,
+      "proj_pts": 20.6,
+      "proj_reb": 12.3,
+      "proj_ast": 2.4,
       "last5_pts": [
-        11,
-        4,
-        12,
-        14,
-        9
+        22,
+        15,
+        23,
+        31,
+        25
       ],
       "last5_reb": [
-        2,
-        3,
-        2,
-        3,
-        3
-      ],
-      "last5_ast": [
-        6,
-        2,
-        9,
-        9,
-        9
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 12.5,
-          "book": "draftkings",
-          "over": -103,
-          "under": -123
-        }
-      }
-    },
-    {
-      "game_idx": 3,
-      "player_id": 1641796,
-      "matchup": "MIA @ DAL",
-      "player": "Pelle Larsson",
-      "team": "MIA",
-      "opp": "DAL",
-      "base_min": 25.8,
-      "base_min_last5": 26.0,
-      "proj_min": 25.8,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.4248,
-      "rpm": 0.1316,
-      "apm": 0.0827,
-      "def_mult": 1.0036,
-      "proj_pts": 11.0,
-      "proj_reb": 3.4,
-      "proj_ast": 2.1,
-      "last5_pts": [
-        13,
-        4,
-        11,
-        20,
-        8
-      ],
-      "last5_reb": [
-        4,
-        1,
-        0,
         10,
-        4
+        16,
+        9,
+        19,
+        13
       ],
       "last5_ast": [
-        2,
-        0,
+        1,
+        1,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "game_idx": 1,
+      "player_id": 1643407,
+      "matchup": "WAS @ TOR",
+      "player": "AJ Dybantsa",
+      "team": "WAS",
+      "opp": "TOR",
+      "base_min": 34.0,
+      "base_min_last5": 34.2,
+      "proj_min": 34.8,
+      "blowout_applied": false,
+      "min_boost": 0.8,
+      "inj_status": "",
+      "ppm": 0.4898,
+      "rpm": 0.1808,
+      "apm": 0.105,
+      "def_mult": 1.0046,
+      "proj_pts": 17.1,
+      "proj_reb": 6.3,
+      "proj_ast": 3.7,
+      "last5_pts": [
+        12,
+        25,
+        18,
+        23,
+        10
+      ],
+      "last5_reb": [
         4,
-        2,
-        0
+        3,
+        5,
+        6,
+        9
+      ],
+      "last5_ast": [
+        3,
+        5,
+        4,
+        5,
+        6
       ],
       "book_props": {
         "PTS": {
-          "line": 9.5,
+          "line": 20.5,
           "book": "draftkings",
-          "over": -113,
-          "under": -113
+          "over": -101,
+          "under": -126
         }
       }
     },
     {
-      "game_idx": 3,
-      "player_id": 203952,
-      "matchup": "MIA @ DAL",
-      "player": "Andrew Wiggins",
-      "team": "MIA",
-      "opp": "DAL",
-      "base_min": 20.4,
-      "base_min_last5": 19.8,
-      "proj_min": 20.4,
+      "game_idx": 1,
+      "player_id": 1642259,
+      "matchup": "WAS @ TOR",
+      "player": "Alex Sarr",
+      "team": "WAS",
+      "opp": "TOR",
+      "base_min": 29.1,
+      "base_min_last5": 29.8,
+      "proj_min": 29.8,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.7,
       "inj_status": "",
-      "ppm": 0.3631,
-      "rpm": 0.1117,
-      "apm": 0.0503,
-      "def_mult": 1.0036,
-      "proj_pts": 7.4,
-      "proj_reb": 2.3,
-      "proj_ast": 1.0,
+      "ppm": 0.4276,
+      "rpm": 0.2049,
+      "apm": 0.0601,
+      "def_mult": 1.0046,
+      "proj_pts": 12.8,
+      "proj_reb": 6.1,
+      "proj_ast": 1.8,
       "last5_pts": [
-        8,
+        6,
+        24,
         9,
-        7,
-        5,
-        3
+        12,
+        11
       ],
       "last5_reb": [
-        2,
-        3,
+        4,
+        10,
+        4,
+        5,
+        9
+      ],
+      "last5_ast": [
         1,
+        0,
+        2,
         1,
         2
       ],
-      "last5_ast": [
-        0,
-        0,
-        1,
-        3,
-        0
-      ],
       "book_props": {
         "PTS": {
-          "line": 7.5,
+          "line": 14.5,
           "book": "draftkings",
-          "over": -107,
-          "under": -120
+          "over": 100,
+          "under": -127
         }
       }
     },
     {
-      "game_idx": 3,
-      "player_id": 1643553,
-      "matchup": "MIA @ DAL",
-      "player": "Ryan Conwell",
-      "team": "MIA",
-      "opp": "DAL",
-      "base_min": 20.5,
-      "base_min_last5": 19.2,
-      "proj_min": 20.5,
+      "game_idx": 1,
+      "player_id": 1629027,
+      "matchup": "WAS @ TOR",
+      "player": "Trae Young",
+      "team": "WAS",
+      "opp": "TOR",
+      "base_min": 34.0,
+      "base_min_last5": 34.4,
+      "proj_min": 34.8,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.8,
       "inj_status": "",
-      "ppm": 0.4476,
-      "rpm": 0.0524,
-      "apm": 0.081,
-      "def_mult": 1.0036,
-      "proj_pts": 9.2,
-      "proj_reb": 1.1,
-      "proj_ast": 1.7,
+      "ppm": 0.5251,
+      "rpm": 0.0973,
+      "apm": 0.2743,
+      "def_mult": 1.0046,
+      "proj_pts": 18.3,
+      "proj_reb": 3.4,
+      "proj_ast": 9.6,
       "last5_pts": [
-        9,
+        24,
+        13,
+        19,
+        12,
+        21
+      ],
+      "last5_reb": [
+        5,
+        5,
         3,
-        8,
-        3,
+        4,
         3
+      ],
+      "last5_ast": [
+        13,
+        10,
+        6,
+        11,
+        9
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 19.5,
+          "book": "draftkings",
+          "over": -111,
+          "under": -115
+        }
+      }
+    },
+    {
+      "game_idx": 1,
+      "player_id": 1641731,
+      "matchup": "WAS @ TOR",
+      "player": "Bilal Coulibaly",
+      "team": "WAS",
+      "opp": "TOR",
+      "base_min": 21.0,
+      "base_min_last5": 21.4,
+      "proj_min": 21.5,
+      "blowout_applied": false,
+      "min_boost": 0.5,
+      "inj_status": "",
+      "ppm": 0.2452,
+      "rpm": 0.1154,
+      "apm": 0.0577,
+      "def_mult": 1.0046,
+      "proj_pts": 5.3,
+      "proj_reb": 2.5,
+      "proj_ast": 1.2,
+      "last5_pts": [
+        2,
+        0,
+        15,
+        8,
+        2
       ],
       "last5_reb": [
         1,
+        1,
+        6,
         2,
-        1,
-        1,
-        0
+        2
       ],
       "last5_ast": [
         2,
         4,
+        2,
         0,
-        4,
-        0
+        1
       ],
       "book_props": {
         "PTS": {
           "line": 8.5,
-          "book": "draftkings",
-          "over": 104,
-          "under": -133
-        }
-      }
-    },
-    {
-      "game_idx": 3,
-      "player_id": 1629655,
-      "matchup": "MIA @ DAL",
-      "player": "Daniel Gafford",
-      "team": "DAL",
-      "opp": "MIA",
-      "base_min": 30.7,
-      "base_min_last5": 29.6,
-      "proj_min": 31.2,
-      "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.477,
-      "rpm": 0.2829,
-      "apm": 0.0691,
-      "def_mult": 1.0241,
-      "proj_pts": 15.3,
-      "proj_reb": 8.9,
-      "proj_ast": 2.2,
-      "last5_pts": [
-        11,
-        12,
-        13,
-        7,
-        18
-      ],
-      "last5_reb": [
-        7,
-        7,
-        13,
-        5,
-        8
-      ],
-      "last5_ast": [
-        0,
-        5,
-        6,
-        0,
-        0
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 11.5,
-          "book": "draftkings",
-          "over": -126,
-          "under": -101
-        }
-      }
-    },
-    {
-      "game_idx": 3,
-      "player_id": 1642843,
-      "matchup": "MIA @ DAL",
-      "player": "Cooper Flagg",
-      "team": "DAL",
-      "opp": "MIA",
-      "base_min": 38.2,
-      "base_min_last5": 37.4,
-      "proj_min": 38.2,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.8776,
-      "rpm": 0.2057,
-      "apm": 0.2865,
-      "def_mult": 1.0241,
-      "proj_pts": 34.3,
-      "proj_reb": 7.9,
-      "proj_ast": 11.2,
-      "last5_pts": [
-        41,
-        39,
-        29,
-        48,
-        19
-      ],
-      "last5_reb": [
-        7,
-        7,
-        8,
-        7,
-        13
-      ],
-      "last5_ast": [
-        15,
-        15,
-        7,
-        8,
-        13
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 30.5,
           "book": "draftkings",
           "over": -104,
           "under": -123
@@ -2727,249 +880,149 @@
       }
     },
     {
-      "game_idx": 3,
-      "player_id": 1642258,
-      "matchup": "MIA @ DAL",
-      "player": "Zaccharie Risacher",
-      "team": "DAL",
-      "opp": "MIA",
-      "base_min": 26.3,
-      "base_min_last5": 27.8,
-      "proj_min": 26.8,
-      "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.4348,
-      "rpm": 0.1225,
-      "apm": 0.0395,
-      "def_mult": 1.0241,
-      "proj_pts": 11.9,
-      "proj_reb": 3.3,
-      "proj_ast": 1.1,
-      "last5_pts": [
-        3,
-        14,
-        20,
-        15,
-        12
-      ],
-      "last5_reb": [
-        2,
-        7,
-        2,
-        5,
-        3
-      ],
-      "last5_ast": [
-        1,
-        0,
-        2,
-        2,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 11.5,
-          "book": "draftkings",
-          "over": -126,
-          "under": -101
-        }
-      }
-    },
-    {
-      "game_idx": 3,
-      "player_id": 1630230,
-      "matchup": "MIA @ DAL",
-      "player": "Naji Marshall",
-      "team": "DAL",
-      "opp": "MIA",
-      "base_min": 19.3,
-      "base_min_last5": 20.8,
-      "proj_min": 19.6,
+      "game_idx": 1,
+      "player_id": 1629628,
+      "matchup": "WAS @ TOR",
+      "player": "RJ Barrett",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 33.9,
+      "base_min_last5": 34.4,
+      "proj_min": 34.2,
       "blowout_applied": false,
       "min_boost": 0.3,
       "inj_status": "",
-      "ppm": 0.4699,
-      "rpm": 0.1205,
-      "apm": 0.0663,
-      "def_mult": 1.0241,
-      "proj_pts": 9.4,
-      "proj_reb": 2.4,
-      "proj_ast": 1.3,
+      "ppm": 0.5676,
+      "rpm": 0.1588,
+      "apm": 0.1216,
+      "def_mult": 1.0006,
+      "proj_pts": 19.4,
+      "proj_reb": 5.4,
+      "proj_ast": 4.2,
       "last5_pts": [
-        10,
-        3,
-        10,
-        15,
-        24
+        27,
+        28,
+        19,
+        9,
+        16
       ],
       "last5_reb": [
-        1,
-        0,
-        5,
         4,
-        0
-      ],
-      "last5_ast": [
-        1,
-        1,
-        2,
-        1,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 8.5,
-          "book": "draftkings",
-          "over": -109,
-          "under": -117
-        }
-      }
-    },
-    {
-      "game_idx": 3,
-      "player_id": 1630583,
-      "matchup": "MIA @ DAL",
-      "player": "Santi Aldama",
-      "team": "DAL",
-      "opp": "MIA",
-      "base_min": 24.1,
-      "base_min_last5": 26.6,
-      "proj_min": 24.5,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.3853,
-      "rpm": 0.2018,
-      "apm": 0.1055,
-      "def_mult": 1.0241,
-      "proj_pts": 9.7,
-      "proj_reb": 5.0,
-      "proj_ast": 2.6,
-      "last5_pts": [
-        18,
-        2,
-        6,
-        7,
-        23
-      ],
-      "last5_reb": [
+        9,
         3,
         5,
-        3,
-        8,
         9
       ],
       "last5_ast": [
-        2,
-        2,
+        5,
+        5,
         3,
-        4,
-        5
+        3,
+        4
       ],
       "book_props": {
         "PTS": {
-          "line": 10.5,
+          "line": 22.5,
           "book": "draftkings",
-          "over": -113,
-          "under": -112
+          "over": -111,
+          "under": -114
         }
       }
     },
     {
-      "game_idx": 3,
-      "player_id": 1643516,
-      "matchup": "MIA @ DAL",
-      "player": "Morez Johnson Jr.",
-      "team": "DAL",
-      "opp": "MIA",
-      "base_min": 28.8,
-      "base_min_last5": 27.4,
-      "proj_min": 29.3,
+      "game_idx": 1,
+      "player_id": 1627751,
+      "matchup": "WAS @ TOR",
+      "player": "Jakob Poeltl",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 25.8,
+      "base_min_last5": 25.4,
+      "proj_min": 26.0,
       "blowout_applied": false,
-      "min_boost": 0.5,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.3898,
-      "rpm": 0.2669,
-      "apm": 0.0763,
-      "def_mult": 1.0241,
-      "proj_pts": 11.7,
-      "proj_reb": 7.9,
-      "proj_ast": 2.3,
+      "ppm": 0.4973,
+      "rpm": 0.2732,
+      "apm": 0.0328,
+      "def_mult": 1.0006,
+      "proj_pts": 12.9,
+      "proj_reb": 7.1,
+      "proj_ast": 0.9,
       "last5_pts": [
+        20,
+        5,
         8,
-        14,
-        16,
-        14,
-        3
+        24,
+        10
       ],
       "last5_reb": [
-        10,
-        5,
-        13,
         9,
-        2
-      ],
-      "last5_ast": [
-        2,
-        2,
-        2,
+        9,
         5,
+        4,
         1
       ],
+      "last5_ast": [
+        4,
+        0,
+        0,
+        1,
+        0
+      ],
       "book_props": {
         "PTS": {
-          "line": 10.5,
+          "line": 12.5,
           "book": "draftkings",
-          "over": -117,
-          "under": -109
+          "over": -110,
+          "under": -115
         }
       }
     },
     {
-      "game_idx": 3,
-      "player_id": 1628997,
-      "matchup": "MIA @ DAL",
-      "player": "Caleb Martin",
-      "team": "DAL",
-      "opp": "MIA",
-      "base_min": 28.5,
-      "base_min_last5": 28.0,
-      "proj_min": 29.0,
+      "game_idx": 1,
+      "player_id": 1630193,
+      "matchup": "WAS @ TOR",
+      "player": "Immanuel Quickley",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 31.0,
+      "base_min_last5": 30.0,
+      "proj_min": 31.2,
       "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.3909,
-      "rpm": 0.1182,
-      "apm": 0.1091,
-      "def_mult": 1.0241,
-      "proj_pts": 11.6,
-      "proj_reb": 3.4,
-      "proj_ast": 3.2,
+      "min_boost": 0.2,
+      "inj_status": "Day-To-Day",
+      "ppm": 0.6139,
+      "rpm": 0.1266,
+      "apm": 0.2184,
+      "def_mult": 1.0006,
+      "proj_pts": 19.2,
+      "proj_reb": 3.9,
+      "proj_ast": 6.8,
       "last5_pts": [
-        13,
-        26,
-        16,
-        7,
-        2
+        23,
+        17,
+        12,
+        40,
+        18
       ],
       "last5_reb": [
         4,
-        6,
-        1,
+        5,
+        4,
         3,
-        3
+        1
       ],
       "last5_ast": [
-        3,
-        0,
+        10,
+        6,
         4,
-        5,
-        3
+        6,
+        7
       ],
       "book_props": {
         "PTS": {
-          "line": 9.5,
+          "line": 19.5,
           "book": "draftkings",
           "over": -108,
           "under": -118
@@ -2977,591 +1030,49 @@
       }
     },
     {
-      "game_idx": 4,
-      "player_id": 1630577,
-      "matchup": "SAS @ MEM",
-      "player": "Julian Champagnie",
-      "team": "SAS",
-      "opp": "MEM",
-      "base_min": 30.9,
-      "base_min_last5": 31.6,
-      "proj_min": 31.3,
+      "game_idx": 1,
+      "player_id": 1642266,
+      "matchup": "WAS @ TOR",
+      "player": "Ja'Kobe Walter",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 29.3,
+      "base_min_last5": 28.4,
+      "proj_min": 29.5,
       "blowout_applied": false,
-      "min_boost": 0.4,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.3013,
-      "rpm": 0.1923,
-      "apm": 0.0577,
-      "def_mult": 0.9811,
-      "proj_pts": 9.2,
-      "proj_reb": 6.0,
-      "proj_ast": 1.8,
+      "ppm": 0.316,
+      "rpm": 0.1042,
+      "apm": 0.0651,
+      "def_mult": 1.0006,
+      "proj_pts": 9.3,
+      "proj_reb": 3.1,
+      "proj_ast": 1.9,
       "last5_pts": [
-        11,
-        7,
-        11,
-        8,
-        24
+        9,
+        5,
+        5,
+        5,
+        17
       ],
       "last5_reb": [
-        8,
+        1,
+        1,
+        0,
         5,
-        6,
-        7,
-        9
+        3
       ],
       "last5_ast": [
+        0,
+        3,
+        0,
         2,
-        2,
-        2,
-        4,
-        1
+        2
       ],
       "book_props": {
         "PTS": {
           "line": 10.5,
-          "book": "draftkings",
-          "over": -124,
-          "under": -103
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1641705,
-      "matchup": "SAS @ MEM",
-      "player": "Victor Wembanyama",
-      "team": "SAS",
-      "opp": "MEM",
-      "base_min": 34.2,
-      "base_min_last5": 33.0,
-      "proj_min": 34.6,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.9768,
-      "rpm": 0.3826,
-      "apm": 0.058,
-      "def_mult": 0.9811,
-      "proj_pts": 33.2,
-      "proj_reb": 13.2,
-      "proj_ast": 2.0,
-      "last5_pts": [
-        41,
-        25,
-        27,
-        28,
-        26
-      ],
-      "last5_reb": [
-        13,
-        16,
-        12,
-        13,
-        16
-      ],
-      "last5_ast": [
-        0,
-        0,
-        1,
-        3,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 30.5,
-          "book": "draftkings",
-          "over": -113,
-          "under": -112
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1630170,
-      "matchup": "SAS @ MEM",
-      "player": "Devin Vassell",
-      "team": "SAS",
-      "opp": "MEM",
-      "base_min": 32.4,
-      "base_min_last5": 32.4,
-      "proj_min": 32.8,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.3939,
-      "rpm": 0.1303,
-      "apm": 0.0848,
-      "def_mult": 0.9811,
-      "proj_pts": 12.7,
-      "proj_reb": 4.3,
-      "proj_ast": 2.7,
-      "last5_pts": [
-        11,
-        15,
-        5,
-        21,
-        8
-      ],
-      "last5_reb": [
-        7,
-        7,
-        2,
-        6,
-        3
-      ],
-      "last5_ast": [
-        5,
-        1,
-        3,
-        5,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 12.5,
-          "book": "draftkings",
-          "over": -105,
-          "under": -122
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1642264,
-      "matchup": "SAS @ MEM",
-      "player": "Stephon Castle",
-      "team": "SAS",
-      "opp": "MEM",
-      "base_min": 32.6,
-      "base_min_last5": 31.8,
-      "proj_min": 33.0,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.5194,
-      "rpm": 0.1134,
-      "apm": 0.2269,
-      "def_mult": 0.9811,
-      "proj_pts": 16.8,
-      "proj_reb": 3.7,
-      "proj_ast": 7.3,
-      "last5_pts": [
-        24,
-        4,
-        14,
-        25,
-        16
-      ],
-      "last5_reb": [
-        4,
-        3,
-        1,
-        3,
-        4
-      ],
-      "last5_ast": [
-        4,
-        7,
-        7,
-        6,
-        9
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 17.5,
-          "book": "draftkings",
-          "over": -106,
-          "under": -120
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1642844,
-      "matchup": "SAS @ MEM",
-      "player": "Dylan Harper",
-      "team": "SAS",
-      "opp": "MEM",
-      "base_min": 32.5,
-      "base_min_last5": 32.8,
-      "proj_min": 32.9,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.602,
-      "rpm": 0.1382,
-      "apm": 0.1809,
-      "def_mult": 0.9811,
-      "proj_pts": 19.4,
-      "proj_reb": 4.5,
-      "proj_ast": 5.8,
-      "last5_pts": [
-        26,
-        4,
-        21,
-        30,
-        13
-      ],
-      "last5_reb": [
-        4,
-        3,
-        8,
-        5,
-        7
-      ],
-      "last5_ast": [
-        8,
-        9,
-        2,
-        7,
-        7
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 19.5,
-          "book": "draftkings",
-          "over": -111,
-          "under": -115
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 202699,
-      "matchup": "SAS @ MEM",
-      "player": "Tobias Harris",
-      "team": "SAS",
-      "opp": "MEM",
-      "base_min": 23.6,
-      "base_min_last5": 24.4,
-      "proj_min": 23.9,
-      "blowout_applied": false,
-      "min_boost": 0.3,
-      "inj_status": "",
-      "ppm": 0.4214,
-      "rpm": 0.3019,
-      "apm": 0.0881,
-      "def_mult": 0.9811,
-      "proj_pts": 9.9,
-      "proj_reb": 7.2,
-      "proj_ast": 2.1,
-      "last5_pts": [
-        11,
-        8,
-        5,
-        16,
-        10
-      ],
-      "last5_reb": [
-        7,
-        8,
-        8,
-        3,
-        12
-      ],
-      "last5_ast": [
-        3,
-        1,
-        4,
-        2,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 11.5,
-          "book": "draftkings",
-          "over": 101,
-          "under": -128
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1642868,
-      "matchup": "SAS @ MEM",
-      "player": "Carter Bryant",
-      "team": "SAS",
-      "opp": "MEM",
-      "base_min": 23.2,
-      "base_min_last5": 23.0,
-      "proj_min": 23.5,
-      "blowout_applied": false,
-      "min_boost": 0.3,
-      "inj_status": "",
-      "ppm": 0.3678,
-      "rpm": 0.1488,
-      "apm": 0.0496,
-      "def_mult": 0.9811,
-      "proj_pts": 8.5,
-      "proj_reb": 3.5,
-      "proj_ast": 1.1,
-      "last5_pts": [
-        21,
-        5,
-        8,
-        19,
-        5
-      ],
-      "last5_reb": [
-        2,
-        4,
-        1,
-        8,
-        7
-      ],
-      "last5_ast": [
-        2,
-        0,
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1642907,
-      "matchup": "SAS @ MEM",
-      "player": "Cedric Coward",
-      "team": "MEM",
-      "opp": "SAS",
-      "base_min": 30.5,
-      "base_min_last5": 30.6,
-      "proj_min": 31.0,
-      "blowout_applied": false,
-      "min_boost": 0.5,
-      "inj_status": "",
-      "ppm": 0.7355,
-      "rpm": 0.2226,
-      "apm": 0.1258,
-      "def_mult": 0.9433,
-      "proj_pts": 21.5,
-      "proj_reb": 6.9,
-      "proj_ast": 3.7,
-      "last5_pts": [
-        16,
-        15,
-        24,
-        18,
-        31
-      ],
-      "last5_reb": [
-        5,
-        6,
-        3,
-        9,
-        6
-      ],
-      "last5_ast": [
-        1,
-        6,
-        2,
-        6,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 16.5,
-          "book": "draftkings",
-          "over": -121,
-          "under": -106
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1642377,
-      "matchup": "SAS @ MEM",
-      "player": "Jaylen Wells",
-      "team": "MEM",
-      "opp": "SAS",
-      "base_min": 23.9,
-      "base_min_last5": 21.6,
-      "proj_min": 24.3,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.3156,
-      "rpm": 0.1511,
-      "apm": 0.0667,
-      "def_mult": 0.9433,
-      "proj_pts": 7.2,
-      "proj_reb": 3.7,
-      "proj_ast": 1.5,
-      "last5_pts": [
-        8,
-        4,
-        14,
-        7,
-        6
-      ],
-      "last5_reb": [
-        3,
-        5,
-        2,
-        2,
-        5
-      ],
-      "last5_ast": [
-        3,
-        2,
-        2,
-        0,
-        0
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 7.5,
-          "book": "draftkings",
-          "over": -119,
-          "under": -107
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1641744,
-      "matchup": "SAS @ MEM",
-      "player": "Zach Edey",
-      "team": "MEM",
-      "opp": "SAS",
-      "base_min": 21.1,
-      "base_min_last5": 20.4,
-      "proj_min": 21.5,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.4465,
-      "rpm": 0.3395,
-      "apm": 0.0512,
-      "def_mult": 0.9433,
-      "proj_pts": 9.0,
-      "proj_reb": 7.3,
-      "proj_ast": 1.0,
-      "last5_pts": [
-        12,
-        9,
-        9,
-        11,
-        6
-      ],
-      "last5_reb": [
-        11,
-        4,
-        5,
-        8,
-        8
-      ],
-      "last5_ast": [
-        0,
-        0,
-        2,
-        1,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 8.5,
-          "book": "draftkings",
-          "over": -116,
-          "under": -110
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1630191,
-      "matchup": "SAS @ MEM",
-      "player": "Isaiah Stewart",
-      "team": "MEM",
-      "opp": "SAS",
-      "base_min": 18.5,
-      "base_min_last5": 18.0,
-      "proj_min": 18.8,
-      "blowout_applied": false,
-      "min_boost": 0.3,
-      "inj_status": "",
-      "ppm": 0.5158,
-      "rpm": 0.2737,
-      "apm": 0.0105,
-      "def_mult": 0.9433,
-      "proj_pts": 9.2,
-      "proj_reb": 5.2,
-      "proj_ast": 0.2,
-      "last5_pts": [
-        12,
-        4,
-        9,
-        12,
-        14
-      ],
-      "last5_reb": [
-        9,
-        1,
-        5,
-        5,
-        5
-      ],
-      "last5_ast": [
-        1,
-        0,
-        0,
-        0,
-        0
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -106,
-          "under": -120
-        }
-      }
-    },
-    {
-      "game_idx": 4,
-      "player_id": 1642285,
-      "matchup": "SAS @ MEM",
-      "player": "Cam Spencer",
-      "team": "MEM",
-      "opp": "SAS",
-      "base_min": 32.9,
-      "base_min_last5": 33.6,
-      "proj_min": 33.5,
-      "blowout_applied": false,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.5427,
-      "rpm": 0.1128,
-      "apm": 0.2256,
-      "def_mult": 0.9433,
-      "proj_pts": 17.1,
-      "proj_reb": 3.8,
-      "proj_ast": 7.1,
-      "last5_pts": [
-        15,
-        20,
-        21,
-        14,
-        11
-      ],
-      "last5_reb": [
-        3,
-        4,
-        2,
-        3,
-        6
-      ],
-      "last5_ast": [
-        4,
-        11,
-        11,
-        7,
-        7
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 14.5,
           "book": "draftkings",
           "over": -123,
           "under": -104
@@ -3569,340 +1080,249 @@
       }
     },
     {
-      "game_idx": 4,
-      "player_id": 203924,
-      "matchup": "SAS @ MEM",
-      "player": "Jerami Grant",
-      "team": "MEM",
-      "opp": "SAS",
-      "base_min": 21.5,
-      "base_min_last5": 21.6,
-      "proj_min": 21.9,
+      "game_idx": 1,
+      "player_id": 1642419,
+      "matchup": "WAS @ TOR",
+      "player": "Jamison Battle",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 20.7,
+      "base_min_last5": 23.0,
+      "proj_min": 20.9,
       "blowout_applied": false,
-      "min_boost": 0.4,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.4792,
-      "rpm": 0.1094,
-      "apm": 0.0729,
-      "def_mult": 0.9433,
-      "proj_pts": 9.9,
-      "proj_reb": 2.4,
-      "proj_ast": 1.5,
+      "ppm": 0.5182,
+      "rpm": 0.2263,
+      "apm": 0.0292,
+      "def_mult": 1.0006,
+      "proj_pts": 10.8,
+      "proj_reb": 4.7,
+      "proj_ast": 0.6,
       "last5_pts": [
-        0,
-        7,
-        19,
-        9,
-        9
+        5,
+        11,
+        10,
+        15,
+        7
       ],
       "last5_reb": [
-        2,
-        4,
-        4,
-        4,
-        2
+        5,
+        3,
+        6,
+        11,
+        4
       ],
       "last5_ast": [
         0,
-        2,
+        0,
         1,
         2,
-        0
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 8.5,
-          "book": "draftkings",
-          "over": -119,
-          "under": -107
-        }
-      }
+        1
+      ]
     },
     {
-      "game_idx": 4,
-      "player_id": 1643409,
-      "matchup": "SAS @ MEM",
-      "player": "Cameron Boozer",
-      "team": "MEM",
-      "opp": "SAS",
-      "base_min": 22.5,
-      "base_min_last5": 22.0,
-      "proj_min": 22.9,
+      "game_idx": 1,
+      "player_id": 1643512,
+      "matchup": "WAS @ TOR",
+      "player": "Allen Graves",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 24.8,
+      "base_min_last5": 26.0,
+      "proj_min": 25.0,
       "blowout_applied": false,
-      "min_boost": 0.4,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.5114,
-      "rpm": 0.2159,
-      "apm": 0.1364,
-      "def_mult": 0.9433,
-      "proj_pts": 11.0,
-      "proj_reb": 4.9,
-      "proj_ast": 2.9,
+      "ppm": 0.1931,
+      "rpm": 0.2318,
+      "apm": 0.0172,
+      "def_mult": 1.0006,
+      "proj_pts": 4.8,
+      "proj_reb": 5.8,
+      "proj_ast": 0.4,
       "last5_pts": [
-        14,
-        11,
+        2,
         9,
-        11
+        3,
+        2,
+        4
       ],
       "last5_reb": [
-        2,
-        6,
         5,
+        7,
+        8,
+        4,
         6
       ],
       "last5_ast": [
-        3,
+        0,
+        0,
         1,
-        6,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 14.5,
-          "book": "draftkings",
-          "over": -112,
-          "under": -114
-        }
-      }
+        0,
+        1
+      ]
     },
     {
-      "game_idx": 5,
-      "player_id": 1628392,
-      "matchup": "MIL @ OKC",
-      "player": "Isaiah Hartenstein",
-      "team": "OKC",
-      "opp": "MIL",
-      "base_min": 31.4,
-      "base_min_last5": 31.6,
-      "proj_min": 29.2,
-      "blowout_applied": true,
-      "min_boost": 0.3,
+      "game_idx": 1,
+      "player_id": 1642347,
+      "matchup": "WAS @ TOR",
+      "player": "Jamal Shead",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 23.9,
+      "base_min_last5": 25.0,
+      "proj_min": 24.1,
+      "blowout_applied": false,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.3641,
-      "rpm": 0.3594,
-      "apm": 0.0876,
-      "def_mult": 1.0555,
-      "proj_pts": 11.2,
-      "proj_reb": 10.4,
-      "proj_ast": 2.7,
+      "ppm": 0.2723,
+      "rpm": 0.0809,
+      "apm": 0.1915,
+      "def_mult": 1.0006,
+      "proj_pts": 6.6,
+      "proj_reb": 1.9,
+      "proj_ast": 4.6,
       "last5_pts": [
+        2,
+        0,
+        14,
         8,
-        13,
-        19,
-        10,
         11
       ],
       "last5_reb": [
-        9,
-        11,
-        12,
-        16,
-        5
-      ],
-      "last5_ast": [
-        2,
-        6,
-        2,
         3,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -116,
-          "under": -110
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1627936,
-      "matchup": "MIL @ OKC",
-      "player": "Alex Caruso",
-      "team": "OKC",
-      "opp": "MIL",
-      "base_min": 26.6,
-      "base_min_last5": 25.2,
-      "proj_min": 24.3,
-      "blowout_applied": true,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.2857,
-      "rpm": 0.1429,
-      "apm": 0.1349,
-      "def_mult": 1.0555,
-      "proj_pts": 7.3,
-      "proj_reb": 3.4,
-      "proj_ast": 3.5,
-      "last5_pts": [
-        7,
-        4,
-        11,
+        2,
+        2,
         5,
-        9
-      ],
-      "last5_reb": [
-        2,
-        3,
-        7,
-        4,
-        2
+        0
       ],
       "last5_ast": [
         5,
-        1,
         4,
-        2,
+        4,
+        4,
         5
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -109,
-          "under": -116
-        }
-      }
+      ]
     },
     {
-      "game_idx": 5,
-      "player_id": 1629026,
-      "matchup": "MIL @ OKC",
-      "player": "Kenrich Williams",
-      "team": "OKC",
-      "opp": "MIL",
-      "base_min": 27.4,
-      "base_min_last5": 27.6,
-      "proj_min": 25.1,
-      "blowout_applied": true,
+      "game_idx": 1,
+      "player_id": 1642867,
+      "matchup": "WAS @ TOR",
+      "player": "Collin Murray-Boyles",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 28.8,
+      "base_min_last5": 29.6,
+      "proj_min": 29.0,
+      "blowout_applied": false,
       "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.3333,
-      "rpm": 0.1648,
-      "apm": 0.0806,
-      "def_mult": 1.0555,
-      "proj_pts": 8.8,
-      "proj_reb": 4.1,
-      "proj_ast": 2.1,
+      "ppm": 0.5672,
+      "rpm": 0.2935,
+      "apm": 0.1244,
+      "def_mult": 1.0006,
+      "proj_pts": 16.5,
+      "proj_reb": 8.5,
+      "proj_ast": 3.6,
       "last5_pts": [
-        10,
-        2,
-        10,
         14,
-        14
-      ],
-      "last5_reb": [
-        3,
-        6,
-        8,
-        2,
-        2
-      ],
-      "last5_ast": [
-        2,
-        3,
-        5,
-        0,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -105,
-          "under": -121
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1628983,
-      "matchup": "MIL @ OKC",
-      "player": "Shai Gilgeous-Alexander",
-      "team": "OKC",
-      "opp": "MIL",
-      "base_min": 35.8,
-      "base_min_last5": 36.4,
-      "proj_min": 33.6,
-      "blowout_applied": true,
-      "min_boost": 0.3,
-      "inj_status": "",
-      "ppm": 0.7837,
-      "rpm": 0.1191,
-      "apm": 0.1536,
-      "def_mult": 1.0555,
-      "proj_pts": 27.8,
-      "proj_reb": 4.0,
-      "proj_ast": 5.4,
-      "last5_pts": [
-        38,
-        20,
-        31,
-        34,
+        12,
+        14,
+        22,
         20
       ],
       "last5_reb": [
-        4,
-        4,
-        2,
+        13,
+        9,
         6,
-        2
+        11,
+        8
       ],
       "last5_ast": [
-        7,
+        2,
+        2,
         4,
         4,
-        6,
-        4
+        6
       ],
       "book_props": {
         "PTS": {
-          "line": 31.5,
+          "line": 15.5,
           "book": "draftkings",
-          "over": -107,
-          "under": -119
+          "over": -110,
+          "under": -115
         }
       }
     },
     {
-      "game_idx": 5,
-      "player_id": 1642272,
-      "matchup": "MIL @ OKC",
-      "player": "Jared McCain",
-      "team": "OKC",
-      "opp": "MIL",
-      "base_min": 31.8,
-      "base_min_last5": 32.0,
-      "proj_min": 29.6,
-      "blowout_applied": true,
-      "min_boost": 0.3,
+      "game_idx": 1,
+      "player_id": 9004279143,
+      "matchup": "WAS @ TOR",
+      "player": "Tyreke Key",
+      "team": "TOR",
+      "opp": "WAS",
+      "base_min": 16.2,
+      "base_min_last5": 18.0,
+      "proj_min": 16.3,
+      "blowout_applied": false,
+      "min_boost": 0.1,
       "inj_status": "",
-      "ppm": 0.6909,
-      "rpm": 0.0915,
-      "apm": 0.0789,
-      "def_mult": 1.0555,
-      "proj_pts": 21.6,
-      "proj_reb": 2.7,
-      "proj_ast": 2.5,
+      "ppm": 0.1667,
+      "rpm": 0.1111,
+      "apm": 0.0556,
+      "def_mult": 1.0006,
+      "proj_pts": 2.7,
+      "proj_reb": 1.8,
+      "proj_ast": 0.9,
       "last5_pts": [
-        29,
-        31,
-        22,
-        15,
-        25
+        3
       ],
       "last5_reb": [
-        5,
-        5,
-        5,
-        4,
         2
       ],
       "last5_ast": [
-        5,
-        1,
+        1
+      ]
+    },
+    {
+      "game_idx": 2,
+      "player_id": 202331,
+      "matchup": "BOS @ CHI",
+      "player": "Paul George",
+      "team": "BOS",
+      "opp": "CHI",
+      "base_min": 31.9,
+      "base_min_last5": 31.4,
+      "proj_min": 29.4,
+      "blowout_applied": true,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.5573,
+      "rpm": 0.1304,
+      "apm": 0.1028,
+      "def_mult": 0.9906,
+      "proj_pts": 16.2,
+      "proj_reb": 3.9,
+      "proj_ast": 3.0,
+      "last5_pts": [
+        20,
+        6,
+        21,
+        30,
+        23
+      ],
+      "last5_reb": [
+        8,
         3,
+        3,
+        4,
+        1
+      ],
+      "last5_ast": [
+        6,
+        2,
+        1,
         2,
         1
       ],
@@ -3910,881 +1330,55 @@
         "PTS": {
           "line": 18.5,
           "book": "draftkings",
-          "over": -104,
-          "under": -122
+          "over": -107,
+          "under": -119
         }
       }
     },
     {
-      "game_idx": 5,
-      "player_id": 1643530,
-      "matchup": "MIL @ OKC",
-      "player": "Aday Mara",
-      "team": "OKC",
-      "opp": "MIL",
-      "base_min": 28.2,
-      "base_min_last5": 28.0,
-      "proj_min": 25.9,
+      "game_idx": 2,
+      "player_id": 1628369,
+      "matchup": "BOS @ CHI",
+      "player": "Jayson Tatum",
+      "team": "BOS",
+      "opp": "CHI",
+      "base_min": 35.5,
+      "base_min_last5": 34.2,
+      "proj_min": 33.0,
       "blowout_applied": true,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.5231,
-      "rpm": 0.3096,
-      "apm": 0.0961,
-      "def_mult": 1.0555,
-      "proj_pts": 14.3,
-      "proj_reb": 8.0,
-      "proj_ast": 2.6,
-      "last5_pts": [
-        13,
-        13,
-        25,
-        16,
-        12
-      ],
-      "last5_reb": [
-        6,
-        10,
-        7,
-        7,
-        7
-      ],
-      "last5_ast": [
-        2,
-        0,
-        7,
-        6,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 12.5,
-          "book": "draftkings",
-          "over": -110,
-          "under": -116
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1642892,
-      "matchup": "MIL @ OKC",
-      "player": "Bennett Stirtz",
-      "team": "OKC",
-      "opp": "MIL",
-      "base_min": 26.1,
-      "base_min_last5": 26.4,
-      "proj_min": 23.8,
-      "blowout_applied": true,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.4393,
-      "rpm": 0.1172,
-      "apm": 0.113,
-      "def_mult": 1.0555,
-      "proj_pts": 11.0,
-      "proj_reb": 2.8,
-      "proj_ast": 2.8,
-      "last5_pts": [
-        19,
-        2,
-        10,
-        5,
-        13
-      ],
-      "last5_reb": [
-        5,
-        1,
-        5,
-        2,
-        2
-      ],
-      "last5_ast": [
-        8,
-        2,
-        3,
-        3,
-        5
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 8.5,
-          "book": "draftkings",
-          "over": -125,
-          "under": -102
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1631250,
-      "matchup": "MIL @ OKC",
-      "player": "Pete Nance",
-      "team": "MIL",
-      "opp": "OKC",
-      "base_min": 23.6,
-      "base_min_last5": 24.4,
-      "proj_min": 21.7,
-      "blowout_applied": true,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.25,
-      "rpm": 0.1038,
-      "apm": 0.0472,
-      "def_mult": 1.0051,
-      "proj_pts": 5.5,
-      "proj_reb": 2.2,
-      "proj_ast": 1.0,
-      "last5_pts": [
-        3,
-        4,
-        5,
-        4,
-        7
-      ],
-      "last5_reb": [
-        1,
-        3,
-        3,
-        1,
-        5
-      ],
-      "last5_ast": [
-        0,
-        1,
-        2,
-        1,
-        0
-      ]
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1642276,
-      "matchup": "MIL @ OKC",
-      "player": "Kel'el Ware",
-      "team": "MIL",
-      "opp": "OKC",
-      "base_min": 30.0,
-      "base_min_last5": 29.8,
-      "proj_min": 28.3,
-      "blowout_applied": true,
-      "min_boost": 0.8,
-      "inj_status": "",
-      "ppm": 0.4328,
-      "rpm": 0.3396,
-      "apm": 0.0597,
-      "def_mult": 1.0051,
-      "proj_pts": 12.3,
-      "proj_reb": 9.5,
-      "proj_ast": 1.7,
-      "last5_pts": [
-        16,
-        19,
-        12,
-        20,
-        7
-      ],
-      "last5_reb": [
-        11,
-        19,
-        10,
-        6,
-        9
-      ],
-      "last5_ast": [
-        2,
-        2,
-        2,
-        2,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 15.5,
-          "book": "draftkings",
-          "over": -114,
-          "under": -112
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1629639,
-      "matchup": "MIL @ OKC",
-      "player": "Tyler Herro",
-      "team": "MIL",
-      "opp": "OKC",
-      "base_min": 27.3,
-      "base_min_last5": 31.0,
-      "proj_min": 25.5,
-      "blowout_applied": true,
-      "min_boost": 0.7,
-      "inj_status": "",
-      "ppm": 0.5297,
-      "rpm": 0.1135,
-      "apm": 0.1297,
-      "def_mult": 1.0051,
-      "proj_pts": 13.6,
-      "proj_reb": 2.9,
-      "proj_ast": 3.3,
-      "last5_pts": [
-        13,
-        15,
-        8,
-        17,
-        25
-      ],
-      "last5_reb": [
-        7,
-        2,
-        2,
-        1,
-        5
-      ],
-      "last5_ast": [
-        4,
-        1,
-        5,
-        4,
-        7
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 19.5,
-          "book": "draftkings",
-          "over": -109,
-          "under": -117
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1631172,
-      "matchup": "MIL @ OKC",
-      "player": "Ousmane Dieng",
-      "team": "MIL",
-      "opp": "OKC",
-      "base_min": 23.3,
-      "base_min_last5": 23.4,
-      "proj_min": 21.4,
-      "blowout_applied": true,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.3041,
-      "rpm": 0.1579,
-      "apm": 0.2164,
-      "def_mult": 1.0051,
-      "proj_pts": 6.5,
-      "proj_reb": 3.4,
-      "proj_ast": 4.7,
-      "last5_pts": [
-        0,
-        12,
-        9,
-        12,
-        4
-      ],
-      "last5_reb": [
-        1,
-        4,
-        7,
-        5,
-        2
-      ],
-      "last5_ast": [
-        4,
-        6,
-        7,
-        4,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 7.5,
-          "book": "draftkings",
-          "over": -114,
-          "under": -112
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1643417,
-      "matchup": "MIL @ OKC",
-      "player": "Nate Ament",
-      "team": "MIL",
-      "opp": "OKC",
-      "base_min": 22.0,
-      "base_min_last5": 23.4,
-      "proj_min": 20.1,
-      "blowout_applied": true,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.4286,
-      "rpm": 0.1278,
-      "apm": 0.0526,
-      "def_mult": 1.0051,
-      "proj_pts": 8.6,
-      "proj_reb": 2.5,
-      "proj_ast": 1.1,
-      "last5_pts": [
-        9,
-        4,
-        19,
-        4,
-        19
-      ],
-      "last5_reb": [
-        3,
-        1,
-        4,
-        4,
-        5
-      ],
-      "last5_ast": [
-        0,
-        4,
-        0,
-        0,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 7.5,
-          "book": "draftkings",
-          "over": -118,
-          "under": -108
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1631260,
-      "matchup": "MIL @ OKC",
-      "player": "AJ Green",
-      "team": "MIL",
-      "opp": "OKC",
-      "base_min": 24.3,
-      "base_min_last5": 25.4,
-      "proj_min": 22.4,
-      "blowout_applied": true,
-      "min_boost": 0.6,
-      "inj_status": "",
-      "ppm": 0.3878,
-      "rpm": 0.1276,
-      "apm": 0.051,
-      "def_mult": 1.0051,
-      "proj_pts": 8.7,
-      "proj_reb": 2.8,
-      "proj_ast": 1.2,
-      "last5_pts": [
-        6,
-        12,
-        15,
-        1,
-        8
-      ],
-      "last5_reb": [
-        1,
-        5,
-        4,
-        4,
-        5
-      ],
-      "last5_ast": [
-        0,
-        2,
-        1,
-        1,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -116,
-          "under": -110
-        }
-      }
-    },
-    {
-      "game_idx": 5,
-      "player_id": 1643415,
-      "matchup": "MIL @ OKC",
-      "player": "Brayden Burries",
-      "team": "MIL",
-      "opp": "OKC",
-      "base_min": 28.9,
-      "base_min_last5": 30.6,
-      "proj_min": 27.2,
-      "blowout_applied": true,
-      "min_boost": 0.8,
-      "inj_status": "",
-      "ppm": 0.502,
-      "rpm": 0.1633,
-      "apm": 0.1155,
-      "def_mult": 1.0051,
-      "proj_pts": 13.7,
-      "proj_reb": 4.4,
-      "proj_ast": 3.2,
-      "last5_pts": [
-        16,
-        15,
-        18,
-        4,
-        18
-      ],
-      "last5_reb": [
-        2,
-        7,
-        5,
-        6,
-        3
-      ],
-      "last5_ast": [
-        1,
-        2,
-        1,
-        4,
-        6
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 15.5,
-          "book": "draftkings",
-          "over": -111,
-          "under": -115
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1641739,
-      "matchup": "BKN @ POR",
-      "player": "Toumani Camara",
-      "team": "POR",
-      "opp": "BKN",
-      "base_min": 36.3,
-      "base_min_last5": 36.6,
-      "proj_min": 36.3,
-      "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.482,
-      "rpm": 0.1579,
-      "apm": 0.0554,
-      "def_mult": 0.9927,
-      "proj_pts": 17.4,
-      "proj_reb": 5.8,
-      "proj_ast": 2.0,
-      "last5_pts": [
-        24,
-        16,
-        25,
-        13,
-        23
-      ],
-      "last5_reb": [
-        11,
-        7,
-        7,
-        5,
-        3
-      ],
-      "last5_ast": [
-        3,
-        2,
-        2,
-        1,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 12.5,
-          "book": "draftkings",
-          "over": -109,
-          "under": -117
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1630166,
-      "matchup": "BKN @ POR",
-      "player": "Deni Avdija",
-      "team": "POR",
-      "opp": "BKN",
-      "base_min": 36.5,
-      "base_min_last5": 37.0,
-      "proj_min": 36.5,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.5452,
-      "rpm": 0.2301,
-      "apm": 0.1808,
-      "def_mult": 0.9927,
-      "proj_pts": 19.8,
-      "proj_reb": 8.5,
-      "proj_ast": 6.6,
-      "last5_pts": [
-        13,
-        9,
-        27,
-        12,
-        16
-      ],
-      "last5_reb": [
-        9,
-        6,
-        12,
-        6,
-        12
-      ],
-      "last5_ast": [
-        5,
-        4,
-        9,
-        6,
-        9
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 22.5,
-          "book": "draftkings",
-          "over": -120,
-          "under": -106
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1642270,
-      "matchup": "BKN @ POR",
-      "player": "Donovan Clingan",
-      "team": "POR",
-      "opp": "BKN",
-      "base_min": 25.5,
-      "base_min_last5": 25.0,
-      "proj_min": 25.5,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "Day-To-Day",
-      "ppm": 0.403,
-      "rpm": 0.3507,
-      "apm": 0.0634,
-      "def_mult": 0.9927,
-      "proj_pts": 10.2,
-      "proj_reb": 9.1,
-      "proj_ast": 1.6,
-      "last5_pts": [
-        10,
-        22,
-        9,
-        13,
-        4
-      ],
-      "last5_reb": [
-        10,
-        14,
-        6,
-        8,
-        10
-      ],
-      "last5_ast": [
-        0,
-        1,
-        1,
-        0,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -129,
-          "under": 101
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1629630,
-      "matchup": "BKN @ POR",
-      "player": "Ja Morant",
-      "team": "POR",
-      "opp": "BKN",
-      "base_min": 36.7,
-      "base_min_last5": 33.4,
-      "proj_min": 36.7,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.6197,
-      "rpm": 0.1115,
-      "apm": 0.1705,
-      "def_mult": 0.9927,
-      "proj_pts": 22.6,
-      "proj_reb": 4.2,
+      "ppm": 0.8165,
+      "rpm": 0.2141,
+      "apm": 0.1896,
+      "def_mult": 0.9906,
+      "proj_pts": 26.7,
+      "proj_reb": 7.2,
       "proj_ast": 6.2,
       "last5_pts": [
-        12,
+        22,
+        30,
+        26,
         35,
-        11,
-        31,
-        21
+        35
       ],
       "last5_reb": [
-        3,
-        8,
-        1,
-        3,
-        5
-      ],
-      "last5_ast": [
+        4,
+        4,
         6,
         9,
-        5,
-        7,
-        13
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 16.5,
-          "book": "draftkings",
-          "over": -118,
-          "under": -108
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1631321,
-      "matchup": "BKN @ POR",
-      "player": "Sidy Cissoko",
-      "team": "POR",
-      "opp": "BKN",
-      "base_min": 21.7,
-      "base_min_last5": 19.8,
-      "proj_min": 21.7,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.2291,
-      "rpm": 0.1322,
-      "apm": 0.0837,
-      "def_mult": 0.9927,
-      "proj_pts": 4.9,
-      "proj_reb": 2.9,
-      "proj_ast": 1.8,
-      "last5_pts": [
-        2,
-        0,
-        11,
-        1,
-        2
-      ],
-      "last5_reb": [
-        2,
-        2,
-        1,
-        1,
-        2
+        6
       ],
       "last5_ast": [
-        2,
-        1,
-        2,
-        2,
-        1
-      ]
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1630703,
-      "matchup": "BKN @ POR",
-      "player": "Scoot Henderson",
-      "team": "POR",
-      "opp": "BKN",
-      "base_min": 26.7,
-      "base_min_last5": 28.2,
-      "proj_min": 26.7,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.4375,
-      "rpm": 0.1029,
-      "apm": 0.0809,
-      "def_mult": 0.9927,
-      "proj_pts": 11.6,
-      "proj_reb": 2.8,
-      "proj_ast": 2.1,
-      "last5_pts": [
-        14,
-        9,
-        7,
-        11,
-        18
-      ],
-      "last5_reb": [
-        1,
-        3,
-        4,
-        3,
-        3
-      ],
-      "last5_ast": [
-        1,
-        0,
-        4,
-        0,
-        3
-      ]
-    },
-    {
-      "game_idx": 6,
-      "player_id": 203944,
-      "matchup": "BKN @ POR",
-      "player": "Julius Randle",
-      "team": "BKN",
-      "opp": "POR",
-      "base_min": 34.0,
-      "base_min_last5": 33.6,
-      "proj_min": 34.0,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.6851,
-      "rpm": 0.2362,
-      "apm": 0.102,
-      "def_mult": 0.9987,
-      "proj_pts": 23.3,
-      "proj_reb": 8.2,
-      "proj_ast": 3.5,
-      "last5_pts": [
-        23,
-        33,
-        19,
-        10,
-        15
-      ],
-      "last5_reb": [
         7,
         9,
-        14,
-        5,
-        8
-      ],
-      "last5_ast": [
-        2,
-        3,
-        5,
-        1,
-        8
+        4,
+        4,
+        11
       ],
       "book_props": {
         "PTS": {
-          "line": 20.5,
-          "book": "draftkings",
-          "over": -117,
-          "under": -109
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1630530,
-      "matchup": "BKN @ POR",
-      "player": "Trey Murphy III",
-      "team": "BKN",
-      "opp": "POR",
-      "base_min": 32.3,
-      "base_min_last5": 32.4,
-      "proj_min": 32.3,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.5391,
-      "rpm": 0.1261,
-      "apm": 0.0609,
-      "def_mult": 0.9987,
-      "proj_pts": 17.4,
-      "proj_reb": 4.1,
-      "proj_ast": 2.0,
-      "last5_pts": [
-        9,
-        27,
-        13,
-        22,
-        19
-      ],
-      "last5_reb": [
-        3,
-        5,
-        7,
-        0,
-        5
-      ],
-      "last5_ast": [
-        0,
-        3,
-        1,
-        2,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 15.5,
-          "book": "draftkings",
-          "over": -106,
-          "under": -121
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1642874,
-      "matchup": "BKN @ POR",
-      "player": "Danny Wolf",
-      "team": "BKN",
-      "opp": "POR",
-      "base_min": 25.4,
-      "base_min_last5": 24.2,
-      "proj_min": 25.4,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.3436,
-      "rpm": 0.2432,
-      "apm": 0.0965,
-      "def_mult": 0.9987,
-      "proj_pts": 8.7,
-      "proj_reb": 6.3,
-      "proj_ast": 2.4,
-      "last5_pts": [
-        8,
-        0,
-        7,
-        8,
-        5
-      ],
-      "last5_reb": [
-        7,
-        4,
-        4,
-        10,
-        3
-      ],
-      "last5_ast": [
-        4,
-        2,
-        0,
-        3,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 7.5,
+          "line": 26.5,
           "book": "draftkings",
           "over": -120,
           "under": -107
@@ -4792,617 +1386,391 @@
       }
     },
     {
-      "game_idx": 6,
-      "player_id": 1630549,
-      "matchup": "BKN @ POR",
-      "player": "Day'Ron Sharpe",
-      "team": "BKN",
-      "opp": "POR",
-      "base_min": 28.3,
-      "base_min_last5": 28.4,
-      "proj_min": 28.3,
-      "blowout_applied": false,
+      "game_idx": 2,
+      "player_id": 1629674,
+      "matchup": "BOS @ CHI",
+      "player": "Neemias Queta",
+      "team": "BOS",
+      "opp": "CHI",
+      "base_min": 25.9,
+      "base_min_last5": 23.6,
+      "proj_min": 23.4,
+      "blowout_applied": true,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.2636,
-      "rpm": 0.3023,
-      "apm": 0.1318,
-      "def_mult": 0.9987,
-      "proj_pts": 7.5,
-      "proj_reb": 8.7,
-      "proj_ast": 3.7,
+      "ppm": 0.5155,
+      "rpm": 0.3402,
+      "apm": 0.1289,
+      "def_mult": 0.9906,
+      "proj_pts": 11.9,
+      "proj_reb": 8.1,
+      "proj_ast": 3.0,
       "last5_pts": [
-        11,
-        6,
-        7,
-        11,
-        9
+        16,
+        15,
+        17,
+        2,
+        18
       ],
       "last5_reb": [
-        8,
-        8,
         7,
+        9,
+        16,
         5,
         11
       ],
       "last5_ast": [
-        6,
-        5,
+        1,
+        3,
         2,
-        2,
+        3,
         6
       ],
       "book_props": {
         "PTS": {
-          "line": 9.5,
+          "line": 11.5,
           "book": "draftkings",
-          "over": -103,
-          "under": -124
+          "over": -131,
+          "under": 102
         }
       }
     },
     {
-      "game_idx": 6,
-      "player_id": 1643414,
-      "matchup": "BKN @ POR",
-      "player": "Mikel Brown Jr.",
-      "team": "BKN",
-      "opp": "POR",
-      "base_min": 31.2,
-      "base_min_last5": 31.6,
-      "proj_min": 31.2,
-      "blowout_applied": false,
+      "game_idx": 2,
+      "player_id": 1628401,
+      "matchup": "BOS @ CHI",
+      "player": "Derrick White",
+      "team": "BOS",
+      "opp": "CHI",
+      "base_min": 31.9,
+      "base_min_last5": 31.4,
+      "proj_min": 29.4,
+      "blowout_applied": true,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.5922,
-      "rpm": 0.0993,
-      "apm": 0.1383,
-      "def_mult": 0.9987,
-      "proj_pts": 18.5,
-      "proj_reb": 3.1,
-      "proj_ast": 4.3,
+      "ppm": 0.5274,
+      "rpm": 0.1301,
+      "apm": 0.161,
+      "def_mult": 0.9906,
+      "proj_pts": 15.4,
+      "proj_reb": 3.9,
+      "proj_ast": 4.7,
       "last5_pts": [
-        10,
-        23,
         12,
         20,
-        21
-      ],
-      "last5_reb": [
-        2,
-        6,
-        1,
-        8,
-        2
-      ],
-      "last5_ast": [
-        5,
-        4,
-        5,
-        4,
-        1
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 17.5,
-          "book": "draftkings",
-          "over": -105,
-          "under": -121
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1641730,
-      "matchup": "BKN @ POR",
-      "player": "Noah Clowney",
-      "team": "BKN",
-      "opp": "POR",
-      "base_min": 26.0,
-      "base_min_last5": 13.6,
-      "proj_min": 26.0,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.3223,
-      "rpm": 0.1469,
-      "apm": 0.0427,
-      "def_mult": 0.9987,
-      "proj_pts": 8.4,
-      "proj_reb": 3.9,
-      "proj_ast": 1.1,
-      "last5_pts": [
-        10,
-        0,
-        0,
-        7,
-        0
-      ],
-      "last5_reb": [
-        6,
-        0,
-        3,
-        4,
-        1
-      ],
-      "last5_ast": [
-        0,
-        0,
-        0,
-        4,
-        0
-      ]
-    },
-    {
-      "game_idx": 6,
-      "player_id": 1642856,
-      "matchup": "BKN @ POR",
-      "player": "Egor Demin",
-      "team": "BKN",
-      "opp": "POR",
-      "base_min": 21.3,
-      "base_min_last5": 22.4,
-      "proj_min": 21.3,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.5654,
-      "rpm": 0.0888,
-      "apm": 0.1215,
-      "def_mult": 0.9987,
-      "proj_pts": 12.0,
-      "proj_reb": 1.9,
-      "proj_ast": 2.6,
-      "last5_pts": [
-        9,
-        9,
-        11,
-        19,
-        17
-      ],
-      "last5_reb": [
-        2,
-        0,
-        2,
-        2,
-        6
-      ],
-      "last5_ast": [
-        4,
-        2,
-        0,
-        2,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 9.5,
-          "book": "draftkings",
-          "over": -117,
-          "under": -109
-        }
-      }
-    },
-    {
-      "game_idx": 6,
-      "player_id": 201950,
-      "matchup": "BKN @ POR",
-      "player": "Jrue Holiday",
-      "team": "POR",
-      "opp": "BKN",
-      "base_min": 30.9,
-      "base_min_last5": 31.2,
-      "proj_min": 30.9,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.4231,
-      "rpm": 0.1282,
-      "apm": 0.1603,
-      "def_mult": 0.9927,
-      "proj_pts": 13.0,
-      "proj_reb": 4.0,
-      "proj_ast": 4.9,
-      "last5_pts": [
         15,
-        13,
-        15,
-        14,
-        9
-      ],
-      "last5_reb": [
-        2,
-        4,
-        2,
-        3,
-        9
-      ],
-      "last5_ast": [
-        4,
-        4,
-        5,
-        6,
-        6
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 12.5,
-          "book": "draftkings",
-          "over": -105,
-          "under": -122
-        }
-      }
-    },
-    {
-      "game_idx": 7,
-      "player_id": 2544,
-      "matchup": "PHI @ SAC",
-      "player": "LeBron James",
-      "team": "PHI",
-      "opp": "SAC",
-      "base_min": 30.0,
-      "base_min_last5": 33.2,
-      "proj_min": 30.2,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "Day-To-Day",
-      "ppm": 0.5812,
-      "rpm": 0.1752,
-      "apm": 0.1709,
-      "def_mult": 1.0219,
-      "proj_pts": 18.0,
-      "proj_reb": 5.3,
-      "proj_ast": 5.3,
-      "last5_pts": [
-        24,
-        21,
-        21,
-        14,
-        16
-      ],
-      "last5_reb": [
-        12,
-        5,
-        7,
-        1,
-        4
-      ],
-      "last5_ast": [
-        6,
-        9,
-        6,
-        6,
-        5
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 20.5,
-          "book": "draftkings",
-          "over": -105,
-          "under": -121
-        }
-      }
-    },
-    {
-      "game_idx": 7,
-      "player_id": 1630178,
-      "matchup": "PHI @ SAC",
-      "player": "Tyrese Maxey",
-      "team": "PHI",
-      "opp": "SAC",
-      "base_min": 35.1,
-      "base_min_last5": 35.2,
-      "proj_min": 35.4,
-      "blowout_applied": false,
-      "min_boost": 0.3,
-      "inj_status": "",
-      "ppm": 0.6859,
-      "rpm": 0.1182,
-      "apm": 0.1153,
-      "def_mult": 1.0219,
-      "proj_pts": 24.8,
-      "proj_reb": 4.2,
-      "proj_ast": 4.2,
-      "last5_pts": [
-        39,
-        29,
-        17,
-        18,
-        31
-      ],
-      "last5_reb": [
-        5,
-        4,
-        6,
-        1,
-        2
-      ],
-      "last5_ast": [
-        8,
-        4,
-        2,
-        3,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 28.5,
-          "book": "draftkings",
-          "over": -105,
-          "under": -121
-        }
-      }
-    },
-    {
-      "game_idx": 7,
-      "player_id": 1642845,
-      "matchup": "PHI @ SAC",
-      "player": "VJ Edgecombe",
-      "team": "PHI",
-      "opp": "SAC",
-      "base_min": 34.4,
-      "base_min_last5": 34.8,
-      "proj_min": 34.7,
-      "blowout_applied": false,
-      "min_boost": 0.3,
-      "inj_status": "",
-      "ppm": 0.3808,
-      "rpm": 0.1279,
-      "apm": 0.125,
-      "def_mult": 1.0219,
-      "proj_pts": 13.5,
-      "proj_reb": 4.4,
-      "proj_ast": 4.4,
-      "last5_pts": [
         16,
-        21,
-        7,
+        11
+      ],
+      "last5_reb": [
+        3,
+        6,
         9,
-        16
-      ],
-      "last5_reb": [
         5,
+        6
+      ],
+      "last5_ast": [
+        7,
+        2,
         6,
-        1,
         7,
         5
       ],
-      "last5_ast": [
-        4,
-        4,
-        3,
-        5,
-        4
-      ],
       "book_props": {
         "PTS": {
-          "line": 15.5,
+          "line": 13.5,
           "book": "draftkings",
-          "over": -113,
-          "under": -112
-        }
-      }
-    },
-    {
-      "game_idx": 7,
-      "player_id": 1629731,
-      "matchup": "PHI @ SAC",
-      "player": "Dean Wade",
-      "team": "PHI",
-      "opp": "SAC",
-      "base_min": 21.9,
-      "base_min_last5": 22.0,
-      "proj_min": 22.1,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.2273,
-      "rpm": 0.1636,
-      "apm": 0.0909,
-      "def_mult": 1.0219,
-      "proj_pts": 5.1,
-      "proj_reb": 3.6,
-      "proj_ast": 2.1,
-      "last5_pts": [
-        5,
-        5,
-        6,
-        6,
-        3
-      ],
-      "last5_reb": [
-        3,
-        4,
-        5,
-        1,
-        5
-      ],
-      "last5_ast": [
-        0,
-        3,
-        2,
-        1,
-        4
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 4.5,
-          "book": "fanduel",
           "over": -120,
           "under": -106
         }
       }
     },
     {
-      "game_idx": 7,
-      "player_id": 1631230,
-      "matchup": "PHI @ SAC",
-      "player": "Dominick Barlow",
-      "team": "PHI",
-      "opp": "SAC",
-      "base_min": 19.3,
-      "base_min_last5": 18.8,
-      "proj_min": 19.5,
-      "blowout_applied": false,
-      "min_boost": 0.2,
+      "game_idx": 2,
+      "player_id": 1630573,
+      "matchup": "BOS @ CHI",
+      "player": "Sam Hauser",
+      "team": "BOS",
+      "opp": "CHI",
+      "base_min": 18.9,
+      "base_min_last5": 17.0,
+      "proj_min": 16.4,
+      "blowout_applied": true,
+      "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.3412,
-      "rpm": 0.1706,
-      "apm": 0.0235,
-      "def_mult": 1.0219,
-      "proj_pts": 6.8,
-      "proj_reb": 3.3,
-      "proj_ast": 0.5,
+      "ppm": 0.3756,
+      "rpm": 0.1066,
+      "apm": 0.0863,
+      "def_mult": 0.9906,
+      "proj_pts": 6.1,
+      "proj_reb": 1.8,
+      "proj_ast": 1.4,
       "last5_pts": [
         6,
-        10,
-        4,
-        4,
-        2
-      ],
-      "last5_reb": [
-        4,
-        4,
-        1,
-        2,
-        4
-      ],
-      "last5_ast": [
-        1,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "game_idx": 7,
-      "player_id": 203484,
-      "matchup": "PHI @ SAC",
-      "player": "Kentavious Caldwell-Pope",
-      "team": "PHI",
-      "opp": "SAC",
-      "base_min": 21.7,
-      "base_min_last5": 19.2,
-      "proj_min": 21.9,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.2137,
-      "rpm": 0.0897,
-      "apm": 0.0385,
-      "def_mult": 1.0219,
-      "proj_pts": 4.8,
-      "proj_reb": 2.0,
-      "proj_ast": 0.9,
-      "last5_pts": [
-        6,
-        6,
-        5,
         3,
-        0
-      ],
-      "last5_reb": [
-        1,
+        0,
         3,
-        4,
-        3,
-        1
-      ],
-      "last5_ast": [
-        1,
-        0,
-        1,
-        1,
-        2
-      ]
-    },
-    {
-      "game_idx": 7,
-      "player_id": 1629014,
-      "matchup": "PHI @ SAC",
-      "player": "Anfernee Simons",
-      "team": "PHI",
-      "opp": "SAC",
-      "base_min": 19.9,
-      "base_min_last5": 18.0,
-      "proj_min": 20.1,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "",
-      "ppm": 0.3951,
-      "rpm": 0.0683,
-      "apm": 0.0585,
-      "def_mult": 1.0219,
-      "proj_pts": 8.1,
-      "proj_reb": 1.4,
-      "proj_ast": 1.2,
-      "last5_pts": [
-        17,
-        9,
-        12,
-        5,
-        2
-      ],
-      "last5_reb": [
-        4,
-        1,
-        2,
-        0,
-        1
-      ],
-      "last5_ast": [
-        1,
-        4,
-        2,
-        0,
-        0
-      ]
-    },
-    {
-      "game_idx": 7,
-      "player_id": 203954,
-      "matchup": "PHI @ SAC",
-      "player": "Joel Embiid",
-      "team": "PHI",
-      "opp": "SAC",
-      "base_min": 28.0,
-      "base_min_last5": 30.6,
-      "proj_min": 28.2,
-      "blowout_applied": false,
-      "min_boost": 0.2,
-      "inj_status": "Day-To-Day",
-      "ppm": 0.6596,
-      "rpm": 0.2553,
-      "apm": 0.133,
-      "def_mult": 1.0219,
-      "proj_pts": 19.0,
-      "proj_reb": 7.2,
-      "proj_ast": 3.8,
-      "last5_pts": [
-        16,
-        30,
-        26,
-        14,
         14
       ],
       "last5_reb": [
+        2,
+        1,
+        2,
+        0,
+        3
+      ],
+      "last5_ast": [
+        1,
+        0,
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1629011,
+      "matchup": "BOS @ CHI",
+      "player": "Mitchell Robinson",
+      "team": "BOS",
+      "opp": "CHI",
+      "base_min": 21.1,
+      "base_min_last5": 20.4,
+      "proj_min": 18.6,
+      "blowout_applied": true,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.2995,
+      "rpm": 0.3756,
+      "apm": 0.0355,
+      "def_mult": 0.9906,
+      "proj_pts": 5.5,
+      "proj_reb": 7.1,
+      "proj_ast": 0.7,
+      "last5_pts": [
         10,
-        3,
-        9,
+        0,
+        4,
+        12,
+        4
+      ],
+      "last5_reb": [
+        6,
+        6,
         11,
-        8
+        11,
+        7
+      ],
+      "last5_ast": [
+        0,
+        1,
+        0,
+        4,
+        0
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 5.5,
+          "book": "draftkings",
+          "over": -118,
+          "under": -108
+        }
+      }
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1630202,
+      "matchup": "BOS @ CHI",
+      "player": "Payton Pritchard",
+      "team": "BOS",
+      "opp": "CHI",
+      "base_min": 30.5,
+      "base_min_last5": 30.6,
+      "proj_min": 28.0,
+      "blowout_applied": true,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.5305,
+      "rpm": 0.0751,
+      "apm": 0.1408,
+      "def_mult": 0.9906,
+      "proj_pts": 14.7,
+      "proj_reb": 2.1,
+      "proj_ast": 3.9,
+      "last5_pts": [
+        28,
+        19,
+        11,
+        12,
+        16
+      ],
+      "last5_reb": [
+        3,
+        2,
+        4,
+        2,
+        2
+      ],
+      "last5_ast": [
+        5,
+        6,
+        2,
+        4,
+        6
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 15.5,
+          "book": "draftkings",
+          "over": -121,
+          "under": -105
+        }
+      }
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1631248,
+      "matchup": "BOS @ CHI",
+      "player": "Baylor Scheierman",
+      "team": "BOS",
+      "opp": "CHI",
+      "base_min": 22.1,
+      "base_min_last5": 21.6,
+      "proj_min": 19.6,
+      "blowout_applied": true,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.4502,
+      "rpm": 0.2796,
+      "apm": 0.0995,
+      "def_mult": 0.9906,
+      "proj_pts": 8.7,
+      "proj_reb": 5.6,
+      "proj_ast": 1.9,
+      "last5_pts": [
+        7,
+        13,
+        6,
+        2,
+        14
+      ],
+      "last5_reb": [
+        4,
+        4,
+        4,
+        9,
+        7
       ],
       "last5_ast": [
         4,
         1,
-        4,
-        5,
+        1,
+        1,
         2
       ],
       "book_props": {
         "PTS": {
-          "line": 23.5,
+          "line": 6.5,
+          "book": "draftkings",
+          "over": -123,
+          "under": -103
+        }
+      }
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1630171,
+      "matchup": "BOS @ CHI",
+      "player": "Isaac Okoro",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 25.6,
+      "base_min_last5": 23.8,
+      "proj_min": 23.3,
+      "blowout_applied": true,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.3494,
+      "rpm": 0.0967,
+      "apm": 0.0632,
+      "def_mult": 0.9553,
+      "proj_pts": 7.8,
+      "proj_reb": 2.3,
+      "proj_ast": 1.4,
+      "last5_pts": [
+        6,
+        3,
+        12,
+        3,
+        2
+      ],
+      "last5_reb": [
+        0,
+        1,
+        1,
+        3,
+        4
+      ],
+      "last5_ast": [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 6.5,
+          "book": "draftkings",
+          "over": -118,
+          "under": -108
+        }
+      }
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1641824,
+      "matchup": "BOS @ CHI",
+      "player": "Matas Buzelis",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 27.6,
+      "base_min_last5": 27.4,
+      "proj_min": 25.3,
+      "blowout_applied": true,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.5273,
+      "rpm": 0.1927,
+      "apm": 0.0982,
+      "def_mult": 0.9553,
+      "proj_pts": 12.7,
+      "proj_reb": 4.9,
+      "proj_ast": 2.4,
+      "last5_pts": [
+        14,
+        15,
+        12,
+        14,
+        19
+      ],
+      "last5_reb": [
+        10,
+        8,
+        4,
+        8,
+        3
+      ],
+      "last5_ast": [
+        3,
+        6,
+        2,
+        4,
+        0
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 14.5,
           "book": "draftkings",
           "over": -107,
           "under": -119
@@ -5410,99 +1778,233 @@
       }
     },
     {
-      "game_idx": 7,
-      "player_id": 1627734,
-      "matchup": "PHI @ SAC",
-      "player": "Domantas Sabonis",
-      "team": "SAC",
-      "opp": "PHI",
-      "base_min": 29.6,
-      "base_min_last5": 32.0,
-      "proj_min": 30.0,
-      "blowout_applied": false,
-      "min_boost": 0.4,
+      "game_idx": 2,
+      "player_id": 1627741,
+      "matchup": "BOS @ CHI",
+      "player": "Buddy Hield",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 18.4,
+      "base_min_last5": 18.2,
+      "proj_min": 16.0,
+      "blowout_applied": true,
+      "min_boost": 0.1,
       "inj_status": "",
-      "ppm": 0.4863,
-      "rpm": 0.3973,
-      "apm": 0.1096,
-      "def_mult": 1.0199,
-      "proj_pts": 14.9,
-      "proj_reb": 11.9,
-      "proj_ast": 3.3,
+      "ppm": 0.5611,
+      "rpm": 0.1722,
+      "apm": 0.1222,
+      "def_mult": 0.9553,
+      "proj_pts": 8.6,
+      "proj_reb": 2.8,
+      "proj_ast": 1.9,
       "last5_pts": [
+        12,
+        8,
         25,
-        14,
-        9,
-        20,
-        22
+        0,
+        3
       ],
       "last5_reb": [
-        12,
-        7,
-        9,
-        15,
-        19
+        1,
+        1,
+        4,
+        2,
+        4
       ],
       "last5_ast": [
-        7,
+        3,
+        1,
+        3,
         2,
-        2,
-        4,
         3
+      ]
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1630581,
+      "matchup": "BOS @ CHI",
+      "player": "Josh Giddey",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 29.2,
+      "base_min_last5": 28.8,
+      "proj_min": 26.9,
+      "blowout_applied": true,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.378,
+      "rpm": 0.268,
+      "apm": 0.2955,
+      "def_mult": 0.9553,
+      "proj_pts": 9.7,
+      "proj_reb": 7.3,
+      "proj_ast": 7.6,
+      "last5_pts": [
+        15,
+        11,
+        5,
+        14,
+        2
+      ],
+      "last5_reb": [
+        11,
+        7,
+        7,
+        10,
+        4
+      ],
+      "last5_ast": [
+        12,
+        9,
+        7,
+        14,
+        6
       ],
       "book_props": {
         "PTS": {
-          "line": 13.5,
+          "line": 10.5,
           "book": "draftkings",
-          "over": -125,
-          "under": -102
+          "over": -122,
+          "under": -105
         }
       }
     },
     {
-      "game_idx": 7,
-      "player_id": 1629631,
-      "matchup": "PHI @ SAC",
-      "player": "De'Andre Hunter",
-      "team": "SAC",
-      "opp": "PHI",
-      "base_min": 32.9,
-      "base_min_last5": 32.4,
-      "proj_min": 33.3,
-      "blowout_applied": false,
-      "min_boost": 0.4,
+      "game_idx": 2,
+      "player_id": 1630172,
+      "matchup": "BOS @ CHI",
+      "player": "Patrick Williams",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 19.4,
+      "base_min_last5": 19.4,
+      "proj_min": 17.0,
+      "blowout_applied": true,
+      "min_boost": 0.1,
       "inj_status": "",
-      "ppm": 0.4438,
-      "rpm": 0.1479,
-      "apm": 0.0621,
-      "def_mult": 1.0199,
-      "proj_pts": 15.1,
-      "proj_reb": 4.9,
-      "proj_ast": 2.1,
+      "ppm": 0.3399,
+      "rpm": 0.1503,
+      "apm": 0.0915,
+      "def_mult": 0.9553,
+      "proj_pts": 5.5,
+      "proj_reb": 2.6,
+      "proj_ast": 1.5,
       "last5_pts": [
+        6,
         9,
+        8,
         5,
-        18,
-        18,
-        12
+        11
       ],
       "last5_reb": [
-        7,
-        3,
-        5,
-        4,
-        6
-      ],
-      "last5_ast": [
-        4,
         1,
-        1,
+        4,
+        6,
         3,
         3
       ],
+      "last5_ast": [
+        1,
+        0,
+        5,
+        3,
+        0
+      ]
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1629651,
+      "matchup": "BOS @ CHI",
+      "player": "Nic Claxton",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 25.9,
+      "base_min_last5": 27.2,
+      "proj_min": 23.6,
+      "blowout_applied": true,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.413,
+      "rpm": 0.2955,
+      "apm": 0.081,
+      "def_mult": 0.9553,
+      "proj_pts": 9.3,
+      "proj_reb": 7.1,
+      "proj_ast": 1.8,
+      "last5_pts": [
+        12,
+        18,
+        9,
+        17,
+        6
+      ],
+      "last5_reb": [
+        10,
+        15,
+        9,
+        9,
+        4
+      ],
+      "last5_ast": [
+        5,
+        1,
+        3,
+        3,
+        1
+      ],
       "book_props": {
         "PTS": {
-          "line": 13.5,
+          "line": 9.5,
+          "book": "draftkings",
+          "over": -107,
+          "under": -119
+        }
+      }
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1630200,
+      "matchup": "BOS @ CHI",
+      "player": "Tre Jones",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 21.1,
+      "base_min_last5": 21.6,
+      "proj_min": 18.7,
+      "blowout_applied": true,
+      "min_boost": 0.1,
+      "inj_status": "",
+      "ppm": 0.7101,
+      "rpm": 0.1111,
+      "apm": 0.2222,
+      "def_mult": 0.9553,
+      "proj_pts": 12.7,
+      "proj_reb": 2.1,
+      "proj_ast": 4.0,
+      "last5_pts": [
+        13,
+        15,
+        15,
+        12,
+        23
+      ],
+      "last5_reb": [
+        1,
+        5,
+        2,
+        5,
+        1
+      ],
+      "last5_ast": [
+        2,
+        4,
+        6,
+        4,
+        5
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 11.5,
           "book": "draftkings",
           "over": -110,
           "under": -116
@@ -5510,49 +2012,312 @@
       }
     },
     {
-      "game_idx": 7,
-      "player_id": 1643411,
-      "matchup": "PHI @ SAC",
-      "player": "Darius Acuff Jr.",
-      "team": "SAC",
-      "opp": "PHI",
-      "base_min": 36.0,
-      "base_min_last5": 35.4,
-      "proj_min": 36.4,
-      "blowout_applied": false,
-      "min_boost": 0.4,
+      "game_idx": 2,
+      "player_id": 1626181,
+      "matchup": "BOS @ CHI",
+      "player": "Norman Powell",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 28.7,
+      "base_min_last5": 28.6,
+      "proj_min": 26.4,
+      "blowout_applied": true,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.6842,
-      "rpm": 0.0886,
-      "apm": 0.2022,
-      "def_mult": 1.0199,
-      "proj_pts": 25.4,
-      "proj_reb": 3.2,
-      "proj_ast": 7.5,
+      "ppm": 0.7413,
+      "rpm": 0.0656,
+      "apm": 0.0541,
+      "def_mult": 0.9553,
+      "proj_pts": 18.7,
+      "proj_reb": 1.8,
+      "proj_ast": 1.4,
       "last5_pts": [
-        37,
-        28,
         17,
-        25,
-        20
+        21,
+        12,
+        40,
+        16
       ],
       "last5_reb": [
-        0,
         3,
         1,
+        0,
+        2,
+        4
+      ],
+      "last5_ast": [
+        0,
+        0,
+        4,
+        3,
+        0
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 18.5,
+          "book": "draftkings",
+          "over": -124,
+          "under": -103
+        }
+      }
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1643637,
+      "matchup": "BOS @ CHI",
+      "player": "Jaylin Sellers",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 18.9,
+      "base_min_last5": 21.0,
+      "proj_min": 16.5,
+      "blowout_applied": true,
+      "min_boost": 0.1,
+      "inj_status": "",
+      "ppm": 0.5238,
+      "rpm": 0.0952,
+      "apm": 0.1429,
+      "def_mult": 0.9553,
+      "proj_pts": 8.3,
+      "proj_reb": 1.6,
+      "proj_ast": 2.3,
+      "last5_pts": [
+        11
+      ],
+      "last5_reb": [
+        2
+      ],
+      "last5_ast": [
+        3
+      ]
+    },
+    {
+      "game_idx": 2,
+      "player_id": 1643410,
+      "matchup": "BOS @ CHI",
+      "player": "Caleb Wilson",
+      "team": "CHI",
+      "opp": "BOS",
+      "base_min": 20.4,
+      "base_min_last5": 20.5,
+      "proj_min": 18.0,
+      "blowout_applied": true,
+      "min_boost": 0.1,
+      "inj_status": "",
+      "ppm": 0.3902,
+      "rpm": 0.1951,
+      "apm": 0.0976,
+      "def_mult": 0.9553,
+      "proj_pts": 6.7,
+      "proj_reb": 3.6,
+      "proj_ast": 1.7,
+      "last5_pts": [
+        8,
+        8
+      ],
+      "last5_reb": [
+        4,
+        4
+      ],
+      "last5_ast": [
+        2,
+        2
+      ]
+    },
+    {
+      "game_idx": 3,
+      "player_id": 2544,
+      "matchup": "PHI @ PHX",
+      "player": "LeBron James",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 31.2,
+      "base_min_last5": 31.2,
+      "proj_min": 31.2,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.5914,
+      "rpm": 0.1984,
+      "apm": 0.1984,
+      "def_mult": 1.0121,
+      "proj_pts": 18.7,
+      "proj_reb": 6.0,
+      "proj_ast": 6.3,
+      "last5_pts": [
+        16,
+        24,
+        21,
+        21,
+        14
+      ],
+      "last5_reb": [
+        10,
+        12,
+        5,
+        7,
+        1
+      ],
+      "last5_ast": [
+        11,
+        6,
+        9,
+        6,
+        6
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 18.5,
+          "book": "fanduel",
+          "over": 102,
+          "under": -136
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1627759,
+      "matchup": "PHI @ PHX",
+      "player": "Jaylen Brown",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 29.2,
+      "base_min_last5": 29.0,
+      "proj_min": 29.2,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "Day-To-Day",
+      "ppm": 0.5172,
+      "rpm": 0.1517,
+      "apm": 0.0966,
+      "def_mult": 1.0121,
+      "proj_pts": 15.3,
+      "proj_reb": 4.3,
+      "proj_ast": 2.9,
+      "last5_pts": [
+        12,
+        12,
+        20,
+        25,
+        6
+      ],
+      "last5_reb": [
+        8,
+        3,
+        5,
         3,
         3
       ],
       "last5_ast": [
-        5,
-        11,
+        1,
+        3,
         6,
-        12,
-        11
+        2,
+        2
       ],
       "book_props": {
         "PTS": {
-          "line": 23.5,
+          "line": 21.5,
+          "book": "draftkings",
+          "over": -108,
+          "under": -118
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1630178,
+      "matchup": "PHI @ PHX",
+      "player": "Tyrese Maxey",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 32.9,
+      "base_min_last5": 33.2,
+      "proj_min": 32.9,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.6825,
+      "rpm": 0.095,
+      "apm": 0.1246,
+      "def_mult": 1.0121,
+      "proj_pts": 22.7,
+      "proj_reb": 3.1,
+      "proj_ast": 4.1,
+      "last5_pts": [
+        18,
+        39,
+        29,
+        17,
+        18
+      ],
+      "last5_reb": [
+        2,
+        5,
+        4,
+        6,
+        1
+      ],
+      "last5_ast": [
+        9,
+        8,
+        4,
+        2,
+        3
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 26.5,
+          "book": "draftkings",
+          "over": -124,
+          "under": -103
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1642845,
+      "matchup": "PHI @ PHX",
+      "player": "VJ Edgecombe",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 33.6,
+      "base_min_last5": 32.8,
+      "proj_min": 33.6,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.3538,
+      "rpm": 0.1316,
+      "apm": 0.1257,
+      "def_mult": 1.0121,
+      "proj_pts": 12.0,
+      "proj_reb": 4.3,
+      "proj_ast": 4.3,
+      "last5_pts": [
+        16,
+        16,
+        21,
+        7,
+        9
+      ],
+      "last5_reb": [
+        4,
+        5,
+        6,
+        1,
+        7
+      ],
+      "last5_ast": [
+        4,
+        4,
+        4,
+        3,
+        5
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 14.5,
           "book": "draftkings",
           "over": -116,
           "under": -110
@@ -5560,245 +2325,513 @@
       }
     },
     {
-      "game_idx": 7,
-      "player_id": 1630173,
-      "matchup": "PHI @ SAC",
-      "player": "Precious Achiuwa",
-      "team": "SAC",
-      "opp": "PHI",
-      "base_min": 30.9,
-      "base_min_last5": 34.0,
-      "proj_min": 31.3,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.3792,
-      "rpm": 0.2156,
-      "apm": 0.0446,
-      "def_mult": 1.0199,
-      "proj_pts": 12.1,
-      "proj_reb": 6.7,
-      "proj_ast": 1.4,
-      "last5_pts": [
-        8,
-        18,
-        7,
-        8,
-        21
-      ],
-      "last5_reb": [
-        5,
-        7,
-        2,
-        5,
-        11
-      ],
-      "last5_ast": [
-        1,
-        1,
-        3,
-        1,
-        2
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 11.5,
-          "book": "draftkings",
-          "over": -120,
-          "under": -106
-        }
-      }
-    },
-    {
-      "game_idx": 7,
-      "player_id": 203897,
-      "matchup": "PHI @ SAC",
-      "player": "Zach LaVine",
-      "team": "SAC",
-      "opp": "PHI",
-      "base_min": 30.3,
-      "base_min_last5": 29.6,
-      "proj_min": 30.7,
-      "blowout_applied": false,
-      "min_boost": 0.4,
-      "inj_status": "",
-      "ppm": 0.6124,
-      "rpm": 0.1196,
-      "apm": 0.0813,
-      "def_mult": 1.0199,
-      "proj_pts": 19.1,
-      "proj_reb": 3.7,
-      "proj_ast": 2.5,
-      "last5_pts": [
-        19,
-        25,
-        7,
-        19,
-        24
-      ],
-      "last5_reb": [
-        5,
-        2,
-        1,
-        4,
-        2
-      ],
-      "last5_ast": [
-        4,
-        3,
-        2,
-        3,
-        0
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 17.5,
-          "book": "draftkings",
-          "over": -120,
-          "under": -106
-        }
-      }
-    },
-    {
-      "game_idx": 8,
-      "player_id": 1631222,
-      "matchup": "HOU @ LAL",
-      "player": "Jake LaRavia",
-      "team": "LAL",
-      "opp": "HOU",
-      "base_min": 26.5,
-      "base_min_last5": 27.4,
-      "proj_min": 26.5,
+      "game_idx": 3,
+      "player_id": 1629731,
+      "matchup": "PHI @ PHX",
+      "player": "Dean Wade",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 20.2,
+      "base_min_last5": 20.4,
+      "proj_min": 20.2,
       "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.2971,
-      "rpm": 0.1548,
-      "apm": 0.0795,
-      "def_mult": 0.9871,
-      "proj_pts": 7.8,
-      "proj_reb": 4.1,
-      "proj_ast": 2.1,
+      "ppm": 0.248,
+      "rpm": 0.16,
+      "apm": 0.08,
+      "def_mult": 1.0121,
+      "proj_pts": 5.1,
+      "proj_reb": 3.2,
+      "proj_ast": 1.6,
       "last5_pts": [
-        8,
+        6,
         5,
-        4,
-        9,
-        11
+        5,
+        6,
+        6
       ],
       "last5_reb": [
+        2,
+        3,
         4,
         5,
+        1
+      ],
+      "last5_ast": [
+        0,
+        0,
         3,
-        5,
+        2,
+        1
+      ]
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1631230,
+      "matchup": "PHI @ PHX",
+      "player": "Dominick Barlow",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 21.2,
+      "base_min_last5": 21.0,
+      "proj_min": 21.2,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.402,
+      "rpm": 0.1608,
+      "apm": 0.0302,
+      "def_mult": 1.0121,
+      "proj_pts": 8.6,
+      "proj_reb": 3.3,
+      "proj_ast": 0.6,
+      "last5_pts": [
+        22,
+        6,
+        10,
+        4,
+        4
+      ],
+      "last5_reb": [
+        3,
+        4,
+        4,
+        1,
         2
       ],
       "last5_ast": [
+        2,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "game_idx": 3,
+      "player_id": 203484,
+      "matchup": "PHI @ PHX",
+      "player": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 21.2,
+      "base_min_last5": 17.8,
+      "proj_min": 21.2,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.2105,
+      "rpm": 0.0813,
+      "apm": 0.0431,
+      "def_mult": 1.0121,
+      "proj_pts": 4.5,
+      "proj_reb": 1.7,
+      "proj_ast": 0.9,
+      "last5_pts": [
+        0,
+        6,
+        6,
+        5,
+        3
+      ],
+      "last5_reb": [
+        0,
+        1,
         3,
+        4,
+        3
+      ],
+      "last5_ast": [
+        0,
         1,
         0,
         1,
-        3
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 6.5,
-          "book": "draftkings",
-          "over": -125,
-          "under": -102
-        }
-      }
+        1
+      ]
     },
     {
-      "game_idx": 8,
-      "player_id": 1631117,
-      "matchup": "HOU @ LAL",
-      "player": "Walker Kessler",
-      "team": "LAL",
-      "opp": "HOU",
-      "base_min": 31.3,
-      "base_min_last5": 30.2,
-      "proj_min": 31.3,
+      "game_idx": 3,
+      "player_id": 1629014,
+      "matchup": "PHI @ PHX",
+      "player": "Anfernee Simons",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 21.0,
+      "base_min_last5": 20.8,
+      "proj_min": 21.0,
       "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.2822,
-      "rpm": 0.3589,
-      "apm": 0.0906,
-      "def_mult": 0.9871,
-      "proj_pts": 8.7,
-      "proj_reb": 11.3,
-      "proj_ast": 2.8,
+      "ppm": 0.351,
+      "rpm": 0.0769,
+      "apm": 0.0673,
+      "def_mult": 1.0121,
+      "proj_pts": 7.5,
+      "proj_reb": 1.6,
+      "proj_ast": 1.4,
       "last5_pts": [
         5,
-        7,
-        5,
         17,
-        12
+        9,
+        12,
+        5
+      ],
+      "last5_reb": [
+        2,
+        4,
+        1,
+        2,
+        0
+      ],
+      "last5_ast": [
+        3,
+        1,
+        4,
+        2,
+        0
+      ]
+    },
+    {
+      "game_idx": 3,
+      "player_id": 203954,
+      "matchup": "PHI @ PHX",
+      "player": "Joel Embiid",
+      "team": "PHI",
+      "opp": "PHX",
+      "base_min": 30.4,
+      "base_min_last5": 30.8,
+      "proj_min": 30.4,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.6574,
+      "rpm": 0.2731,
+      "apm": 0.1204,
+      "def_mult": 1.0121,
+      "proj_pts": 20.2,
+      "proj_reb": 8.1,
+      "proj_ast": 3.7,
+      "last5_pts": [
+        18,
+        16,
+        30,
+        26,
+        14
       ],
       "last5_reb": [
         11,
-        15,
-        4,
-        20,
-        8
+        10,
+        3,
+        9,
+        11
       ],
       "last5_ast": [
-        3,
         1,
+        4,
+        1,
+        4,
+        5
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 21.5,
+          "book": "fanduel",
+          "over": -102,
+          "under": -130
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1628970,
+      "matchup": "PHI @ PHX",
+      "player": "Miles Bridges",
+      "team": "PHX",
+      "opp": "PHI",
+      "base_min": 33.5,
+      "base_min_last5": 35.2,
+      "proj_min": 33.8,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.5621,
+      "rpm": 0.1677,
+      "apm": 0.059,
+      "def_mult": 0.9937,
+      "proj_pts": 18.9,
+      "proj_reb": 5.5,
+      "proj_ast": 2.0,
+      "last5_pts": [
+        21,
+        16,
+        8,
+        23,
+        19
+      ],
+      "last5_reb": [
+        8,
+        5,
+        4,
+        4,
+        6
+      ],
+      "last5_ast": [
+        2,
+        4,
+        0,
+        1,
+        1
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 16.5,
+          "book": "draftkings",
+          "over": -124,
+          "under": -103
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1642863,
+      "matchup": "PHI @ PHX",
+      "player": "Khaman Maluach",
+      "team": "PHX",
+      "opp": "PHI",
+      "base_min": 23.0,
+      "base_min_last5": 21.8,
+      "proj_min": 23.2,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.2888,
+      "rpm": 0.3233,
+      "apm": 0.0345,
+      "def_mult": 0.9937,
+      "proj_pts": 6.7,
+      "proj_reb": 7.3,
+      "proj_ast": 0.8,
+      "last5_pts": [
+        2,
+        10,
+        4,
+        2,
+        4
+      ],
+      "last5_reb": [
+        9,
+        6,
+        4,
+        7,
+        6
+      ],
+      "last5_ast": [
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 8.5,
+          "book": "draftkings",
+          "over": -110,
+          "under": -116
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1626164,
+      "matchup": "PHI @ PHX",
+      "player": "Devin Booker",
+      "team": "PHX",
+      "opp": "PHI",
+      "base_min": 36.2,
+      "base_min_last5": 36.2,
+      "proj_min": 36.5,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.8643,
+      "rpm": 0.0997,
+      "apm": 0.1191,
+      "def_mult": 0.9937,
+      "proj_pts": 31.4,
+      "proj_reb": 3.6,
+      "proj_ast": 4.3,
+      "last5_pts": [
+        32,
+        31,
+        26,
+        40,
+        35
+      ],
+      "last5_reb": [
+        1,
+        5,
+        2,
+        4,
+        9
+      ],
+      "last5_ast": [
+        4,
+        4,
+        1,
+        7,
+        5
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 29.5,
+          "book": "draftkings",
+          "over": -105,
+          "under": -121
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1631221,
+      "matchup": "PHI @ PHX",
+      "player": "Collin Gillespie",
+      "team": "PHX",
+      "opp": "PHI",
+      "base_min": 25.9,
+      "base_min_last5": 26.0,
+      "proj_min": 26.1,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.4383,
+      "rpm": 0.0988,
+      "apm": 0.1852,
+      "def_mult": 0.9937,
+      "proj_pts": 11.4,
+      "proj_reb": 2.5,
+      "proj_ast": 4.8,
+      "last5_pts": [
+        11,
+        14,
+        25,
+        6,
+        3
+      ],
+      "last5_reb": [
         0,
         3,
+        4,
+        3,
+        0
+      ],
+      "last5_ast": [
+        2,
+        5,
+        4,
+        8,
         3
       ],
       "book_props": {
         "PTS": {
           "line": 10.5,
           "book": "draftkings",
-          "over": -115,
-          "under": -111
+          "over": -111,
+          "under": -114
         }
       }
     },
     {
-      "game_idx": 8,
-      "player_id": 1629680,
-      "matchup": "HOU @ LAL",
-      "player": "Matisse Thybulle",
-      "team": "LAL",
-      "opp": "HOU",
-      "base_min": 24.9,
-      "base_min_last5": 20.2,
-      "proj_min": 24.9,
+      "game_idx": 3,
+      "player_id": 1642345,
+      "matchup": "PHI @ PHX",
+      "player": "Oso Ighodaro",
+      "team": "PHX",
+      "opp": "PHI",
+      "base_min": 22.6,
+      "base_min_last5": 24.4,
+      "proj_min": 22.8,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.2059,
-      "rpm": 0.1078,
-      "apm": 0.0588,
-      "def_mult": 0.9871,
-      "proj_pts": 5.1,
-      "proj_reb": 2.7,
-      "proj_ast": 1.4,
+      "ppm": 0.1705,
+      "rpm": 0.2028,
+      "apm": 0.0968,
+      "def_mult": 0.9937,
+      "proj_pts": 3.9,
+      "proj_reb": 4.5,
+      "proj_ast": 2.2,
       "last5_pts": [
         4,
-        13,
-        0,
-        3,
-        0
+        4,
+        4,
+        4,
+        6
       ],
       "last5_reb": [
+        3,
         1,
-        2,
         4,
-        1,
-        0
+        9,
+        7
       ],
       "last5_ast": [
+        1,
+        2,
+        3,
+        3,
+        2
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 5.5,
+          "book": "draftkings",
+          "over": -113,
+          "under": -112
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1642346,
+      "matchup": "PHI @ PHX",
+      "player": "Ryan Dunn",
+      "team": "PHX",
+      "opp": "PHI",
+      "base_min": 22.4,
+      "base_min_last5": 22.2,
+      "proj_min": 22.6,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.229,
+      "rpm": 0.215,
+      "apm": 0.0607,
+      "def_mult": 0.9937,
+      "proj_pts": 5.1,
+      "proj_reb": 4.7,
+      "proj_ast": 1.4,
+      "last5_pts": [
+        14,
+        7,
+        6,
+        4,
+        2
+      ],
+      "last5_reb": [
+        7,
+        5,
+        5,
+        1,
+        6
+      ],
+      "last5_ast": [
+        3,
         2,
         0,
         0,
-        3,
-        0
+        2
       ],
       "book_props": {
         "PTS": {
@@ -5810,283 +2843,1091 @@
       }
     },
     {
-      "game_idx": 8,
-      "player_id": 1630559,
-      "matchup": "HOU @ LAL",
-      "player": "Austin Reaves",
-      "team": "LAL",
-      "opp": "HOU",
-      "base_min": 35.0,
-      "base_min_last5": 34.4,
-      "proj_min": 35.0,
+      "game_idx": 3,
+      "player_id": 1627749,
+      "matchup": "PHI @ PHX",
+      "player": "Dejounte Murray",
+      "team": "PHX",
+      "opp": "PHI",
+      "base_min": 25.0,
+      "base_min_last5": 26.4,
+      "proj_min": 25.2,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.81,
-      "rpm": 0.1308,
-      "apm": 0.1869,
-      "def_mult": 0.9871,
-      "proj_pts": 28.0,
-      "proj_reb": 4.6,
-      "proj_ast": 6.5,
+      "ppm": 0.4792,
+      "rpm": 0.125,
+      "apm": 0.1292,
+      "def_mult": 0.9937,
+      "proj_pts": 12.0,
+      "proj_reb": 3.1,
+      "proj_ast": 3.2,
       "last5_pts": [
-        40,
-        25,
+        23,
+        9,
+        3,
         18,
-        16,
-        35
+        15
       ],
       "last5_reb": [
-        3,
-        7,
-        3,
         2,
-        6
+        0,
+        2,
+        5,
+        3
       ],
       "last5_ast": [
-        9,
         6,
-        4,
-        6,
-        8
+        1,
+        3,
+        5,
+        5
       ],
       "book_props": {
         "PTS": {
-          "line": 24.5,
+          "line": 14.5,
           "book": "draftkings",
-          "over": -116,
+          "over": -108,
+          "under": -118
+        }
+      }
+    },
+    {
+      "game_idx": 3,
+      "player_id": 1630692,
+      "matchup": "PHI @ PHX",
+      "player": "Jordan Goodwin",
+      "team": "PHX",
+      "opp": "PHI",
+      "base_min": 23.7,
+      "base_min_last5": 23.4,
+      "proj_min": 23.9,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.3419,
+      "rpm": 0.1838,
+      "apm": 0.1026,
+      "def_mult": 0.9937,
+      "proj_pts": 8.1,
+      "proj_reb": 4.3,
+      "proj_ast": 2.4,
+      "last5_pts": [
+        1,
+        16,
+        6,
+        9,
+        12
+      ],
+      "last5_reb": [
+        5,
+        3,
+        3,
+        6,
+        2
+      ],
+      "last5_ast": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 8.5,
+          "book": "draftkings",
+          "over": -108,
+          "under": -118
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1628384,
+      "matchup": "NYK @ UTA",
+      "player": "OG Anunoby",
+      "team": "NYK",
+      "opp": "UTA",
+      "base_min": 31.4,
+      "base_min_last5": 32.0,
+      "proj_min": 31.6,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.4661,
+      "rpm": 0.1673,
+      "apm": 0.0717,
+      "def_mult": 1.0435,
+      "proj_pts": 15.4,
+      "proj_reb": 5.3,
+      "proj_ast": 2.4,
+      "last5_pts": [
+        14,
+        8,
+        12,
+        15,
+        10
+      ],
+      "last5_reb": [
+        2,
+        6,
+        4,
+        5,
+        2
+      ],
+      "last5_ast": [
+        1,
+        3,
+        3,
+        3,
+        2
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 15.5,
+          "book": "draftkings",
+          "over": -117,
           "under": -109
         }
       }
     },
     {
-      "game_idx": 8,
-      "player_id": 1629656,
-      "matchup": "HOU @ LAL",
-      "player": "Quentin Grimes",
-      "team": "LAL",
-      "opp": "HOU",
-      "base_min": 30.3,
-      "base_min_last5": 28.2,
-      "proj_min": 30.3,
+      "game_idx": 4,
+      "player_id": 1626157,
+      "matchup": "NYK @ UTA",
+      "player": "Karl-Anthony Towns",
+      "team": "NYK",
+      "opp": "UTA",
+      "base_min": 34.8,
+      "base_min_last5": 35.4,
+      "proj_min": 35.0,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.4689,
-      "rpm": 0.1062,
-      "apm": 0.0952,
-      "def_mult": 0.9871,
-      "proj_pts": 14.0,
-      "proj_reb": 3.2,
-      "proj_ast": 2.8,
+      "ppm": 0.6035,
+      "rpm": 0.3936,
+      "apm": 0.0991,
+      "def_mult": 1.0435,
+      "proj_pts": 22.1,
+      "proj_reb": 13.9,
+      "proj_ast": 3.6,
       "last5_pts": [
-        23,
-        18,
-        4,
-        3,
-        9
+        24,
+        15,
+        22,
+        22,
+        23
       ],
       "last5_reb": [
-        3,
-        2,
-        4,
-        3,
-        2
+        13,
+        11,
+        15,
+        19,
+        15
       ],
       "last5_ast": [
-        5,
-        5,
+        4,
         2,
-        0,
-        3
-      ]
+        3,
+        6,
+        4
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 20.5,
+          "book": "draftkings",
+          "over": -113,
+          "under": -113
+        }
+      }
     },
     {
-      "game_idx": 8,
-      "player_id": 1630533,
-      "matchup": "HOU @ LAL",
-      "player": "Ziaire Williams",
-      "team": "LAL",
-      "opp": "HOU",
-      "base_min": 19.1,
-      "base_min_last5": 19.6,
-      "proj_min": 19.1,
+      "game_idx": 4,
+      "player_id": 1628404,
+      "matchup": "NYK @ UTA",
+      "player": "Josh Hart",
+      "team": "NYK",
+      "opp": "UTA",
+      "base_min": 34.1,
+      "base_min_last5": 35.2,
+      "proj_min": 34.3,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.3829,
-      "rpm": 0.1257,
-      "apm": 0.0457,
-      "def_mult": 0.9871,
-      "proj_pts": 7.2,
-      "proj_reb": 2.4,
-      "proj_ast": 0.9,
+      "ppm": 0.287,
+      "rpm": 0.2085,
+      "apm": 0.1541,
+      "def_mult": 1.0435,
+      "proj_pts": 10.3,
+      "proj_reb": 7.2,
+      "proj_ast": 5.5,
       "last5_pts": [
+        3,
+        17,
+        11,
+        9,
+        5
+      ],
+      "last5_reb": [
+        11,
         10,
-        4,
-        16,
-        5,
-        3
-      ],
-      "last5_reb": [
-        4,
-        2,
-        1,
-        3,
-        1
+        7,
+        8,
+        7
       ],
       "last5_ast": [
-        2,
-        0,
-        0,
-        1,
-        0
-      ]
+        6,
+        3,
+        9,
+        4,
+        8
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 9.5,
+          "book": "draftkings",
+          "over": 101,
+          "under": -129
+        }
+      }
     },
     {
-      "game_idx": 8,
-      "player_id": 201142,
-      "matchup": "HOU @ LAL",
-      "player": "Kevin Durant",
-      "team": "HOU",
-      "opp": "LAL",
-      "base_min": 33.4,
-      "base_min_last5": 32.0,
-      "proj_min": 33.4,
+      "game_idx": 4,
+      "player_id": 1628969,
+      "matchup": "NYK @ UTA",
+      "player": "Mikal Bridges",
+      "team": "NYK",
+      "opp": "UTA",
+      "base_min": 36.6,
+      "base_min_last5": 37.0,
+      "proj_min": 36.8,
       "blowout_applied": false,
-      "min_boost": 0.0,
+      "min_boost": 0.2,
       "inj_status": "",
-      "ppm": 0.6686,
-      "rpm": 0.1036,
-      "apm": 0.1272,
-      "def_mult": 1.0127,
-      "proj_pts": 22.6,
-      "proj_reb": 3.5,
+      "ppm": 0.4667,
+      "rpm": 0.0972,
+      "apm": 0.1111,
+      "def_mult": 1.0435,
+      "proj_pts": 17.9,
+      "proj_reb": 3.6,
       "proj_ast": 4.3,
       "last5_pts": [
-        18,
-        26,
-        21,
-        16,
-        21
+        27,
+        0,
+        27,
+        14,
+        18
       ],
       "last5_reb": [
-        4,
+        0,
         6,
         1,
+        6,
+        5
+      ],
+      "last5_ast": [
+        2,
+        5,
+        4,
+        5,
+        4
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 14.5,
+          "book": "draftkings",
+          "over": -118,
+          "under": -108
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1628973,
+      "matchup": "NYK @ UTA",
+      "player": "Jalen Brunson",
+      "team": "NYK",
+      "opp": "UTA",
+      "base_min": 37.3,
+      "base_min_last5": 37.6,
+      "proj_min": 37.6,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.7173,
+      "rpm": 0.0714,
+      "apm": 0.1667,
+      "def_mult": 1.0435,
+      "proj_pts": 28.1,
+      "proj_reb": 2.7,
+      "proj_ast": 6.5,
+      "last5_pts": [
+        27,
+        32,
+        29,
+        28,
+        25
+      ],
+      "last5_reb": [
+        3,
+        7,
+        2,
         1,
         1
       ],
       "last5_ast": [
+        7,
+        5,
+        7,
+        4,
+        12
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 27.5,
+          "book": "draftkings",
+          "over": -103,
+          "under": -124
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1629013,
+      "matchup": "NYK @ UTA",
+      "player": "Landry Shamet",
+      "team": "NYK",
+      "opp": "UTA",
+      "base_min": 26.3,
+      "base_min_last5": 29.4,
+      "proj_min": 26.5,
+      "blowout_applied": false,
+      "min_boost": 0.2,
+      "inj_status": "",
+      "ppm": 0.4144,
+      "rpm": 0.1215,
+      "apm": 0.0497,
+      "def_mult": 1.0435,
+      "proj_pts": 11.4,
+      "proj_reb": 3.3,
+      "proj_ast": 1.4,
+      "last5_pts": [
+        6,
+        17,
+        19,
         3,
+        15
+      ],
+      "last5_reb": [
+        3,
+        3,
+        5,
+        2,
+        7
+      ],
+      "last5_ast": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 8.5,
+          "book": "draftkings",
+          "over": -130,
+          "under": 102
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1628374,
+      "matchup": "NYK @ UTA",
+      "player": "Lauri Markkanen",
+      "team": "UTA",
+      "opp": "NYK",
+      "base_min": 34.1,
+      "base_min_last5": 35.4,
+      "proj_min": 34.6,
+      "blowout_applied": false,
+      "min_boost": 0.5,
+      "inj_status": "",
+      "ppm": 0.5862,
+      "rpm": 0.1724,
+      "apm": 0.0517,
+      "def_mult": 0.995,
+      "proj_pts": 20.2,
+      "proj_reb": 6.0,
+      "proj_ast": 1.8,
+      "last5_pts": [
+        25,
+        19,
+        30,
+        20,
+        13
+      ],
+      "last5_reb": [
+        4,
+        8,
+        5,
+        9,
+        4
+      ],
+      "last5_ast": [
         3,
         2,
-        3,
+        1,
+        2,
         3
       ],
       "book_props": {
         "PTS": {
           "line": 20.5,
           "book": "draftkings",
-          "over": -121,
-          "under": -106
+          "over": -105,
+          "under": -121
         }
       }
     },
     {
-      "game_idx": 8,
-      "player_id": 1631095,
-      "matchup": "HOU @ LAL",
-      "player": "Jabari Smith Jr.",
+      "game_idx": 4,
+      "player_id": 1641718,
+      "matchup": "NYK @ UTA",
+      "player": "Keyonte George",
+      "team": "UTA",
+      "opp": "NYK",
+      "base_min": 34.7,
+      "base_min_last5": 34.6,
+      "proj_min": 35.2,
+      "blowout_applied": false,
+      "min_boost": 0.5,
+      "inj_status": "",
+      "ppm": 0.5452,
+      "rpm": 0.0933,
+      "apm": 0.2741,
+      "def_mult": 0.995,
+      "proj_pts": 19.1,
+      "proj_reb": 3.3,
+      "proj_ast": 9.6,
+      "last5_pts": [
+        21,
+        17,
+        17,
+        21,
+        9
+      ],
+      "last5_reb": [
+        1,
+        3,
+        6,
+        6,
+        1
+      ],
+      "last5_ast": [
+        14,
+        8,
+        17,
+        12,
+        5
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 18.5,
+          "book": "draftkings",
+          "over": -121,
+          "under": -105
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1642846,
+      "matchup": "NYK @ UTA",
+      "player": "Ace Bailey",
+      "team": "UTA",
+      "opp": "NYK",
+      "base_min": 31.4,
+      "base_min_last5": 32.0,
+      "proj_min": 31.9,
+      "blowout_applied": false,
+      "min_boost": 0.5,
+      "inj_status": "",
+      "ppm": 0.5566,
+      "rpm": 0.1262,
+      "apm": 0.0453,
+      "def_mult": 0.995,
+      "proj_pts": 17.7,
+      "proj_reb": 4.1,
+      "proj_ast": 1.4,
+      "last5_pts": [
+        19,
+        13,
+        22,
+        24,
+        18
+      ],
+      "last5_reb": [
+        6,
+        9,
+        3,
+        4,
+        3
+      ],
+      "last5_ast": [
+        0,
+        2,
+        1,
+        0,
+        5
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 14.5,
+          "book": "draftkings",
+          "over": -102,
+          "under": -126
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1641729,
+      "matchup": "NYK @ UTA",
+      "player": "Brice Sensabaugh",
+      "team": "UTA",
+      "opp": "NYK",
+      "base_min": 23.2,
+      "base_min_last5": 19.0,
+      "proj_min": 23.6,
+      "blowout_applied": false,
+      "min_boost": 0.4,
+      "inj_status": "",
+      "ppm": 0.5652,
+      "rpm": 0.187,
+      "apm": 0.0391,
+      "def_mult": 0.995,
+      "proj_pts": 13.2,
+      "proj_reb": 4.5,
+      "proj_ast": 0.9,
+      "last5_pts": [
+        0,
+        7,
+        8,
+        9,
+        20
+      ],
+      "last5_reb": [
+        2,
+        1,
+        2,
+        2,
+        1
+      ],
+      "last5_ast": [
+        0,
+        3,
+        0,
+        0,
+        3
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 7.5,
+          "book": "draftkings",
+          "over": -105,
+          "under": -121
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1629637,
+      "matchup": "NYK @ UTA",
+      "player": "Jaxson Hayes",
+      "team": "UTA",
+      "opp": "NYK",
+      "base_min": 23.3,
+      "base_min_last5": 23.8,
+      "proj_min": 23.7,
+      "blowout_applied": false,
+      "min_boost": 0.4,
+      "inj_status": "",
+      "ppm": 0.4978,
+      "rpm": 0.2335,
+      "apm": 0.0837,
+      "def_mult": 0.995,
+      "proj_pts": 11.7,
+      "proj_reb": 5.6,
+      "proj_ast": 2.0,
+      "last5_pts": [
+        10,
+        12,
+        11,
+        19,
+        1
+      ],
+      "last5_reb": [
+        4,
+        6,
+        6,
+        7,
+        5
+      ],
+      "last5_ast": [
+        2,
+        1,
+        1,
+        5,
+        0
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 8.5,
+          "book": "draftkings",
+          "over": 109,
+          "under": -139
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1629004,
+      "matchup": "NYK @ UTA",
+      "player": "Svi Mykhailiuk",
+      "team": "UTA",
+      "opp": "NYK",
+      "base_min": 22.6,
+      "base_min_last5": 22.2,
+      "proj_min": 22.9,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.28,
+      "rpm": 0.0514,
+      "apm": 0.0686,
+      "def_mult": 0.995,
+      "proj_pts": 6.4,
+      "proj_reb": 1.2,
+      "proj_ast": 1.6,
+      "last5_pts": [
+        10,
+        6,
+        6,
+        3,
+        6
+      ],
+      "last5_reb": [
+        3,
+        0,
+        1,
+        3,
+        0
+      ],
+      "last5_ast": [
+        1,
+        0,
+        3,
+        3,
+        0
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 7.5,
+          "book": "draftkings",
+          "over": -131,
+          "under": 103
+        }
+      }
+    },
+    {
+      "game_idx": 4,
+      "player_id": 1628991,
+      "matchup": "NYK @ UTA",
+      "player": "Jaren Jackson Jr.",
+      "team": "UTA",
+      "opp": "NYK",
+      "base_min": 19.6,
+      "base_min_last5": 20.0,
+      "proj_min": 19.9,
+      "blowout_applied": false,
+      "min_boost": 0.3,
+      "inj_status": "",
+      "ppm": 0.6165,
+      "rpm": 0.2256,
+      "apm": 0.0902,
+      "def_mult": 0.995,
+      "proj_pts": 12.2,
+      "proj_reb": 4.5,
+      "proj_ast": 1.8,
+      "last5_pts": [
+        7,
+        15,
+        8,
+        10,
+        17
+      ],
+      "last5_reb": [
+        7,
+        4,
+        5,
+        7,
+        2
+      ],
+      "last5_ast": [
+        5,
+        1,
+        1,
+        2,
+        0
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 12.5,
+          "book": "draftkings",
+          "over": -126,
+          "under": -101
+        }
+      }
+    },
+    {
+      "game_idx": 5,
+      "player_id": 203110,
+      "matchup": "HOU @ GSW",
+      "player": "Draymond Green",
+      "team": "GSW",
+      "opp": "HOU",
+      "base_min": 26.0,
+      "base_min_last5": 26.6,
+      "proj_min": 26.6,
+      "blowout_applied": false,
+      "min_boost": 0.6,
+      "inj_status": "",
+      "ppm": 0.188,
+      "rpm": 0.1203,
+      "apm": 0.1805,
+      "def_mult": 0.9932,
+      "proj_pts": 5.0,
+      "proj_reb": 3.2,
+      "proj_ast": 4.8,
+      "last5_pts": [
+        8,
+        3,
+        4,
+        0,
+        10
+      ],
+      "last5_reb": [
+        3,
+        2,
+        5,
+        2,
+        4
+      ],
+      "last5_ast": [
+        2,
+        2,
+        8,
+        5,
+        7
+      ]
+    },
+    {
+      "game_idx": 5,
+      "player_id": 1630611,
+      "matchup": "HOU @ GSW",
+      "player": "Gui Santos",
+      "team": "GSW",
+      "opp": "HOU",
+      "base_min": 26.9,
+      "base_min_last5": 27.6,
+      "proj_min": 27.5,
+      "blowout_applied": false,
+      "min_boost": 0.6,
+      "inj_status": "",
+      "ppm": 0.3755,
+      "rpm": 0.1418,
+      "apm": 0.1226,
+      "def_mult": 0.9932,
+      "proj_pts": 10.3,
+      "proj_reb": 3.9,
+      "proj_ast": 3.3,
+      "last5_pts": [
+        5,
+        14,
+        17,
+        2,
+        18
+      ],
+      "last5_reb": [
+        3,
+        10,
+        6,
+        1,
+        3
+      ],
+      "last5_ast": [
+        8,
+        2,
+        3,
+        2,
+        3
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 10.5,
+          "book": "draftkings",
+          "over": -106,
+          "under": -120
+        }
+      }
+    },
+    {
+      "game_idx": 5,
+      "player_id": 1642865,
+      "matchup": "HOU @ GSW",
+      "player": "Yaxel Lendeborg",
+      "team": "GSW",
+      "opp": "HOU",
+      "base_min": 33.2,
+      "base_min_last5": 33.8,
+      "proj_min": 33.9,
+      "blowout_applied": false,
+      "min_boost": 0.7,
+      "inj_status": "",
+      "ppm": 0.5061,
+      "rpm": 0.1939,
+      "apm": 0.1697,
+      "def_mult": 0.9932,
+      "proj_pts": 17.1,
+      "proj_reb": 6.6,
+      "proj_ast": 5.7,
+      "last5_pts": [
+        16,
+        28,
+        15,
+        9,
+        13
+      ],
+      "last5_reb": [
+        4,
+        11,
+        7,
+        10,
+        4
+      ],
+      "last5_ast": [
+        4,
+        4,
+        8,
+        8,
+        6
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 18.5,
+          "book": "draftkings",
+          "over": -111,
+          "under": -115
+        }
+      }
+    },
+    {
+      "game_idx": 5,
+      "player_id": 1641764,
+      "matchup": "HOU @ GSW",
+      "player": "Brandin Podziemski",
+      "team": "GSW",
+      "opp": "HOU",
+      "base_min": 34.0,
+      "base_min_last5": 34.2,
+      "proj_min": 34.8,
+      "blowout_applied": false,
+      "min_boost": 0.8,
+      "inj_status": "",
+      "ppm": 0.5265,
+      "rpm": 0.1294,
+      "apm": 0.1235,
+      "def_mult": 0.9932,
+      "proj_pts": 18.2,
+      "proj_reb": 4.5,
+      "proj_ast": 4.3,
+      "last5_pts": [
+        15,
+        12,
+        16,
+        24,
+        29
+      ],
+      "last5_reb": [
+        0,
+        3,
+        5,
+        5,
+        4
+      ],
+      "last5_ast": [
+        1,
+        4,
+        3,
+        1,
+        11
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 16.5,
+          "book": "draftkings",
+          "over": -108,
+          "under": -118
+        }
+      }
+    },
+    {
+      "game_idx": 5,
+      "player_id": 1629646,
+      "matchup": "HOU @ GSW",
+      "player": "Charles Bassey",
+      "team": "GSW",
+      "opp": "HOU",
+      "base_min": 24.3,
+      "base_min_last5": 17.4,
+      "proj_min": 24.8,
+      "blowout_applied": false,
+      "min_boost": 0.5,
+      "inj_status": "",
+      "ppm": 0.3889,
+      "rpm": 0.3384,
+      "apm": 0.0909,
+      "def_mult": 0.9932,
+      "proj_pts": 9.6,
+      "proj_reb": 8.5,
+      "proj_ast": 2.2,
+      "last5_pts": [
+        6,
+        2,
+        2,
+        12,
+        13
+      ],
+      "last5_reb": [
+        12,
+        2,
+        2,
+        5,
+        13
+      ],
+      "last5_ast": [
+        3,
+        0,
+        0,
+        0,
+        2
+      ],
+      "book_props": {
+        "PTS": {
+          "line": 11.5,
+          "book": "draftkings",
+          "over": -114,
+          "under": -112
+        }
+      }
+    },
+    {
+      "game_idx": 5,
+      "player_id": 201142,
+      "matchup": "HOU @ GSW",
+      "player": "Kevin Durant",
       "team": "HOU",
-      "opp": "LAL",
-      "base_min": 30.2,
-      "base_min_last5": 26.4,
-      "proj_min": 30.2,
+      "opp": "GSW",
+      "base_min": 33.2,
+      "base_min_last5": 32.6,
+      "proj_min": 33.2,
       "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.4805,
-      "rpm": 0.2148,
-      "apm": 0.0547,
-      "def_mult": 1.0127,
-      "proj_pts": 14.7,
-      "proj_reb": 6.5,
-      "proj_ast": 1.7,
+      "ppm": 0.6596,
+      "rpm": 0.0964,
+      "apm": 0.1175,
+      "def_mult": 1.0272,
+      "proj_pts": 22.5,
+      "proj_reb": 3.2,
+      "proj_ast": 4.0,
       "last5_pts": [
-        13,
-        6,
-        13,
-        14,
-        17
+        16,
+        18,
+        26,
+        21,
+        16
       ],
       "last5_reb": [
         3,
         4,
         6,
-        10,
-        8
+        1,
+        1
       ],
       "last5_ast": [
-        1,
-        1,
-        1,
+        5,
+        3,
+        3,
         2,
-        4
+        3
       ],
       "book_props": {
         "PTS": {
-          "line": 13.5,
+          "line": 21.5,
           "book": "draftkings",
-          "over": -112,
-          "under": -114
+          "over": -114,
+          "under": -112
         }
       }
     },
     {
-      "game_idx": 8,
-      "player_id": 1630578,
-      "matchup": "HOU @ LAL",
-      "player": "Alperen Sengun",
+      "game_idx": 5,
+      "player_id": 1631095,
+      "matchup": "HOU @ GSW",
+      "player": "Jabari Smith Jr.",
       "team": "HOU",
-      "opp": "LAL",
-      "base_min": 34.6,
-      "base_min_last5": 33.6,
-      "proj_min": 34.6,
+      "opp": "GSW",
+      "base_min": 31.1,
+      "base_min_last5": 25.4,
+      "proj_min": 31.1,
       "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.7161,
-      "rpm": 0.2903,
-      "apm": 0.2194,
-      "def_mult": 1.0127,
-      "proj_pts": 25.1,
-      "proj_reb": 10.1,
-      "proj_ast": 7.7,
+      "ppm": 0.4604,
+      "rpm": 0.2113,
+      "apm": 0.0528,
+      "def_mult": 1.0272,
+      "proj_pts": 14.7,
+      "proj_reb": 6.6,
+      "proj_ast": 1.7,
       "last5_pts": [
-        36,
-        27,
-        26,
-        25,
-        15
+        13,
+        13,
+        6,
+        13,
+        14
       ],
       "last5_reb": [
-        18,
-        11,
-        10,
         5,
-        6
+        3,
+        4,
+        6,
+        10
       ],
       "last5_ast": [
-        4,
-        7,
-        7,
-        7,
-        5
+        0,
+        1,
+        1,
+        1,
+        2
       ],
       "book_props": {
         "PTS": {
-          "line": 22.5,
+          "line": 14.5,
           "book": "draftkings",
           "over": -104,
           "under": -122
@@ -6094,125 +3935,167 @@
       }
     },
     {
-      "game_idx": 8,
-      "player_id": 203935,
-      "matchup": "HOU @ LAL",
-      "player": "Marcus Smart",
+      "game_idx": 5,
+      "player_id": 1630578,
+      "matchup": "HOU @ GSW",
+      "player": "Alperen Sengun",
       "team": "HOU",
-      "opp": "LAL",
-      "base_min": 22.8,
-      "base_min_last5": 21.6,
-      "proj_min": 22.8,
+      "opp": "GSW",
+      "base_min": 35.1,
+      "base_min_last5": 36.0,
+      "proj_min": 35.1,
       "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.3559,
-      "rpm": 0.1271,
-      "apm": 0.1314,
-      "def_mult": 1.0127,
-      "proj_pts": 8.2,
-      "proj_reb": 2.9,
-      "proj_ast": 3.0,
+      "ppm": 0.7476,
+      "rpm": 0.2848,
+      "apm": 0.2136,
+      "def_mult": 1.0272,
+      "proj_pts": 27.0,
+      "proj_reb": 10.1,
+      "proj_ast": 7.7,
       "last5_pts": [
-        0,
-        16,
-        4,
-        22,
-        7
+        28,
+        36,
+        27,
+        26,
+        25
       ],
       "last5_reb": [
-        1,
-        5,
-        6,
-        0,
-        1
+        8,
+        18,
+        11,
+        10,
+        5
       ],
       "last5_ast": [
-        2,
-        3,
-        2,
-        3,
-        5
+        6,
+        4,
+        7,
+        7,
+        7
       ],
       "book_props": {
         "PTS": {
-          "line": 6.5,
+          "line": 21.5,
           "book": "draftkings",
-          "over": -116,
-          "under": -110
+          "over": -110,
+          "under": -116
         }
       }
     },
     {
-      "game_idx": 8,
-      "player_id": 1641708,
-      "matchup": "HOU @ LAL",
-      "player": "Amen Thompson",
+      "game_idx": 5,
+      "player_id": 1627832,
+      "matchup": "HOU @ GSW",
+      "player": "Fred VanVleet",
       "team": "HOU",
-      "opp": "LAL",
-      "base_min": 31.5,
+      "opp": "GSW",
+      "base_min": 28.9,
       "base_min_last5": 29.2,
-      "proj_min": 31.5,
+      "proj_min": 28.9,
       "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.4969,
-      "rpm": 0.225,
-      "apm": 0.0875,
-      "def_mult": 1.0127,
-      "proj_pts": 15.9,
-      "proj_reb": 7.1,
-      "proj_ast": 2.8,
+      "ppm": 0.3113,
+      "rpm": 0.0778,
+      "apm": 0.179,
+      "def_mult": 1.0272,
+      "proj_pts": 9.2,
+      "proj_reb": 2.3,
+      "proj_ast": 5.3,
       "last5_pts": [
+        8,
+        8,
+        2,
+        22,
+        9
+      ],
+      "last5_reb": [
+        2,
+        0,
+        3,
+        3,
+        3
+      ],
+      "last5_ast": [
+        3,
+        5,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "game_idx": 5,
+      "player_id": 1641708,
+      "matchup": "HOU @ GSW",
+      "player": "Amen Thompson",
+      "team": "HOU",
+      "opp": "GSW",
+      "base_min": 32.4,
+      "base_min_last5": 32.4,
+      "proj_min": 32.4,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.486,
+      "rpm": 0.243,
+      "apm": 0.109,
+      "def_mult": 1.0272,
+      "proj_pts": 16.2,
+      "proj_reb": 7.9,
+      "proj_ast": 3.6,
+      "last5_pts": [
+        15,
         11,
         20,
         4,
-        16,
-        10
+        16
       ],
       "last5_reb": [
+        8,
         10,
         4,
         8,
-        5,
-        4
+        5
       ],
       "last5_ast": [
+        8,
         2,
         3,
         1,
-        4,
-        5
+        4
       ],
       "book_props": {
         "PTS": {
-          "line": 15.5,
+          "line": 16.5,
           "book": "draftkings",
-          "over": -103,
-          "under": -123
+          "over": -110,
+          "under": -116
         }
       }
     },
     {
-      "game_idx": 8,
+      "game_idx": 5,
       "player_id": 1631106,
-      "matchup": "HOU @ LAL",
+      "matchup": "HOU @ GSW",
       "player": "Tari Eason",
       "team": "HOU",
-      "opp": "LAL",
+      "opp": "GSW",
       "base_min": 26.0,
       "base_min_last5": 25.4,
       "proj_min": 26.0,
       "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "Day-To-Day",
-      "ppm": 0.4863,
-      "rpm": 0.2471,
-      "apm": 0.0627,
-      "def_mult": 1.0127,
-      "proj_pts": 12.8,
-      "proj_reb": 6.5,
-      "proj_ast": 1.7,
+      "ppm": 0.4847,
+      "rpm": 0.2271,
+      "apm": 0.0568,
+      "def_mult": 1.0272,
+      "proj_pts": 12.9,
+      "proj_reb": 5.9,
+      "proj_ast": 1.5,
       "last5_pts": [
         11,
         12,
@@ -6236,152 +4119,110 @@
       ],
       "book_props": {
         "PTS": {
+          "line": 10.5,
+          "book": "draftkings",
+          "over": -118,
+          "under": -108
+        }
+      }
+    },
+    {
+      "game_idx": 5,
+      "player_id": 203935,
+      "matchup": "HOU @ GSW",
+      "player": "Marcus Smart",
+      "team": "HOU",
+      "opp": "GSW",
+      "base_min": 21.3,
+      "base_min_last5": 21.0,
+      "proj_min": 21.3,
+      "blowout_applied": false,
+      "min_boost": 0.0,
+      "inj_status": "",
+      "ppm": 0.3527,
+      "rpm": 0.125,
+      "apm": 0.1295,
+      "def_mult": 1.0272,
+      "proj_pts": 7.7,
+      "proj_reb": 2.7,
+      "proj_ast": 2.8,
+      "last5_pts": [
+        6,
+        0,
+        16,
+        4,
+        22
+      ],
+      "last5_reb": [
+        0,
+        1,
+        5,
+        6,
+        0
+      ],
+      "last5_ast": [
+        2,
+        2,
+        3,
+        2,
+        3
+      ],
+      "book_props": {
+        "PTS": {
           "line": 9.5,
           "book": "draftkings",
-          "over": -117,
-          "under": -109
+          "over": -124,
+          "under": -103
         }
       }
     },
     {
-      "game_idx": 8,
+      "game_idx": 5,
       "player_id": 1642263,
-      "matchup": "HOU @ LAL",
+      "matchup": "HOU @ GSW",
       "player": "Reed Sheppard",
       "team": "HOU",
-      "opp": "LAL",
-      "base_min": 18.5,
-      "base_min_last5": 19.0,
-      "proj_min": 18.5,
+      "opp": "GSW",
+      "base_min": 19.3,
+      "base_min_last5": 19.4,
+      "proj_min": 19.3,
       "blowout_applied": false,
       "min_boost": 0.0,
       "inj_status": "",
-      "ppm": 0.4316,
-      "rpm": 0.0789,
-      "apm": 0.0947,
-      "def_mult": 1.0127,
-      "proj_pts": 8.1,
+      "ppm": 0.4844,
+      "rpm": 0.0781,
+      "apm": 0.0938,
+      "def_mult": 1.0272,
+      "proj_pts": 9.6,
       "proj_reb": 1.5,
-      "proj_ast": 1.8,
+      "proj_ast": 1.9,
       "last5_pts": [
+        23,
         4,
         3,
         6,
-        12,
-        13
+        12
       ],
       "last5_reb": [
         1,
-        2,
-        2,
         1,
-        3
+        2,
+        2,
+        1
       ],
       "last5_ast": [
+        1,
         0,
         3,
         3,
-        1,
-        4
-      ]
-    },
-    {
-      "game_idx": 8,
-      "player_id": 1627832,
-      "matchup": "HOU @ LAL",
-      "player": "Fred VanVleet",
-      "team": "HOU",
-      "opp": "LAL",
-      "base_min": 28.6,
-      "base_min_last5": 28.0,
-      "proj_min": 28.6,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "",
-      "ppm": 0.3172,
-      "rpm": 0.0793,
-      "apm": 0.1894,
-      "def_mult": 1.0127,
-      "proj_pts": 9.2,
-      "proj_reb": 2.3,
-      "proj_ast": 5.5,
-      "last5_pts": [
-        8,
-        2,
-        22,
-        9,
-        11
-      ],
-      "last5_reb": [
-        0,
-        3,
-        3,
-        3,
-        3
-      ],
-      "last5_ast": [
-        5,
-        2,
-        3,
-        7,
-        5
+        1
       ],
       "book_props": {
         "PTS": {
-          "line": 11.5,
+          "line": 9.5,
           "book": "draftkings",
-          "over": -108,
-          "under": -118
-        }
-      }
-    },
-    {
-      "game_idx": 8,
-      "player_id": 1629029,
-      "matchup": "HOU @ LAL",
-      "player": "Luka Doncic",
-      "team": "LAL",
-      "opp": "HOU",
-      "base_min": 29.6,
-      "base_min_last5": 33.8,
-      "proj_min": 29.6,
-      "blowout_applied": false,
-      "min_boost": 0.0,
-      "inj_status": "Day-To-Day",
-      "ppm": 1.0296,
-      "rpm": 0.1775,
-      "apm": 0.2249,
-      "def_mult": 0.9871,
-      "proj_pts": 30.1,
-      "proj_reb": 5.3,
-      "proj_ast": 6.6,
-      "last5_pts": [
-        24,
-        39,
-        42,
-        42,
-        27
-      ],
-      "last5_reb": [
-        2,
-        6,
-        8,
-        4,
-        10
-      ],
-      "last5_ast": [
-        8,
-        7,
-        11,
-        4,
-        8
-      ],
-      "book_props": {
-        "PTS": {
-          "line": 31.5,
-          "book": "draftkings",
-          "over": -116,
-          "under": -110
+          "over": -109,
+          "under": -117
         }
       }
     }
