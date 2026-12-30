@@ -41,6 +41,11 @@ class MinutesTests(unittest.TestCase):
         self.assertEqual(mm.missed_recent(old, nyk, current_team="NYK"), 3)
         self.assertEqual(mm.project_minutes(old, nyk, current_team="NYK"), 27.0)
 
+    def test_traded_player_zero_minute_newest_game_sets_team(self):
+        old = [dict(g, team="BOS") for g in games([30] * 5, start=19)]  # Dec 15-19
+        g = [dict(games([0])[0], team="NYK")] + old  # Dec 20: on the NYK sheet, 0 minutes
+        self.assertEqual(mm.project_minutes(g, {"2026-12-18", "2026-12-19", "2026-12-20"}), 27.0)
+
     def test_calibration_and_fit(self):
         self.assertEqual(mm.project_minutes(games([30] * 5), calibration=0.9), 27.0)
         self.assertEqual(mm.fit_calibration([(30, 27), (20, 18)]), 0.9)

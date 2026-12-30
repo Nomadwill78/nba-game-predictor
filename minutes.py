@@ -50,6 +50,8 @@ def missed_recent(games, team_dates, look=3, current_team=None):
 
 def project_minutes(games, team_dates=None, calibration=CALIBRATION, current_team=None):
     """Projected minutes from a player's recent games (newest first, each with 'min', 'date' and 'team')."""
+    if current_team is None and games:
+        current_team = games[0].get("team")  # before zero-minute rows are dropped
     games = [g for g in games if g.get("min") is not None and g["min"] > 0][:WINDOW]
     if not games:
         return None
