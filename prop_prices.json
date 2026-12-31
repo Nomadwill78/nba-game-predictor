@@ -1,336 +1,76 @@
 {
-  "date": "2026-12-30",
-  "credits_used": 6,
-  "remaining": 485,
+  "date": "2026-12-31",
+  "credits_used": 8,
+  "remaining": 477,
   "games": {
-    "BOS@CHI": {
-      "event_id": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
+    "BKN@SAC": {
+      "event_id": "b7ccf8b2dade04b0ca055b43a1591b9b",
       "players": {
-        "jayson tatum": {
+        "darius acuff": {
           "PTS": {
-            "line": 26.5,
-            "book": "draftkings",
-            "over": -120,
-            "under": -107
-          }
-        },
-        "norman powell": {
-          "PTS": {
-            "line": 18.5,
-            "book": "draftkings",
-            "over": -124,
-            "under": -103
-          }
-        },
-        "paul george": {
-          "PTS": {
-            "line": 18.5,
-            "book": "draftkings",
-            "over": -107,
-            "under": -119
-          }
-        },
-        "payton pritchard": {
-          "PTS": {
-            "line": 15.5,
-            "book": "draftkings",
-            "over": -121,
-            "under": -105
-          }
-        },
-        "matas buzelis": {
-          "PTS": {
-            "line": 14.5,
-            "book": "draftkings",
-            "over": -107,
-            "under": -119
-          }
-        },
-        "derrick white": {
-          "PTS": {
-            "line": 13.5,
-            "book": "draftkings",
-            "over": -120,
-            "under": -106
-          }
-        },
-        "neemias queta": {
-          "PTS": {
-            "line": 11.5,
-            "book": "draftkings",
-            "over": -131,
-            "under": 102
-          }
-        },
-        "tre jones": {
-          "PTS": {
-            "line": 11.5,
-            "book": "draftkings",
-            "over": -110,
-            "under": -116
-          }
-        },
-        "josh giddey": {
-          "PTS": {
-            "line": 10.5,
-            "book": "draftkings",
-            "over": -122,
-            "under": -105
-          }
-        },
-        "nic claxton": {
-          "PTS": {
-            "line": 9.5,
-            "book": "draftkings",
-            "over": -107,
-            "under": -119
-          }
-        },
-        "baylor scheierman": {
-          "PTS": {
-            "line": 6.5,
-            "book": "draftkings",
-            "over": -123,
-            "under": -103
-          }
-        },
-        "isaac okoro": {
-          "PTS": {
-            "line": 6.5,
-            "book": "draftkings",
-            "over": -118,
-            "under": -108
-          }
-        },
-        "jordan walsh": {
-          "PTS": {
-            "line": 5.5,
-            "book": "draftkings",
-            "over": -124,
-            "under": -103
-          }
-        },
-        "mitchell robinson": {
-          "PTS": {
-            "line": 5.5,
-            "book": "draftkings",
-            "over": -118,
-            "under": -108
-          }
-        }
-      },
-      "fetched_at": "2026-12-30T18:28:48Z"
-    },
-    "HOU@GSW": {
-      "event_id": "9391e1cfef8d16e9f36568a37301f825",
-      "players": {
-        "kevin durant": {
-          "PTS": {
-            "line": 21.5,
-            "book": "draftkings",
-            "over": -114,
-            "under": -112
-          }
-        },
-        "alperen sengun": {
-          "PTS": {
-            "line": 21.5,
-            "book": "draftkings",
-            "over": -110,
-            "under": -116
-          }
-        },
-        "yaxel lendeborg": {
-          "PTS": {
-            "line": 18.5,
-            "book": "draftkings",
-            "over": -111,
-            "under": -115
-          }
-        },
-        "amen thompson": {
-          "PTS": {
-            "line": 16.5,
-            "book": "draftkings",
-            "over": -110,
-            "under": -116
-          }
-        },
-        "brandin podziemski": {
-          "PTS": {
-            "line": 16.5,
-            "book": "draftkings",
-            "over": -108,
-            "under": -118
-          }
-        },
-        "brandon williams": {
-          "PTS": {
-            "line": 14.5,
-            "book": "draftkings",
-            "over": -113,
-            "under": -113
-          }
-        },
-        "jabari smith": {
-          "PTS": {
-            "line": 14.5,
-            "book": "draftkings",
-            "over": -104,
-            "under": -122
-          }
-        },
-        "charles bassey": {
-          "PTS": {
-            "line": 11.5,
-            "book": "draftkings",
-            "over": -114,
-            "under": -112
-          }
-        },
-        "tari eason": {
-          "PTS": {
-            "line": 10.5,
-            "book": "draftkings",
-            "over": -118,
-            "under": -108
-          }
-        },
-        "gui santos": {
-          "PTS": {
-            "line": 10.5,
-            "book": "draftkings",
-            "over": -106,
-            "under": -120
-          }
-        },
-        "marcus smart": {
-          "PTS": {
-            "line": 9.5,
-            "book": "draftkings",
-            "over": -124,
-            "under": -103
-          }
-        },
-        "reed sheppard": {
-          "PTS": {
-            "line": 9.5,
-            "book": "draftkings",
-            "over": -109,
-            "under": -117
-          }
-        },
-        "georges niang": {
-          "PTS": {
-            "line": 6.5,
-            "book": "draftkings",
-            "over": -110,
-            "under": -116
-          }
-        },
-        "will richard": {
-          "PTS": {
-            "line": 6.5,
-            "book": "draftkings",
-            "over": 100,
-            "under": -128
-          }
-        }
-      },
-      "fetched_at": "2026-12-30T18:28:48Z"
-    },
-    "NOP@DET": {
-      "event_id": "9a72878e17a23550f37b45ef493181a6",
-      "players": {
-        "zion williamson": {
-          "PTS": {
-            "line": 22.5,
-            "book": "draftkings",
-            "over": -106,
-            "under": -120
-          }
-        },
-        "michael porter": {
-          "PTS": {
-            "line": 16.5,
-            "book": "draftkings",
-            "over": -105,
-            "under": -122
-          }
-        },
-        "isaiah joe": {
-          "PTS": {
-            "line": 15.5,
-            "book": "draftkings",
-            "over": -124,
-            "under": -103
-          }
-        },
-        "jalen green": {
-          "PTS": {
-            "line": 15.5,
-            "book": "draftkings",
-            "over": -118,
-            "under": -108
-          }
-        },
-        "jeremiah fears": {
-          "PTS": {
-            "line": 14.5,
-            "book": "draftkings",
-            "over": -125,
-            "under": -102
-          }
-        },
-        "daniss jenkins": {
-          "PTS": {
-            "line": 14.5,
+            "line": 23.5,
             "book": "draftkings",
             "over": -115,
             "under": -111
           }
         },
-        "duncan robinson": {
+        "julius randle": {
           "PTS": {
-            "line": 14.5,
+            "line": 23.5,
             "book": "draftkings",
-            "over": -115,
+            "over": -102,
+            "under": -125
+          }
+        },
+        "mikel brown": {
+          "PTS": {
+            "line": 17.5,
+            "book": "draftkings",
+            "over": -117,
+            "under": -109
+          }
+        },
+        "zach lavine": {
+          "PTS": {
+            "line": 16.5,
+            "book": "draftkings",
+            "over": -116,
             "under": -110
           }
         },
-        "paul reed": {
+        "trey murphy": {
           "PTS": {
-            "line": 12.5,
+            "line": 16.5,
             "book": "draftkings",
-            "over": 101,
-            "under": -129
+            "over": -102,
+            "under": -124
           }
         },
-        "jalen duren": {
+        "domantas sabonis": {
+          "PTS": {
+            "line": 14.5,
+            "book": "draftkings",
+            "over": -103,
+            "under": -124
+          }
+        },
+        "precious achiuwa": {
           "PTS": {
             "line": 11.5,
             "book": "draftkings",
-            "over": -119,
-            "under": -107
+            "over": -115,
+            "under": -111
           }
         },
-        "ausar thompson": {
+        "dayron sharpe": {
           "PTS": {
-            "line": 11.5,
+            "line": 9.5,
             "book": "draftkings",
-            "over": -114,
-            "under": -112
+            "over": -107,
+            "under": -119
           }
         },
-        "kevin huerter": {
-          "PTS": {
-            "line": 10.5,
-            "book": "draftkings",
-            "over": -105,
-            "under": -122
-          }
-        },
-        "derik queen": {
+        "keegan murray": {
           "PTS": {
             "line": 8.5,
             "book": "draftkings",
@@ -338,85 +78,85 @@
             "under": 101
           }
         },
-        "deandre jordan": {
+        "egor demin": {
           "PTS": {
-            "line": 3.5,
-            "book": "fanduel",
-            "over": 100,
-            "under": -132
+            "line": 8.5,
+            "book": "draftkings",
+            "over": -115,
+            "under": -111
+          }
+        },
+        "jordan poole": {
+          "PTS": {
+            "line": 8.5,
+            "book": "draftkings",
+            "over": -111,
+            "under": -115
+          }
+        },
+        "danny wolf": {
+          "PTS": {
+            "line": 8.5,
+            "book": "draftkings",
+            "over": -107,
+            "under": -119
           }
         }
       },
-      "fetched_at": "2026-12-30T18:28:49Z"
+      "fetched_at": "2026-12-31T18:45:44Z"
     },
-    "NYK@UTA": {
-      "event_id": "3a1916abebfd93832e2e4509c09135a8",
+    "DEN@MIN": {
+      "event_id": "ca33b55d99e905c3ed048ef900ce25c4",
       "players": {
-        "jalen brunson": {
+        "nikola jokic": {
           "PTS": {
-            "line": 27.5,
-            "book": "draftkings",
-            "over": -103,
-            "under": -124
-          }
-        },
-        "karlanthony towns": {
-          "PTS": {
-            "line": 20.5,
-            "book": "draftkings",
-            "over": -113,
-            "under": -113
-          }
-        },
-        "lauri markkanen": {
-          "PTS": {
-            "line": 20.5,
-            "book": "draftkings",
-            "over": -105,
-            "under": -121
-          }
-        },
-        "keyonte george": {
-          "PTS": {
-            "line": 18.5,
-            "book": "draftkings",
-            "over": -121,
-            "under": -105
-          }
-        },
-        "og anunoby": {
-          "PTS": {
-            "line": 15.5,
+            "line": 26.5,
             "book": "draftkings",
             "over": -117,
             "under": -109
           }
         },
-        "mikal bridges": {
+        "jamal murray": {
           "PTS": {
-            "line": 14.5,
+            "line": 25.5,
             "book": "draftkings",
-            "over": -118,
-            "under": -108
+            "over": -123,
+            "under": -103
           }
         },
-        "ace bailey": {
+        "lamelo ball": {
           "PTS": {
-            "line": 14.5,
+            "line": 21.5,
             "book": "draftkings",
-            "over": -102,
-            "under": -126
+            "over": -106,
+            "under": -120
           }
         },
-        "jaren jackson": {
+        "jaden mcdaniels": {
+          "PTS": {
+            "line": 19.5,
+            "book": "draftkings",
+            "over": -112,
+            "under": -113
+          }
+        },
+        "ayo dosunmu": {
+          "PTS": {
+            "line": 18.5,
+            "book": "draftkings",
+            "over": -116,
+            "under": -110
+          }
+        },
+        "julian strawther": {
           "PTS": {
             "line": 12.5,
             "book": "draftkings",
-            "over": -126,
-            "under": -101
+            "over": -113,
+            "under": -113
           }
         },
-        "cam thomas": {
+        "cameron johnson": {
           "PTS": {
             "line": 12.5,
             "book": "draftkings",
@@ -424,179 +164,517 @@
             "under": -117
           }
         },
-        "josh hart": {
+        "rudy gobert": {
+          "PTS": {
+            "line": 12.5,
+            "book": "draftkings",
+            "over": -103,
+            "under": -123
+          }
+        },
+        "christian braun": {
+          "PTS": {
+            "line": 11.5,
+            "book": "draftkings",
+            "over": -104,
+            "under": -122
+          }
+        },
+        "donte divincenzo": {
+          "PTS": {
+            "line": 10.5,
+            "book": "draftkings",
+            "over": -108,
+            "under": -118
+          }
+        },
+        "trey lyles": {
           "PTS": {
             "line": 9.5,
             "book": "draftkings",
-            "over": 101,
-            "under": -129
+            "over": -115,
+            "under": -111
           }
         },
-        "landry shamet": {
+        "kris dunn": {
           "PTS": {
-            "line": 8.5,
+            "line": 6.5,
             "book": "draftkings",
-            "over": -130,
-            "under": 102
+            "over": -118,
+            "under": -108
           }
         },
-        "jaxson hayes": {
+        "marvin bagley": {
           "PTS": {
-            "line": 8.5,
+            "line": 6.5,
             "book": "draftkings",
-            "over": 109,
-            "under": -139
+            "over": -106,
+            "under": -120
           }
         },
-        "svi mykhailiuk": {
+        "cody williams": {
           "PTS": {
-            "line": 7.5,
+            "line": 5.5,
             "book": "draftkings",
-            "over": -131,
-            "under": 103
+            "over": -116,
+            "under": -110
+          }
+        }
+      },
+      "fetched_at": "2026-12-31T18:45:44Z"
+    },
+    "LAC@CLE": {
+      "event_id": "66abf40b523ff6a4121e1f6b3576635e",
+      "players": {
+        "donovan mitchell": {
+          "PTS": {
+            "line": 26.5,
+            "book": "draftkings",
+            "over": -103,
+            "under": -124
           }
         },
-        "brice sensabaugh": {
+        "james harden": {
           "PTS": {
-            "line": 7.5,
+            "line": 19.5,
+            "book": "draftkings",
+            "over": -111,
+            "under": -115
+          }
+        },
+        "brandon ingram": {
+          "PTS": {
+            "line": 19.5,
+            "book": "draftkings",
+            "over": -102,
+            "under": -125
+          }
+        },
+        "evan mobley": {
+          "PTS": {
+            "line": 17.5,
+            "book": "draftkings",
+            "over": -108,
+            "under": -118
+          }
+        },
+        "darius garland": {
+          "PTS": {
+            "line": 16.5,
+            "book": "draftkings",
+            "over": -125,
+            "under": -102
+          }
+        },
+        "aaron gordon": {
+          "PTS": {
+            "line": 13.5,
+            "book": "draftkings",
+            "over": -106,
+            "under": -120
+          }
+        },
+        "jarrett allen": {
+          "PTS": {
+            "line": 13.5,
+            "book": "draftkings",
+            "over": -106,
+            "under": -121
+          }
+        },
+        "brook lopez": {
+          "PTS": {
+            "line": 11.5,
+            "book": "draftkings",
+            "over": -101,
+            "under": -127
+          }
+        },
+        "peyton watson": {
+          "PTS": {
+            "line": 10.5,
+            "book": "draftkings",
+            "over": -114,
+            "under": -111
+          }
+        },
+        "sam merrill": {
+          "PTS": {
+            "line": 9.5,
+            "book": "draftkings",
+            "over": -111,
+            "under": -115
+          }
+        },
+        "max strus": {
+          "PTS": {
+            "line": 9.5,
+            "book": "draftkings",
+            "over": -108,
+            "under": -118
+          }
+        },
+        "craig porter": {
+          "PTS": {
+            "line": 4.5,
             "book": "draftkings",
             "over": -105,
             "under": -121
           }
         }
       },
-      "fetched_at": "2026-12-30T18:28:49Z"
+      "fetched_at": "2026-12-31T18:45:44Z"
     },
-    "PHI@PHX": {
-      "event_id": "2067f17f6f4960ab53cebd83111bac60",
+    "LAL@NOP": {
+      "event_id": "676fea61db81a60da331758e3f6c434b",
       "players": {
-        "devin booker": {
+        "luka doncic": {
           "PTS": {
-            "line": 29.5,
+            "line": 33.5,
+            "book": "draftkings",
+            "over": -112,
+            "under": -114
+          }
+        },
+        "austin reaves": {
+          "PTS": {
+            "line": 23.5,
+            "book": "draftkings",
+            "over": -111,
+            "under": -115
+          }
+        },
+        "zion williamson": {
+          "PTS": {
+            "line": 20.5,
+            "book": "draftkings",
+            "over": -104,
+            "under": -123
+          }
+        },
+        "michael porter": {
+          "PTS": {
+            "line": 16.5,
+            "book": "draftkings",
+            "over": -107,
+            "under": -119
+          }
+        },
+        "jalen green": {
+          "PTS": {
+            "line": 15.5,
             "book": "draftkings",
             "over": -105,
             "under": -121
           }
         },
-        "tyrese maxey": {
-          "PTS": {
-            "line": 26.5,
-            "book": "draftkings",
-            "over": -124,
-            "under": -103
-          }
-        },
-        "jaylen brown": {
-          "PTS": {
-            "line": 21.5,
-            "book": "draftkings",
-            "over": -108,
-            "under": -118
-          }
-        },
-        "miles bridges": {
-          "PTS": {
-            "line": 16.5,
-            "book": "draftkings",
-            "over": -124,
-            "under": -103
-          }
-        },
-        "vj edgecombe": {
+        "jeremiah fears": {
           "PTS": {
             "line": 14.5,
             "book": "draftkings",
-            "over": -116,
-            "under": -110
+            "over": -121,
+            "under": -106
           }
         },
-        "dejounte murray": {
+        "walker kessler": {
           "PTS": {
-            "line": 14.5,
+            "line": 11.5,
             "book": "draftkings",
-            "over": -108,
-            "under": -118
+            "over": -128,
+            "under": 100
           }
         },
-        "collin gillespie": {
+        "quentin grimes": {
           "PTS": {
             "line": 10.5,
             "book": "draftkings",
-            "over": -111,
-            "under": -114
+            "over": -122,
+            "under": -104
           }
         },
-        "khaman maluach": {
+        "jake laravia": {
           "PTS": {
-            "line": 8.5,
+            "line": 6.5,
+            "book": "draftkings",
+            "over": -106,
+            "under": -120
+          }
+        },
+        "matisse thybulle": {
+          "PTS": {
+            "line": 5.5,
+            "book": "draftkings",
+            "over": -111,
+            "under": -115
+          }
+        },
+        "ziaire williams": {
+          "PTS": {
+            "line": 5.5,
+            "book": "draftkings",
+            "over": -105,
+            "under": -121
+          }
+        }
+      },
+      "fetched_at": "2026-12-31T18:45:44Z"
+    },
+    "MIA@OKC": {
+      "event_id": "8d621fd7ab8d2863f8d1423ea8953741",
+      "players": {
+        "shai gilgeousalexander": {
+          "PTS": {
+            "line": 31.5,
+            "book": "draftkings",
+            "over": -109,
+            "under": -117
+          }
+        },
+        "giannis antetokounmpo": {
+          "PTS": {
+            "line": 25.5,
+            "book": "draftkings",
+            "over": -112,
+            "under": -113
+          }
+        },
+        "bam adebayo": {
+          "PTS": {
+            "line": 18.5,
             "book": "draftkings",
             "over": -110,
             "under": -116
           }
         },
-        "jordan goodwin": {
+        "jared mccain": {
+          "PTS": {
+            "line": 17.5,
+            "book": "draftkings",
+            "over": -114,
+            "under": -111
+          }
+        },
+        "klay thompson": {
+          "PTS": {
+            "line": 13.5,
+            "book": "draftkings",
+            "over": -104,
+            "under": -122
+          }
+        },
+        "aday mara": {
+          "PTS": {
+            "line": 12.5,
+            "book": "draftkings",
+            "over": -108,
+            "under": -118
+          }
+        },
+        "davion mitchell": {
+          "PTS": {
+            "line": 11.5,
+            "book": "draftkings",
+            "over": -129,
+            "under": 101
+          }
+        },
+        "isaiah hartenstein": {
+          "PTS": {
+            "line": 10.5,
+            "book": "draftkings",
+            "over": -108,
+            "under": -118
+          }
+        },
+        "alex caruso": {
+          "PTS": {
+            "line": 10.5,
+            "book": "draftkings",
+            "over": -102,
+            "under": -125
+          }
+        },
+        "pelle larsson": {
+          "PTS": {
+            "line": 9.5,
+            "book": "draftkings",
+            "over": -117,
+            "under": -109
+          }
+        },
+        "bennett stirtz": {
           "PTS": {
             "line": 8.5,
             "book": "draftkings",
-            "over": -108,
-            "under": -118
+            "over": -121,
+            "under": -105
           }
         },
-        "oso ighodaro": {
+        "kenrich williams": {
+          "PTS": {
+            "line": 8.5,
+            "book": "draftkings",
+            "over": -118,
+            "under": -108
+          }
+        },
+        "andrew wiggins": {
           "PTS": {
             "line": 5.5,
             "book": "draftkings",
-            "over": -113,
-            "under": -112
+            "over": -120,
+            "under": -107
           }
         },
-        "ryan dunn": {
+        "ryan conwell": {
           "PTS": {
-            "line": 5.5,
-            "book": "draftkings",
-            "over": -108,
-            "under": -118
-          }
-        },
-        "joel embiid": {
-          "PTS": {
-            "line": 21.5,
-            "book": "fanduel",
-            "over": -102,
-            "under": -130
-          }
-        },
-        "lebron james": {
-          "PTS": {
-            "line": 18.5,
+            "line": 6.5,
             "book": "fanduel",
             "over": 102,
             "under": -136
           }
         }
       },
-      "fetched_at": "2026-12-30T18:28:49Z"
+      "fetched_at": "2026-12-31T18:45:44Z"
     },
-    "WAS@TOR": {
-      "event_id": "4e10de9a396f152d6bb6b718c7a30d2f",
+    "MIL@ATL": {
+      "event_id": "1cb16ad5e5d0dd34d9655220b5be52a7",
       "players": {
-        "rj barrett": {
+        "nickeil alexanderwalker": {
           "PTS": {
-            "line": 22.5,
+            "line": 23.5,
             "book": "draftkings",
-            "over": -111,
+            "over": -104,
+            "under": -123
+          }
+        },
+        "tyler herro": {
+          "PTS": {
+            "line": 21.5,
+            "book": "draftkings",
+            "over": -115,
+            "under": -111
+          }
+        },
+        "brayden burries": {
+          "PTS": {
+            "line": 17.5,
+            "book": "draftkings",
+            "over": -115,
+            "under": -111
+          }
+        },
+        "kelel ware": {
+          "PTS": {
+            "line": 16.5,
+            "book": "draftkings",
+            "over": -105,
+            "under": -122
+          }
+        },
+        "onyeka okongwu": {
+          "PTS": {
+            "line": 15.5,
+            "book": "draftkings",
+            "over": -112,
             "under": -114
           }
         },
-        "aj dybantsa": {
+        "kingston flemings": {
           "PTS": {
-            "line": 20.5,
+            "line": 12.5,
             "book": "draftkings",
-            "over": -101,
-            "under": -126
+            "over": -112,
+            "under": -113
           }
         },
-        "trae young": {
+        "dyson daniels": {
+          "PTS": {
+            "line": 11.5,
+            "book": "draftkings",
+            "over": -115,
+            "under": -111
+          }
+        },
+        "luguentz dort": {
+          "PTS": {
+            "line": 11.5,
+            "book": "draftkings",
+            "over": -112,
+            "under": -114
+          }
+        },
+        "cj mccollum": {
+          "PTS": {
+            "line": 10.5,
+            "book": "draftkings",
+            "over": -125,
+            "under": -102
+          }
+        },
+        "nate ament": {
+          "PTS": {
+            "line": 9.5,
+            "book": "draftkings",
+            "over": -127,
+            "under": 100
+          }
+        },
+        "aj green": {
+          "PTS": {
+            "line": 9.5,
+            "book": "draftkings",
+            "over": -115,
+            "under": -111
+          }
+        },
+        "kasparas jakucionis": {
+          "PTS": {
+            "line": 9.5,
+            "book": "draftkings",
+            "over": -104,
+            "under": -122
+          }
+        },
+        "zuby ejiofor": {
+          "PTS": {
+            "line": 9.5,
+            "book": "draftkings",
+            "over": 103,
+            "under": -131
+          }
+        },
+        "ousmane dieng": {
+          "PTS": {
+            "line": 7.5,
+            "book": "draftkings",
+            "over": -128,
+            "under": 101
+          }
+        }
+      },
+      "fetched_at": "2026-12-31T18:45:45Z"
+    },
+    "NYK@PHX": {
+      "event_id": "3d321437ea99e86cb237f71333fad8fc",
+      "players": {
+        "devin booker": {
+          "PTS": {
+            "line": 27.5,
+            "book": "draftkings",
+            "over": -119,
+            "under": -107
+          }
+        },
+        "jalen brunson": {
+          "PTS": {
+            "line": 25.5,
+            "book": "draftkings",
+            "over": -121,
+            "under": -106
+          }
+        },
+        "karlanthony towns": {
           "PTS": {
             "line": 19.5,
             "book": "draftkings",
@@ -604,56 +682,190 @@
             "under": -115
           }
         },
-        "immanuel quickley": {
+        "miles bridges": {
+          "PTS": {
+            "line": 16.5,
+            "book": "draftkings",
+            "over": -118,
+            "under": -108
+          }
+        },
+        "og anunoby": {
+          "PTS": {
+            "line": 15.5,
+            "book": "draftkings",
+            "over": -103,
+            "under": -124
+          }
+        },
+        "mikal bridges": {
+          "PTS": {
+            "line": 14.5,
+            "book": "draftkings",
+            "over": -110,
+            "under": -115
+          }
+        },
+        "dejounte murray": {
+          "PTS": {
+            "line": 11.5,
+            "book": "draftkings",
+            "over": -115,
+            "under": -111
+          }
+        },
+        "collin gillespie": {
+          "PTS": {
+            "line": 10.5,
+            "book": "draftkings",
+            "over": -113,
+            "under": -112
+          }
+        },
+        "josh hart": {
+          "PTS": {
+            "line": 8.5,
+            "book": "draftkings",
+            "over": 100,
+            "under": -128
+          }
+        },
+        "khaman maluach": {
+          "PTS": {
+            "line": 7.5,
+            "book": "draftkings",
+            "over": -104,
+            "under": -123
+          }
+        },
+        "ryan dunn": {
+          "PTS": {
+            "line": 5.5,
+            "book": "draftkings",
+            "over": -105,
+            "under": -122
+          }
+        }
+      },
+      "fetched_at": "2026-12-31T18:45:45Z"
+    },
+    "ORL@IND": {
+      "event_id": "d1a909f847c9085dbe2bc5f154f47fe5",
+      "players": {
+        "pascal siakam": {
+          "PTS": {
+            "line": 20.5,
+            "book": "draftkings",
+            "over": -102,
+            "under": -125
+          }
+        },
+        "desmond bane": {
           "PTS": {
             "line": 19.5,
+            "book": "draftkings",
+            "over": -110,
+            "under": -116
+          }
+        },
+        "jalen suggs": {
+          "PTS": {
+            "line": 14.5,
+            "book": "draftkings",
+            "over": -117,
+            "under": -109
+          }
+        },
+        "aaron nesmith": {
+          "PTS": {
+            "line": 13.5,
+            "book": "draftkings",
+            "over": -127,
+            "under": 100
+          }
+        },
+        "kelly oubre": {
+          "PTS": {
+            "line": 13.5,
+            "book": "draftkings",
+            "over": -114,
+            "under": -111
+          }
+        },
+        "anthony black": {
+          "PTS": {
+            "line": 13.5,
+            "book": "draftkings",
+            "over": -109,
+            "under": -116
+          }
+        },
+        "tristan da silva": {
+          "PTS": {
+            "line": 13.5,
             "book": "draftkings",
             "over": -108,
             "under": -118
           }
         },
-        "collin murrayboyles": {
-          "PTS": {
-            "line": 15.5,
-            "book": "draftkings",
-            "over": -110,
-            "under": -115
-          }
-        },
-        "alex sarr": {
-          "PTS": {
-            "line": 14.5,
-            "book": "draftkings",
-            "over": 100,
-            "under": -127
-          }
-        },
-        "jakob poeltl": {
+        "andrew nembhard": {
           "PTS": {
             "line": 12.5,
             "book": "draftkings",
-            "over": -110,
+            "over": -111,
             "under": -115
           }
         },
-        "jakobe walter": {
+        "kevin porter": {
+          "PTS": {
+            "line": 12.5,
+            "book": "draftkings",
+            "over": -101,
+            "under": -127
+          }
+        },
+        "ivica zubac": {
+          "PTS": {
+            "line": 11.5,
+            "book": "draftkings",
+            "over": -128,
+            "under": 101
+          }
+        },
+        "wendell carter": {
           "PTS": {
             "line": 10.5,
             "book": "draftkings",
-            "over": -123,
-            "under": -104
+            "over": -114,
+            "under": -112
           }
         },
-        "bilal coulibaly": {
+        "obi toppin": {
+          "PTS": {
+            "line": 9.5,
+            "book": "draftkings",
+            "over": -124,
+            "under": -103
+          }
+        },
+        "nikola vucevic": {
           "PTS": {
             "line": 8.5,
             "book": "draftkings",
-            "over": -104,
-            "under": -123
+            "over": -124,
+            "under": -103
+          }
+        },
+        "tj mcconnell": {
+          "PTS": {
+            "line": 7.5,
+            "book": "draftkings",
+            "over": -121,
+            "under": -105
           }
         }
       },
-      "fetched_at": "2026-12-30T18:28:49Z"
+      "fetched_at": "2026-12-31T18:45:45Z"
     }
   }
 }
